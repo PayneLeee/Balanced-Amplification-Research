@@ -1,0 +1,5628 @@
+{
+  "status": "complete",
+  "formal_Test_episodes": 640,
+  "arms": 32,
+  "initial_state_clusters": 20,
+  "bootstrap_replicates": 5000,
+  "groups": [
+    {
+      "condition": "Q1a_Spiking_Clean",
+      "model": "BA",
+      "episodes": 20,
+      "metrics": {
+        "post_rev_rmse_mm": {
+          "value": 19.65328155339713,
+          "ci95": [
+            19.39620709218332,
+            19.925414575497353
+          ],
+          "n_independent_states": 20
+        },
+        "post_rev_overshoot_mm": {
+          "value": 4.876321634172911,
+          "ci95": [
+            4.645795778860603,
+            5.123572142338621
+          ],
+          "n_independent_states": 20
+        },
+        "full_track_rmse_mm": {
+          "value": 15.895557048196277,
+          "ci95": [
+            15.77805271440741,
+            16.01856377372664
+          ],
+          "n_independent_states": 20
+        },
+        "lockon_15mm_pct": {
+          "value": 29.749999999999993,
+          "ci95": [
+            27.250000000000007,
+            32.25
+          ],
+          "n_independent_states": 20
+        },
+        "lockon_20mm_pct": {
+          "value": 57.0,
+          "ci95": [
+            55.0,
+            58.833333333333336
+          ],
+          "n_independent_states": 20
+        },
+        "reacquire_15mm_pct": {
+          "value": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ],
+          "n_independent_states": 20
+        },
+        "reacquire_20mm_pct": {
+          "value": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ],
+          "n_independent_states": 20
+        },
+        "eef_jerk_mps3": {
+          "value": 21.563346178373298,
+          "ci95": [
+            21.224760362973335,
+            21.923730683350588
+          ],
+          "n_independent_states": 20
+        },
+        "cmd_jerk": {
+          "value": 8573.255484507412,
+          "ci95": [
+            8362.716828220471,
+            8785.912932671508
+          ],
+          "n_independent_states": 20
+        },
+        "dropout_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "jump_reject_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "contact_steps": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "clipped_action_rate": {
+          "value": 0.011944444444444445,
+          "ci95": [
+            0.009166666666666667,
+            0.014444444444444446
+          ],
+          "n_independent_states": 20
+        },
+        "expected_spike_mean_Hz": {
+          "value": 38.99923600176502,
+          "ci95": [
+            38.88083210110435,
+            39.118803093370104
+          ],
+          "n_independent_states": 20
+        },
+        "spike_saturation_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "adc_clip_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "adc_overrange_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "warm_end_tracking_error_mm": {
+          "value": 13.861921960677062,
+          "ci95": [
+            13.813079647674003,
+            13.915005605376631
+          ],
+          "n_independent_states": 20
+        },
+        "jump_outlier_only_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "corrected_RGB_error_median_mm": {
+          "value": 4.666656706697007,
+          "ci95": [
+            4.644615130453687,
+            4.689655209923413
+          ],
+          "n_independent_states": 20
+        },
+        "corrected_RGB_error_p95_mm": {
+          "value": 8.86715578101865,
+          "ci95": [
+            8.797123085981934,
+            8.932240843725221
+          ],
+          "n_independent_states": 20
+        }
+      }
+    },
+    {
+      "condition": "Q1a_Spiking_Clean",
+      "model": "IIR2",
+      "episodes": 20,
+      "metrics": {
+        "post_rev_rmse_mm": {
+          "value": 22.442735096862435,
+          "ci95": [
+            21.973264782560573,
+            22.90670322081879
+          ],
+          "n_independent_states": 20
+        },
+        "post_rev_overshoot_mm": {
+          "value": 6.957003447581913,
+          "ci95": [
+            6.34366354700729,
+            7.518320860984202
+          ],
+          "n_independent_states": 20
+        },
+        "full_track_rmse_mm": {
+          "value": 17.693851564867593,
+          "ci95": [
+            17.41672574635497,
+            17.963925114295165
+          ],
+          "n_independent_states": 20
+        },
+        "lockon_15mm_pct": {
+          "value": 23.25,
+          "ci95": [
+            21.083333333333332,
+            25.333333333333336
+          ],
+          "n_independent_states": 20
+        },
+        "lockon_20mm_pct": {
+          "value": 46.833333333333336,
+          "ci95": [
+            44.75,
+            48.833333333333336
+          ],
+          "n_independent_states": 20
+        },
+        "reacquire_15mm_pct": {
+          "value": 93.33333333333331,
+          "ci95": [
+            89.99999999999997,
+            96.66666666666666
+          ],
+          "n_independent_states": 20
+        },
+        "reacquire_20mm_pct": {
+          "value": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ],
+          "n_independent_states": 20
+        },
+        "eef_jerk_mps3": {
+          "value": 33.796352248582025,
+          "ci95": [
+            33.260048050801515,
+            34.288845265036365
+          ],
+          "n_independent_states": 20
+        },
+        "cmd_jerk": {
+          "value": 14806.181985763134,
+          "ci95": [
+            14468.527831016956,
+            15129.328756861152
+          ],
+          "n_independent_states": 20
+        },
+        "dropout_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "jump_reject_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "contact_steps": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "clipped_action_rate": {
+          "value": 0.08638888888888888,
+          "ci95": [
+            0.0786111111111111,
+            0.09388888888888888
+          ],
+          "n_independent_states": 20
+        },
+        "expected_spike_mean_Hz": {
+          "value": 15.560348255001937,
+          "ci95": [
+            15.537438324038321,
+            15.583492406448084
+          ],
+          "n_independent_states": 20
+        },
+        "spike_saturation_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "adc_clip_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "adc_overrange_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "warm_end_tracking_error_mm": {
+          "value": 13.861921960677062,
+          "ci95": [
+            13.813079647674003,
+            13.915005605376631
+          ],
+          "n_independent_states": 20
+        },
+        "jump_outlier_only_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "corrected_RGB_error_median_mm": {
+          "value": 4.666656706699831,
+          "ci95": [
+            4.644615130456085,
+            4.6896552099241795
+          ],
+          "n_independent_states": 20
+        },
+        "corrected_RGB_error_p95_mm": {
+          "value": 8.867155781019083,
+          "ci95": [
+            8.797123085982234,
+            8.932240843725786
+          ],
+          "n_independent_states": 20
+        }
+      }
+    },
+    {
+      "condition": "Q1a_Spiking_Clean",
+      "model": "IIR2_scaled",
+      "episodes": 20,
+      "metrics": {
+        "post_rev_rmse_mm": {
+          "value": 21.583340195358932,
+          "ci95": [
+            21.32793336114255,
+            21.858371383621126
+          ],
+          "n_independent_states": 20
+        },
+        "post_rev_overshoot_mm": {
+          "value": 6.660745020264588,
+          "ci95": [
+            6.428019549908765,
+            6.872388740017729
+          ],
+          "n_independent_states": 20
+        },
+        "full_track_rmse_mm": {
+          "value": 16.645000757173825,
+          "ci95": [
+            16.51247007274228,
+            16.78096489291772
+          ],
+          "n_independent_states": 20
+        },
+        "lockon_15mm_pct": {
+          "value": 29.833333333333325,
+          "ci95": [
+            27.916666666666664,
+            31.75
+          ],
+          "n_independent_states": 20
+        },
+        "lockon_20mm_pct": {
+          "value": 50.58333333333333,
+          "ci95": [
+            49.083333333333336,
+            52.0
+          ],
+          "n_independent_states": 20
+        },
+        "reacquire_15mm_pct": {
+          "value": 99.16666666666666,
+          "ci95": [
+            97.49999999999999,
+            100.0
+          ],
+          "n_independent_states": 20
+        },
+        "reacquire_20mm_pct": {
+          "value": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ],
+          "n_independent_states": 20
+        },
+        "eef_jerk_mps3": {
+          "value": 19.283486585951675,
+          "ci95": [
+            19.017166669258277,
+            19.552501441642697
+          ],
+          "n_independent_states": 20
+        },
+        "cmd_jerk": {
+          "value": 7492.465111444811,
+          "ci95": [
+            7323.621098407751,
+            7653.611441926281
+          ],
+          "n_independent_states": 20
+        },
+        "dropout_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "jump_reject_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "contact_steps": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "clipped_action_rate": {
+          "value": 0.018611111111111113,
+          "ci95": [
+            0.014166666666666666,
+            0.022784722222222123
+          ],
+          "n_independent_states": 20
+        },
+        "expected_spike_mean_Hz": {
+          "value": 26.872775721193722,
+          "ci95": [
+            26.803255132772314,
+            26.94300686855872
+          ],
+          "n_independent_states": 20
+        },
+        "spike_saturation_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "adc_clip_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "adc_overrange_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "warm_end_tracking_error_mm": {
+          "value": 13.861921960677062,
+          "ci95": [
+            13.813079647674003,
+            13.915005605376631
+          ],
+          "n_independent_states": 20
+        },
+        "jump_outlier_only_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "corrected_RGB_error_median_mm": {
+          "value": 4.6666567066993005,
+          "ci95": [
+            4.644615130455538,
+            4.689655209924046
+          ],
+          "n_independent_states": 20
+        },
+        "corrected_RGB_error_p95_mm": {
+          "value": 8.86715578101806,
+          "ci95": [
+            8.797123085981262,
+            8.932240843724962
+          ],
+          "n_independent_states": 20
+        }
+      }
+    },
+    {
+      "condition": "Q1a_Spiking_Clean",
+      "model": "EMA",
+      "episodes": 20,
+      "metrics": {
+        "post_rev_rmse_mm": {
+          "value": 21.267145114237938,
+          "ci95": [
+            20.819436904270038,
+            21.73274704654728
+          ],
+          "n_independent_states": 20
+        },
+        "post_rev_overshoot_mm": {
+          "value": 5.086194107543497,
+          "ci95": [
+            4.587715411708072,
+            5.53947491282481
+          ],
+          "n_independent_states": 20
+        },
+        "full_track_rmse_mm": {
+          "value": 17.217076413332354,
+          "ci95": [
+            16.96754924733473,
+            17.479836435192507
+          ],
+          "n_independent_states": 20
+        },
+        "lockon_15mm_pct": {
+          "value": 20.500000000000004,
+          "ci95": [
+            18.25,
+            22.833333333333332
+          ],
+          "n_independent_states": 20
+        },
+        "lockon_20mm_pct": {
+          "value": 48.75,
+          "ci95": [
+            45.66666666666667,
+            51.75
+          ],
+          "n_independent_states": 20
+        },
+        "reacquire_15mm_pct": {
+          "value": 92.49999999999999,
+          "ci95": [
+            88.33333333333331,
+            96.66666666666666
+          ],
+          "n_independent_states": 20
+        },
+        "reacquire_20mm_pct": {
+          "value": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ],
+          "n_independent_states": 20
+        },
+        "eef_jerk_mps3": {
+          "value": 33.94066648647227,
+          "ci95": [
+            33.37485416691676,
+            34.502438739950016
+          ],
+          "n_independent_states": 20
+        },
+        "cmd_jerk": {
+          "value": 14865.047465947078,
+          "ci95": [
+            14506.365080767833,
+            15192.886795370086
+          ],
+          "n_independent_states": 20
+        },
+        "dropout_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "jump_reject_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "contact_steps": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "clipped_action_rate": {
+          "value": 0.07055555555555557,
+          "ci95": [
+            0.06277777777777778,
+            0.07833333333333334
+          ],
+          "n_independent_states": 20
+        },
+        "expected_spike_mean_Hz": {
+          "value": 15.560574651127151,
+          "ci95": [
+            15.53790343118922,
+            15.583465873872864
+          ],
+          "n_independent_states": 20
+        },
+        "spike_saturation_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "adc_clip_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "adc_overrange_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "warm_end_tracking_error_mm": {
+          "value": 13.861921960677062,
+          "ci95": [
+            13.813079647674003,
+            13.915005605376631
+          ],
+          "n_independent_states": 20
+        },
+        "jump_outlier_only_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "corrected_RGB_error_median_mm": {
+          "value": 4.666656706700874,
+          "ci95": [
+            4.644615130457666,
+            4.689655209924953
+          ],
+          "n_independent_states": 20
+        },
+        "corrected_RGB_error_p95_mm": {
+          "value": 8.867155781018202,
+          "ci95": [
+            8.797123085981154,
+            8.932240843725392
+          ],
+          "n_independent_states": 20
+        }
+      }
+    },
+    {
+      "condition": "Q1a_Spiking_Clean",
+      "model": "SNA",
+      "episodes": 20,
+      "metrics": {
+        "post_rev_rmse_mm": {
+          "value": 23.472290205031225,
+          "ci95": [
+            23.27932356498701,
+            23.668789812640856
+          ],
+          "n_independent_states": 20
+        },
+        "post_rev_overshoot_mm": {
+          "value": 7.579364835939748,
+          "ci95": [
+            7.335810499183323,
+            7.805359988699801
+          ],
+          "n_independent_states": 20
+        },
+        "full_track_rmse_mm": {
+          "value": 19.54776732290143,
+          "ci95": [
+            19.45138239765126,
+            19.635748484115908
+          ],
+          "n_independent_states": 20
+        },
+        "lockon_15mm_pct": {
+          "value": 6.000000000000001,
+          "ci95": [
+            5.25,
+            6.75
+          ],
+          "n_independent_states": 20
+        },
+        "lockon_20mm_pct": {
+          "value": 27.166666666666668,
+          "ci95": [
+            25.333333333333332,
+            29.0
+          ],
+          "n_independent_states": 20
+        },
+        "reacquire_15mm_pct": {
+          "value": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ],
+          "n_independent_states": 20
+        },
+        "reacquire_20mm_pct": {
+          "value": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ],
+          "n_independent_states": 20
+        },
+        "eef_jerk_mps3": {
+          "value": 17.608090841803296,
+          "ci95": [
+            17.378356640436518,
+            17.83151959716303
+          ],
+          "n_independent_states": 20
+        },
+        "cmd_jerk": {
+          "value": 6844.228828083101,
+          "ci95": [
+            6695.606477259155,
+            7000.363089923557
+          ],
+          "n_independent_states": 20
+        },
+        "dropout_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "jump_reject_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "contact_steps": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "clipped_action_rate": {
+          "value": 0.0005555555555555556,
+          "ci95": [
+            0.0,
+            0.001388888888888889
+          ],
+          "n_independent_states": 20
+        },
+        "expected_spike_mean_Hz": {
+          "value": 19.55022051238246,
+          "ci95": [
+            19.50930637407306,
+            19.591255799445037
+          ],
+          "n_independent_states": 20
+        },
+        "spike_saturation_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "adc_clip_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "adc_overrange_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "warm_end_tracking_error_mm": {
+          "value": 13.861921960677062,
+          "ci95": [
+            13.813079647674003,
+            13.915005605376631
+          ],
+          "n_independent_states": 20
+        },
+        "jump_outlier_only_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "corrected_RGB_error_median_mm": {
+          "value": 4.666656706701225,
+          "ci95": [
+            4.644615130456982,
+            4.6896552099246644
+          ],
+          "n_independent_states": 20
+        },
+        "corrected_RGB_error_p95_mm": {
+          "value": 8.867155781017935,
+          "ci95": [
+            8.79712308598105,
+            8.932240843725104
+          ],
+          "n_independent_states": 20
+        }
+      }
+    },
+    {
+      "condition": "Q1a_Spiking_Clean",
+      "model": "FNA",
+      "episodes": 20,
+      "metrics": {
+        "post_rev_rmse_mm": {
+          "value": 17.260491607153,
+          "ci95": [
+            17.021781271327892,
+            17.517856668017
+          ],
+          "n_independent_states": 20
+        },
+        "post_rev_overshoot_mm": {
+          "value": 3.2707455314435707,
+          "ci95": [
+            3.105306448498099,
+            3.433265738453213
+          ],
+          "n_independent_states": 20
+        },
+        "full_track_rmse_mm": {
+          "value": 14.893166103538922,
+          "ci95": [
+            14.788716735906222,
+            15.007240057998176
+          ],
+          "n_independent_states": 20
+        },
+        "lockon_15mm_pct": {
+          "value": 38.41666666666667,
+          "ci95": [
+            35.99791666666666,
+            40.91666666666667
+          ],
+          "n_independent_states": 20
+        },
+        "lockon_20mm_pct": {
+          "value": 73.08333333333334,
+          "ci95": [
+            70.41666666666666,
+            75.66666666666666
+          ],
+          "n_independent_states": 20
+        },
+        "reacquire_15mm_pct": {
+          "value": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ],
+          "n_independent_states": 20
+        },
+        "reacquire_20mm_pct": {
+          "value": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ],
+          "n_independent_states": 20
+        },
+        "eef_jerk_mps3": {
+          "value": 19.841003838562045,
+          "ci95": [
+            19.5594326747142,
+            20.13563312694857
+          ],
+          "n_independent_states": 20
+        },
+        "cmd_jerk": {
+          "value": 7590.722840215327,
+          "ci95": [
+            7439.3375091880125,
+            7741.756194983987
+          ],
+          "n_independent_states": 20
+        },
+        "dropout_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "jump_reject_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "contact_steps": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "clipped_action_rate": {
+          "value": 0.004166666666666667,
+          "ci95": [
+            0.0025,
+            0.005833333333333333
+          ],
+          "n_independent_states": 20
+        },
+        "expected_spike_mean_Hz": {
+          "value": 26.887012399527542,
+          "ci95": [
+            26.818743069263704,
+            26.95591088898142
+          ],
+          "n_independent_states": 20
+        },
+        "spike_saturation_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "adc_clip_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "adc_overrange_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "warm_end_tracking_error_mm": {
+          "value": 13.861921960677062,
+          "ci95": [
+            13.813079647674003,
+            13.915005605376631
+          ],
+          "n_independent_states": 20
+        },
+        "jump_outlier_only_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "corrected_RGB_error_median_mm": {
+          "value": 4.666656706700277,
+          "ci95": [
+            4.644615130456616,
+            4.689655209923713
+          ],
+          "n_independent_states": 20
+        },
+        "corrected_RGB_error_p95_mm": {
+          "value": 8.86715578101845,
+          "ci95": [
+            8.79712308598148,
+            8.932240843725356
+          ],
+          "n_independent_states": 20
+        }
+      }
+    },
+    {
+      "condition": "Q1b_ADC4bit_Clean",
+      "model": "BA",
+      "episodes": 20,
+      "metrics": {
+        "post_rev_rmse_mm": {
+          "value": 19.74779527408247,
+          "ci95": [
+            19.643603120759888,
+            19.854217957371315
+          ],
+          "n_independent_states": 20
+        },
+        "post_rev_overshoot_mm": {
+          "value": 5.0032348689047925,
+          "ci95": [
+            4.9444809442992765,
+            5.050676749315821
+          ],
+          "n_independent_states": 20
+        },
+        "full_track_rmse_mm": {
+          "value": 15.857833302227665,
+          "ci95": [
+            15.784486569089273,
+            15.934183984695876
+          ],
+          "n_independent_states": 20
+        },
+        "lockon_15mm_pct": {
+          "value": 35.0,
+          "ci95": [
+            33.333333333333336,
+            36.58333333333333
+          ],
+          "n_independent_states": 20
+        },
+        "lockon_20mm_pct": {
+          "value": 55.999999999999986,
+          "ci95": [
+            55.333333333333336,
+            56.583333333333336
+          ],
+          "n_independent_states": 20
+        },
+        "reacquire_15mm_pct": {
+          "value": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ],
+          "n_independent_states": 20
+        },
+        "reacquire_20mm_pct": {
+          "value": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ],
+          "n_independent_states": 20
+        },
+        "eef_jerk_mps3": {
+          "value": 14.721417202506498,
+          "ci95": [
+            14.629975028941686,
+            14.81318074787084
+          ],
+          "n_independent_states": 20
+        },
+        "cmd_jerk": {
+          "value": 4797.882549101039,
+          "ci95": [
+            4732.1013269113355,
+            4867.939131313608
+          ],
+          "n_independent_states": 20
+        },
+        "dropout_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "jump_reject_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "contact_steps": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "clipped_action_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "expected_spike_mean_Hz": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "spike_saturation_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "adc_clip_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "adc_overrange_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "warm_end_tracking_error_mm": {
+          "value": 13.861921960677062,
+          "ci95": [
+            13.813079647674003,
+            13.915005605376631
+          ],
+          "n_independent_states": 20
+        },
+        "jump_outlier_only_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "corrected_RGB_error_median_mm": {
+          "value": 4.666656706700779,
+          "ci95": [
+            4.644615130457407,
+            4.689655209924874
+          ],
+          "n_independent_states": 20
+        },
+        "corrected_RGB_error_p95_mm": {
+          "value": 8.867155781018528,
+          "ci95": [
+            8.797123085982115,
+            8.932240843725477
+          ],
+          "n_independent_states": 20
+        }
+      }
+    },
+    {
+      "condition": "Q1b_ADC4bit_Clean",
+      "model": "IIR2",
+      "episodes": 20,
+      "metrics": {
+        "post_rev_rmse_mm": {
+          "value": 21.739093057826814,
+          "ci95": [
+            21.635802312048828,
+            21.849288151248683
+          ],
+          "n_independent_states": 20
+        },
+        "post_rev_overshoot_mm": {
+          "value": 7.349214730765444,
+          "ci95": [
+            7.286955770787374,
+            7.400039445686559
+          ],
+          "n_independent_states": 20
+        },
+        "full_track_rmse_mm": {
+          "value": 17.26930011966513,
+          "ci95": [
+            17.220787924175927,
+            17.31740795557938
+          ],
+          "n_independent_states": 20
+        },
+        "lockon_15mm_pct": {
+          "value": 9.333333333333336,
+          "ci95": [
+            8.831249999999999,
+            10.0
+          ],
+          "n_independent_states": 20
+        },
+        "lockon_20mm_pct": {
+          "value": 48.58333333333333,
+          "ci95": [
+            47.91666666666666,
+            49.16666666666667
+          ],
+          "n_independent_states": 20
+        },
+        "reacquire_15mm_pct": {
+          "value": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ],
+          "n_independent_states": 20
+        },
+        "reacquire_20mm_pct": {
+          "value": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ],
+          "n_independent_states": 20
+        },
+        "eef_jerk_mps3": {
+          "value": 14.215226821174713,
+          "ci95": [
+            14.1314524489243,
+            14.293657002725247
+          ],
+          "n_independent_states": 20
+        },
+        "cmd_jerk": {
+          "value": 4697.946075982993,
+          "ci95": [
+            4639.993905852798,
+            4753.517521719297
+          ],
+          "n_independent_states": 20
+        },
+        "dropout_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "jump_reject_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "contact_steps": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "clipped_action_rate": {
+          "value": 0.010277777777777775,
+          "ci95": [
+            0.008611111111111111,
+            0.011666666666666662
+          ],
+          "n_independent_states": 20
+        },
+        "expected_spike_mean_Hz": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "spike_saturation_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "adc_clip_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "adc_overrange_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "warm_end_tracking_error_mm": {
+          "value": 13.861921960677062,
+          "ci95": [
+            13.813079647674003,
+            13.915005605376631
+          ],
+          "n_independent_states": 20
+        },
+        "jump_outlier_only_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "corrected_RGB_error_median_mm": {
+          "value": 4.66665670669967,
+          "ci95": [
+            4.64461513045629,
+            4.689655209923181
+          ],
+          "n_independent_states": 20
+        },
+        "corrected_RGB_error_p95_mm": {
+          "value": 8.867155781018708,
+          "ci95": [
+            8.797123085981879,
+            8.932240843725525
+          ],
+          "n_independent_states": 20
+        }
+      }
+    },
+    {
+      "condition": "Q1b_ADC4bit_Clean",
+      "model": "IIR2_scaled",
+      "episodes": 20,
+      "metrics": {
+        "post_rev_rmse_mm": {
+          "value": 21.421000755937893,
+          "ci95": [
+            21.321959219800856,
+            21.52691055277399
+          ],
+          "n_independent_states": 20
+        },
+        "post_rev_overshoot_mm": {
+          "value": 6.501690606296078,
+          "ci95": [
+            6.41697151445878,
+            6.587309937512776
+          ],
+          "n_independent_states": 20
+        },
+        "full_track_rmse_mm": {
+          "value": 16.55499471571505,
+          "ci95": [
+            16.46990881783169,
+            16.64191423974569
+          ],
+          "n_independent_states": 20
+        },
+        "lockon_15mm_pct": {
+          "value": 36.0,
+          "ci95": [
+            35.5,
+            36.416666666666664
+          ],
+          "n_independent_states": 20
+        },
+        "lockon_20mm_pct": {
+          "value": 52.0,
+          "ci95": [
+            50.91666666666667,
+            53.08333333333333
+          ],
+          "n_independent_states": 20
+        },
+        "reacquire_15mm_pct": {
+          "value": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ],
+          "n_independent_states": 20
+        },
+        "reacquire_20mm_pct": {
+          "value": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ],
+          "n_independent_states": 20
+        },
+        "eef_jerk_mps3": {
+          "value": 14.8765771498089,
+          "ci95": [
+            14.81271184813272,
+            14.943210502362513
+          ],
+          "n_independent_states": 20
+        },
+        "cmd_jerk": {
+          "value": 4580.571463595259,
+          "ci95": [
+            4531.7167330886905,
+            4634.338530247169
+          ],
+          "n_independent_states": 20
+        },
+        "dropout_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "jump_reject_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "contact_steps": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "clipped_action_rate": {
+          "value": 0.008611111111111108,
+          "ci95": [
+            0.007222222222222222,
+            0.009999999999999998
+          ],
+          "n_independent_states": 20
+        },
+        "expected_spike_mean_Hz": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "spike_saturation_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "adc_clip_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "adc_overrange_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "warm_end_tracking_error_mm": {
+          "value": 13.861921960677062,
+          "ci95": [
+            13.813079647674003,
+            13.915005605376631
+          ],
+          "n_independent_states": 20
+        },
+        "jump_outlier_only_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "corrected_RGB_error_median_mm": {
+          "value": 4.666656706700339,
+          "ci95": [
+            4.644615130456824,
+            4.689655209922626
+          ],
+          "n_independent_states": 20
+        },
+        "corrected_RGB_error_p95_mm": {
+          "value": 8.867155781017825,
+          "ci95": [
+            8.797123085980864,
+            8.932240843724845
+          ],
+          "n_independent_states": 20
+        }
+      }
+    },
+    {
+      "condition": "Q1b_ADC4bit_Clean",
+      "model": "EMA",
+      "episodes": 20,
+      "metrics": {
+        "post_rev_rmse_mm": {
+          "value": 20.59005115861237,
+          "ci95": [
+            20.458679342359176,
+            20.731027759893962
+          ],
+          "n_independent_states": 20
+        },
+        "post_rev_overshoot_mm": {
+          "value": 5.195876570757578,
+          "ci95": [
+            5.133907457393874,
+            5.245911967930805
+          ],
+          "n_independent_states": 20
+        },
+        "full_track_rmse_mm": {
+          "value": 16.801895616850306,
+          "ci95": [
+            16.743872739578137,
+            16.861134969336977
+          ],
+          "n_independent_states": 20
+        },
+        "lockon_15mm_pct": {
+          "value": 11.166666666666666,
+          "ci95": [
+            10.583333333333332,
+            11.833333333333332
+          ],
+          "n_independent_states": 20
+        },
+        "lockon_20mm_pct": {
+          "value": 52.75,
+          "ci95": [
+            51.750000000000014,
+            53.666666666666664
+          ],
+          "n_independent_states": 20
+        },
+        "reacquire_15mm_pct": {
+          "value": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ],
+          "n_independent_states": 20
+        },
+        "reacquire_20mm_pct": {
+          "value": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ],
+          "n_independent_states": 20
+        },
+        "eef_jerk_mps3": {
+          "value": 13.624209283773506,
+          "ci95": [
+            13.544337548688075,
+            13.695843450101425
+          ],
+          "n_independent_states": 20
+        },
+        "cmd_jerk": {
+          "value": 4658.653803995054,
+          "ci95": [
+            4596.674001942248,
+            4717.913768601128
+          ],
+          "n_independent_states": 20
+        },
+        "dropout_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "jump_reject_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "contact_steps": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "clipped_action_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "expected_spike_mean_Hz": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "spike_saturation_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "adc_clip_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "adc_overrange_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "warm_end_tracking_error_mm": {
+          "value": 13.861921960677062,
+          "ci95": [
+            13.813079647674003,
+            13.915005605376631
+          ],
+          "n_independent_states": 20
+        },
+        "jump_outlier_only_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "corrected_RGB_error_median_mm": {
+          "value": 4.666656706701657,
+          "ci95": [
+            4.6446151304580745,
+            4.689655209925184
+          ],
+          "n_independent_states": 20
+        },
+        "corrected_RGB_error_p95_mm": {
+          "value": 8.86715578101791,
+          "ci95": [
+            8.79712308598094,
+            8.932240843725115
+          ],
+          "n_independent_states": 20
+        }
+      }
+    },
+    {
+      "condition": "Q1b_ADC4bit_Clean",
+      "model": "SNA",
+      "episodes": 20,
+      "metrics": {
+        "post_rev_rmse_mm": {
+          "value": 23.37347658737333,
+          "ci95": [
+            23.28545078995561,
+            23.465693823019862
+          ],
+          "n_independent_states": 20
+        },
+        "post_rev_overshoot_mm": {
+          "value": 6.046557176303862,
+          "ci95": [
+            5.99402358494313,
+            6.092925279350731
+          ],
+          "n_independent_states": 20
+        },
+        "full_track_rmse_mm": {
+          "value": 17.58187291845621,
+          "ci95": [
+            17.510185285417318,
+            17.658252001271396
+          ],
+          "n_independent_states": 20
+        },
+        "lockon_15mm_pct": {
+          "value": 15.083333333333332,
+          "ci95": [
+            14.583333333333334,
+            15.583333333333332
+          ],
+          "n_independent_states": 20
+        },
+        "lockon_20mm_pct": {
+          "value": 35.83333333333333,
+          "ci95": [
+            35.41666666666666,
+            36.33333333333333
+          ],
+          "n_independent_states": 20
+        },
+        "reacquire_15mm_pct": {
+          "value": 83.33333333333331,
+          "ci95": [
+            83.33333333333331,
+            83.33333333333331
+          ],
+          "n_independent_states": 20
+        },
+        "reacquire_20mm_pct": {
+          "value": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ],
+          "n_independent_states": 20
+        },
+        "eef_jerk_mps3": {
+          "value": 14.623127609981115,
+          "ci95": [
+            14.536843281264124,
+            14.704249865544197
+          ],
+          "n_independent_states": 20
+        },
+        "cmd_jerk": {
+          "value": 4755.788025020163,
+          "ci95": [
+            4659.238865471827,
+            4843.214579954077
+          ],
+          "n_independent_states": 20
+        },
+        "dropout_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "jump_reject_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "contact_steps": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "clipped_action_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "expected_spike_mean_Hz": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "spike_saturation_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "adc_clip_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "adc_overrange_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "warm_end_tracking_error_mm": {
+          "value": 13.861921960677062,
+          "ci95": [
+            13.813079647674003,
+            13.915005605376631
+          ],
+          "n_independent_states": 20
+        },
+        "jump_outlier_only_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "corrected_RGB_error_median_mm": {
+          "value": 4.666656706701822,
+          "ci95": [
+            4.644615130458086,
+            4.689655209925362
+          ],
+          "n_independent_states": 20
+        },
+        "corrected_RGB_error_p95_mm": {
+          "value": 8.867155781017974,
+          "ci95": [
+            8.79712308598105,
+            8.932240843725157
+          ],
+          "n_independent_states": 20
+        }
+      }
+    },
+    {
+      "condition": "Q1b_ADC4bit_Clean",
+      "model": "FNA",
+      "episodes": 20,
+      "metrics": {
+        "post_rev_rmse_mm": {
+          "value": 17.277533151855895,
+          "ci95": [
+            17.184448111239046,
+            17.37546364644085
+          ],
+          "n_independent_states": 20
+        },
+        "post_rev_overshoot_mm": {
+          "value": 3.4351455708856484,
+          "ci95": [
+            3.373494800024557,
+            3.488232786740909
+          ],
+          "n_independent_states": 20
+        },
+        "full_track_rmse_mm": {
+          "value": 14.8981217575322,
+          "ci95": [
+            14.831342374859286,
+            14.966967272086551
+          ],
+          "n_independent_states": 20
+        },
+        "lockon_15mm_pct": {
+          "value": 48.41666666666667,
+          "ci95": [
+            46.75000000000001,
+            49.916666666666664
+          ],
+          "n_independent_states": 20
+        },
+        "lockon_20mm_pct": {
+          "value": 71.66666666666666,
+          "ci95": [
+            70.41666666666666,
+            72.83333333333333
+          ],
+          "n_independent_states": 20
+        },
+        "reacquire_15mm_pct": {
+          "value": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ],
+          "n_independent_states": 20
+        },
+        "reacquire_20mm_pct": {
+          "value": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ],
+          "n_independent_states": 20
+        },
+        "eef_jerk_mps3": {
+          "value": 14.986378886937459,
+          "ci95": [
+            14.911011234345414,
+            15.055209741831764
+          ],
+          "n_independent_states": 20
+        },
+        "cmd_jerk": {
+          "value": 4881.855606551513,
+          "ci95": [
+            4830.824137176944,
+            4930.208914171724
+          ],
+          "n_independent_states": 20
+        },
+        "dropout_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "jump_reject_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "contact_steps": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "clipped_action_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "expected_spike_mean_Hz": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "spike_saturation_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "adc_clip_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "adc_overrange_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "warm_end_tracking_error_mm": {
+          "value": 13.861921960677062,
+          "ci95": [
+            13.813079647674003,
+            13.915005605376631
+          ],
+          "n_independent_states": 20
+        },
+        "jump_outlier_only_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "corrected_RGB_error_median_mm": {
+          "value": 4.666656706700627,
+          "ci95": [
+            4.644615130457549,
+            4.689655209923714
+          ],
+          "n_independent_states": 20
+        },
+        "corrected_RGB_error_p95_mm": {
+          "value": 8.867155781018521,
+          "ci95": [
+            8.797123085981703,
+            8.93224084372538
+          ],
+          "n_independent_states": 20
+        }
+      }
+    },
+    {
+      "condition": "Q2_Float64_Clean",
+      "model": "No-FF",
+      "episodes": 20,
+      "metrics": {
+        "post_rev_rmse_mm": {
+          "value": 25.890695690931484,
+          "ci95": [
+            25.801403792857606,
+            25.980305004396584
+          ],
+          "n_independent_states": 20
+        },
+        "post_rev_overshoot_mm": {
+          "value": 10.711958735527842,
+          "ci95": [
+            10.632911768640797,
+            10.781593303127629
+          ],
+          "n_independent_states": 20
+        },
+        "full_track_rmse_mm": {
+          "value": 25.304853679552714,
+          "ci95": [
+            25.266022089329407,
+            25.34462186947244
+          ],
+          "n_independent_states": 20
+        },
+        "lockon_15mm_pct": {
+          "value": 13.083333333333337,
+          "ci95": [
+            12.75,
+            13.416666666666668
+          ],
+          "n_independent_states": 20
+        },
+        "lockon_20mm_pct": {
+          "value": 18.33333333333333,
+          "ci95": [
+            18.33333333333333,
+            18.33333333333333
+          ],
+          "n_independent_states": 20
+        },
+        "reacquire_15mm_pct": {
+          "value": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ],
+          "n_independent_states": 20
+        },
+        "reacquire_20mm_pct": {
+          "value": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ],
+          "n_independent_states": 20
+        },
+        "eef_jerk_mps3": {
+          "value": 12.510729571092888,
+          "ci95": [
+            12.454949953596598,
+            12.564348678439456
+          ],
+          "n_independent_states": 20
+        },
+        "cmd_jerk": {
+          "value": 4239.870754260582,
+          "ci95": [
+            4190.159097385827,
+            4288.859749815265
+          ],
+          "n_independent_states": 20
+        },
+        "dropout_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "jump_reject_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "contact_steps": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "clipped_action_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "expected_spike_mean_Hz": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "spike_saturation_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "adc_clip_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "adc_overrange_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "warm_end_tracking_error_mm": {
+          "value": 13.861921960677062,
+          "ci95": [
+            13.813079647674003,
+            13.915005605376631
+          ],
+          "n_independent_states": 20
+        },
+        "jump_outlier_only_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "corrected_RGB_error_median_mm": {
+          "value": 4.666656706701405,
+          "ci95": [
+            4.644615130457951,
+            4.689655209925101
+          ],
+          "n_independent_states": 20
+        },
+        "corrected_RGB_error_p95_mm": {
+          "value": 8.867155781018294,
+          "ci95": [
+            8.797123085981527,
+            8.932240843725372
+          ],
+          "n_independent_states": 20
+        }
+      }
+    },
+    {
+      "condition": "Q2_Float64_Clean",
+      "model": "GT-Vel-FF",
+      "episodes": 20,
+      "metrics": {
+        "post_rev_rmse_mm": {
+          "value": 11.565949814628791,
+          "ci95": [
+            11.493643499245572,
+            11.643320474666034
+          ],
+          "n_independent_states": 20
+        },
+        "post_rev_overshoot_mm": {
+          "value": 0.7088570666827966,
+          "ci95": [
+            0.6785389194187353,
+            0.7313297162247632
+          ],
+          "n_independent_states": 20
+        },
+        "full_track_rmse_mm": {
+          "value": 8.460628573928119,
+          "ci95": [
+            8.427266803939647,
+            8.494779256549881
+          ],
+          "n_independent_states": 20
+        },
+        "lockon_15mm_pct": {
+          "value": 74.16666666666666,
+          "ci95": [
+            73.83333333333331,
+            74.5
+          ],
+          "n_independent_states": 20
+        },
+        "lockon_20mm_pct": {
+          "value": 99.66666666666666,
+          "ci95": [
+            99.33333333333333,
+            99.91666666666667
+          ],
+          "n_independent_states": 20
+        },
+        "reacquire_15mm_pct": {
+          "value": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ],
+          "n_independent_states": 20
+        },
+        "reacquire_20mm_pct": {
+          "value": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ],
+          "n_independent_states": 20
+        },
+        "eef_jerk_mps3": {
+          "value": 17.25151875893447,
+          "ci95": [
+            17.192828808685487,
+            17.30462649768971
+          ],
+          "n_independent_states": 20
+        },
+        "cmd_jerk": {
+          "value": 5207.0912221234985,
+          "ci95": [
+            5166.77479198039,
+            5245.853317983299
+          ],
+          "n_independent_states": 20
+        },
+        "dropout_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "jump_reject_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "contact_steps": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "clipped_action_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "expected_spike_mean_Hz": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "spike_saturation_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "adc_clip_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "adc_overrange_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "warm_end_tracking_error_mm": {
+          "value": 13.861921960677062,
+          "ci95": [
+            13.813079647674003,
+            13.915005605376631
+          ],
+          "n_independent_states": 20
+        },
+        "jump_outlier_only_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "corrected_RGB_error_median_mm": {
+          "value": 4.666656706700956,
+          "ci95": [
+            4.644615130457644,
+            4.689655209923419
+          ],
+          "n_independent_states": 20
+        },
+        "corrected_RGB_error_p95_mm": {
+          "value": 8.867155781018397,
+          "ci95": [
+            8.797123085981436,
+            8.9322408437256
+          ],
+          "n_independent_states": 20
+        }
+      }
+    },
+    {
+      "condition": "Q2_Float64_Clean",
+      "model": "BA",
+      "episodes": 20,
+      "metrics": {
+        "post_rev_rmse_mm": {
+          "value": 19.401589333268532,
+          "ci95": [
+            19.316129266331878,
+            19.491213756229197
+          ],
+          "n_independent_states": 20
+        },
+        "post_rev_overshoot_mm": {
+          "value": 5.129758091707929,
+          "ci95": [
+            5.078250169092699,
+            5.171784321799366
+          ],
+          "n_independent_states": 20
+        },
+        "full_track_rmse_mm": {
+          "value": 15.588268786988158,
+          "ci95": [
+            15.532278061623172,
+            15.646743725056496
+          ],
+          "n_independent_states": 20
+        },
+        "lockon_15mm_pct": {
+          "value": 34.166666666666664,
+          "ci95": [
+            33.083333333333336,
+            35.166666666666664
+          ],
+          "n_independent_states": 20
+        },
+        "lockon_20mm_pct": {
+          "value": 55.166666666666664,
+          "ci95": [
+            55.0,
+            55.416666666666664
+          ],
+          "n_independent_states": 20
+        },
+        "reacquire_15mm_pct": {
+          "value": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ],
+          "n_independent_states": 20
+        },
+        "reacquire_20mm_pct": {
+          "value": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ],
+          "n_independent_states": 20
+        },
+        "eef_jerk_mps3": {
+          "value": 13.77339971884253,
+          "ci95": [
+            13.708876669967044,
+            13.839139063381985
+          ],
+          "n_independent_states": 20
+        },
+        "cmd_jerk": {
+          "value": 4251.845760473873,
+          "ci95": [
+            4209.684496371919,
+            4293.149276661288
+          ],
+          "n_independent_states": 20
+        },
+        "dropout_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "jump_reject_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "contact_steps": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "clipped_action_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "expected_spike_mean_Hz": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "spike_saturation_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "adc_clip_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "adc_overrange_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "warm_end_tracking_error_mm": {
+          "value": 13.861921960677062,
+          "ci95": [
+            13.813079647674003,
+            13.915005605376631
+          ],
+          "n_independent_states": 20
+        },
+        "jump_outlier_only_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "corrected_RGB_error_median_mm": {
+          "value": 4.6666567066911995,
+          "ci95": [
+            4.6446151304516565,
+            4.689655209908996
+          ],
+          "n_independent_states": 20
+        },
+        "corrected_RGB_error_p95_mm": {
+          "value": 8.867155781018889,
+          "ci95": [
+            8.797123085980267,
+            8.932240843723187
+          ],
+          "n_independent_states": 20
+        }
+      }
+    },
+    {
+      "condition": "Q2_Float64_Clean",
+      "model": "IIR2",
+      "episodes": 20,
+      "metrics": {
+        "post_rev_rmse_mm": {
+          "value": 21.432418901438904,
+          "ci95": [
+            21.347426292333886,
+            21.52074541094507
+          ],
+          "n_independent_states": 20
+        },
+        "post_rev_overshoot_mm": {
+          "value": 6.801758622536352,
+          "ci95": [
+            6.74566219925459,
+            6.850287923583532
+          ],
+          "n_independent_states": 20
+        },
+        "full_track_rmse_mm": {
+          "value": 16.443350924897047,
+          "ci95": [
+            16.388853643061275,
+            16.4999055232985
+          ],
+          "n_independent_states": 20
+        },
+        "lockon_15mm_pct": {
+          "value": 33.0,
+          "ci95": [
+            32.08333333333333,
+            33.91666666666667
+          ],
+          "n_independent_states": 20
+        },
+        "lockon_20mm_pct": {
+          "value": 49.58333333333333,
+          "ci95": [
+            48.75,
+            50.416666666666664
+          ],
+          "n_independent_states": 20
+        },
+        "reacquire_15mm_pct": {
+          "value": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ],
+          "n_independent_states": 20
+        },
+        "reacquire_20mm_pct": {
+          "value": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ],
+          "n_independent_states": 20
+        },
+        "eef_jerk_mps3": {
+          "value": 13.705161581675842,
+          "ci95": [
+            13.636977951395322,
+            13.77141780042387
+          ],
+          "n_independent_states": 20
+        },
+        "cmd_jerk": {
+          "value": 4282.666566501275,
+          "ci95": [
+            4234.443709003803,
+            4330.450116598049
+          ],
+          "n_independent_states": 20
+        },
+        "dropout_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "jump_reject_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "contact_steps": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "clipped_action_rate": {
+          "value": 0.005555555555555553,
+          "ci95": [
+            0.005555555555555553,
+            0.005555555555555553
+          ],
+          "n_independent_states": 20
+        },
+        "expected_spike_mean_Hz": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "spike_saturation_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "adc_clip_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "adc_overrange_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "warm_end_tracking_error_mm": {
+          "value": 13.861921960677062,
+          "ci95": [
+            13.813079647674003,
+            13.915005605376631
+          ],
+          "n_independent_states": 20
+        },
+        "jump_outlier_only_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "corrected_RGB_error_median_mm": {
+          "value": 4.6666567067006035,
+          "ci95": [
+            4.644615130457083,
+            4.68965520992353
+          ],
+          "n_independent_states": 20
+        },
+        "corrected_RGB_error_p95_mm": {
+          "value": 8.86715578101781,
+          "ci95": [
+            8.79712308598104,
+            8.932240843724879
+          ],
+          "n_independent_states": 20
+        }
+      }
+    },
+    {
+      "condition": "Q2_Float64_Clean",
+      "model": "IIR2_scaled",
+      "episodes": 20,
+      "metrics": {
+        "post_rev_rmse_mm": {
+          "value": 21.432418901438904,
+          "ci95": [
+            21.347426292333886,
+            21.52074541094507
+          ],
+          "n_independent_states": 20
+        },
+        "post_rev_overshoot_mm": {
+          "value": 6.801758622536352,
+          "ci95": [
+            6.74566219925459,
+            6.850287923583532
+          ],
+          "n_independent_states": 20
+        },
+        "full_track_rmse_mm": {
+          "value": 16.443350924897047,
+          "ci95": [
+            16.388853643061275,
+            16.4999055232985
+          ],
+          "n_independent_states": 20
+        },
+        "lockon_15mm_pct": {
+          "value": 33.0,
+          "ci95": [
+            32.08333333333333,
+            33.91666666666667
+          ],
+          "n_independent_states": 20
+        },
+        "lockon_20mm_pct": {
+          "value": 49.58333333333333,
+          "ci95": [
+            48.75,
+            50.416666666666664
+          ],
+          "n_independent_states": 20
+        },
+        "reacquire_15mm_pct": {
+          "value": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ],
+          "n_independent_states": 20
+        },
+        "reacquire_20mm_pct": {
+          "value": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ],
+          "n_independent_states": 20
+        },
+        "eef_jerk_mps3": {
+          "value": 13.705161581675842,
+          "ci95": [
+            13.636977951395322,
+            13.77141780042387
+          ],
+          "n_independent_states": 20
+        },
+        "cmd_jerk": {
+          "value": 4282.666566501275,
+          "ci95": [
+            4234.443709003803,
+            4330.450116598049
+          ],
+          "n_independent_states": 20
+        },
+        "dropout_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "jump_reject_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "contact_steps": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "clipped_action_rate": {
+          "value": 0.005555555555555553,
+          "ci95": [
+            0.005555555555555553,
+            0.005555555555555553
+          ],
+          "n_independent_states": 20
+        },
+        "expected_spike_mean_Hz": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "spike_saturation_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "adc_clip_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "adc_overrange_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "warm_end_tracking_error_mm": {
+          "value": 13.861921960677062,
+          "ci95": [
+            13.813079647674003,
+            13.915005605376631
+          ],
+          "n_independent_states": 20
+        },
+        "jump_outlier_only_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "corrected_RGB_error_median_mm": {
+          "value": 4.6666567067006035,
+          "ci95": [
+            4.644615130457083,
+            4.68965520992353
+          ],
+          "n_independent_states": 20
+        },
+        "corrected_RGB_error_p95_mm": {
+          "value": 8.86715578101781,
+          "ci95": [
+            8.79712308598104,
+            8.932240843724879
+          ],
+          "n_independent_states": 20
+        }
+      }
+    },
+    {
+      "condition": "Q2_Float64_Clean",
+      "model": "EMA",
+      "episodes": 20,
+      "metrics": {
+        "post_rev_rmse_mm": {
+          "value": 20.456412306162115,
+          "ci95": [
+            20.36912969238512,
+            20.547636928194752
+          ],
+          "n_independent_states": 20
+        },
+        "post_rev_overshoot_mm": {
+          "value": 5.155477049211798,
+          "ci95": [
+            5.103536043108814,
+            5.197791084003586
+          ],
+          "n_independent_states": 20
+        },
+        "full_track_rmse_mm": {
+          "value": 16.028302162258342,
+          "ci95": [
+            15.971120379387848,
+            16.08774146363845
+          ],
+          "n_independent_states": 20
+        },
+        "lockon_15mm_pct": {
+          "value": 24.583333333333332,
+          "ci95": [
+            23.916666666666664,
+            25.333333333333336
+          ],
+          "n_independent_states": 20
+        },
+        "lockon_20mm_pct": {
+          "value": 51.25,
+          "ci95": [
+            50.083333333333336,
+            52.333333333333336
+          ],
+          "n_independent_states": 20
+        },
+        "reacquire_15mm_pct": {
+          "value": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ],
+          "n_independent_states": 20
+        },
+        "reacquire_20mm_pct": {
+          "value": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ],
+          "n_independent_states": 20
+        },
+        "eef_jerk_mps3": {
+          "value": 13.471115126812203,
+          "ci95": [
+            13.40957998275674,
+            13.5343443012049
+          ],
+          "n_independent_states": 20
+        },
+        "cmd_jerk": {
+          "value": 4230.30343813988,
+          "ci95": [
+            4188.6191586186405,
+            4270.341679724134
+          ],
+          "n_independent_states": 20
+        },
+        "dropout_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "jump_reject_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "contact_steps": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "clipped_action_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "expected_spike_mean_Hz": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "spike_saturation_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "adc_clip_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "adc_overrange_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "warm_end_tracking_error_mm": {
+          "value": 13.861921960677062,
+          "ci95": [
+            13.813079647674003,
+            13.915005605376631
+          ],
+          "n_independent_states": 20
+        },
+        "jump_outlier_only_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "corrected_RGB_error_median_mm": {
+          "value": 4.666656706694498,
+          "ci95": [
+            4.644615130449501,
+            4.689655209916702
+          ],
+          "n_independent_states": 20
+        },
+        "corrected_RGB_error_p95_mm": {
+          "value": 8.867155781019362,
+          "ci95": [
+            8.797123085982657,
+            8.93224084372569
+          ],
+          "n_independent_states": 20
+        }
+      }
+    },
+    {
+      "condition": "Q2_Float64_Clean",
+      "model": "SNA",
+      "episodes": 20,
+      "metrics": {
+        "post_rev_rmse_mm": {
+          "value": 23.4600681354433,
+          "ci95": [
+            23.372354042360975,
+            23.551082736801664
+          ],
+          "n_independent_states": 20
+        },
+        "post_rev_overshoot_mm": {
+          "value": 6.320392636205217,
+          "ci95": [
+            6.26334766406696,
+            6.369102563615393
+          ],
+          "n_independent_states": 20
+        },
+        "full_track_rmse_mm": {
+          "value": 17.462481901715883,
+          "ci95": [
+            17.40636080725722,
+            17.52039383097093
+          ],
+          "n_independent_states": 20
+        },
+        "lockon_15mm_pct": {
+          "value": 7.916666666666666,
+          "ci95": [
+            7.583333333333333,
+            8.166666666666668
+          ],
+          "n_independent_states": 20
+        },
+        "lockon_20mm_pct": {
+          "value": 35.99999999999999,
+          "ci95": [
+            35.5,
+            36.49999999999999
+          ],
+          "n_independent_states": 20
+        },
+        "reacquire_15mm_pct": {
+          "value": 83.33333333333331,
+          "ci95": [
+            83.33333333333331,
+            83.33333333333331
+          ],
+          "n_independent_states": 20
+        },
+        "reacquire_20mm_pct": {
+          "value": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ],
+          "n_independent_states": 20
+        },
+        "eef_jerk_mps3": {
+          "value": 13.080028199959523,
+          "ci95": [
+            13.02027193617331,
+            13.140306956167203
+          ],
+          "n_independent_states": 20
+        },
+        "cmd_jerk": {
+          "value": 4208.4657006071,
+          "ci95": [
+            4164.761043075497,
+            4251.423216848126
+          ],
+          "n_independent_states": 20
+        },
+        "dropout_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "jump_reject_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "contact_steps": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "clipped_action_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "expected_spike_mean_Hz": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "spike_saturation_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "adc_clip_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "adc_overrange_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "warm_end_tracking_error_mm": {
+          "value": 13.861921960677062,
+          "ci95": [
+            13.813079647674003,
+            13.915005605376631
+          ],
+          "n_independent_states": 20
+        },
+        "jump_outlier_only_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "corrected_RGB_error_median_mm": {
+          "value": 4.666656706699689,
+          "ci95": [
+            4.644615130456058,
+            4.689655209922858
+          ],
+          "n_independent_states": 20
+        },
+        "corrected_RGB_error_p95_mm": {
+          "value": 8.867155781018305,
+          "ci95": [
+            8.79712308598143,
+            8.932240843725475
+          ],
+          "n_independent_states": 20
+        }
+      }
+    },
+    {
+      "condition": "Q2_Float64_Clean",
+      "model": "FNA",
+      "episodes": 20,
+      "metrics": {
+        "post_rev_rmse_mm": {
+          "value": 17.148172731148005,
+          "ci95": [
+            17.061696720919123,
+            17.237727743636192
+          ],
+          "n_independent_states": 20
+        },
+        "post_rev_overshoot_mm": {
+          "value": 3.25726486729285,
+          "ci95": [
+            3.222009493719367,
+            3.2881007555592987
+          ],
+          "n_independent_states": 20
+        },
+        "full_track_rmse_mm": {
+          "value": 14.695676525851246,
+          "ci95": [
+            14.638926879535358,
+            14.754248698150187
+          ],
+          "n_independent_states": 20
+        },
+        "lockon_15mm_pct": {
+          "value": 43.41666666666667,
+          "ci95": [
+            41.66666666666667,
+            45.08333333333333
+          ],
+          "n_independent_states": 20
+        },
+        "lockon_20mm_pct": {
+          "value": 74.99999999999999,
+          "ci95": [
+            73.75,
+            76.16666666666666
+          ],
+          "n_independent_states": 20
+        },
+        "reacquire_15mm_pct": {
+          "value": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ],
+          "n_independent_states": 20
+        },
+        "reacquire_20mm_pct": {
+          "value": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ],
+          "n_independent_states": 20
+        },
+        "eef_jerk_mps3": {
+          "value": 14.390747767396316,
+          "ci95": [
+            14.326486539734736,
+            14.461514567719073
+          ],
+          "n_independent_states": 20
+        },
+        "cmd_jerk": {
+          "value": 4384.285502895686,
+          "ci95": [
+            4341.722660050075,
+            4422.552609792789
+          ],
+          "n_independent_states": 20
+        },
+        "dropout_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "jump_reject_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "contact_steps": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "clipped_action_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "expected_spike_mean_Hz": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "spike_saturation_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "adc_clip_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "adc_overrange_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "warm_end_tracking_error_mm": {
+          "value": 13.861921960677062,
+          "ci95": [
+            13.813079647674003,
+            13.915005605376631
+          ],
+          "n_independent_states": 20
+        },
+        "jump_outlier_only_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "corrected_RGB_error_median_mm": {
+          "value": 4.666656706701591,
+          "ci95": [
+            4.644615130458042,
+            4.689655209925176
+          ],
+          "n_independent_states": 20
+        },
+        "corrected_RGB_error_p95_mm": {
+          "value": 8.867155781017988,
+          "ci95": [
+            8.797123085981037,
+            8.93224084372518
+          ],
+          "n_independent_states": 20
+        }
+      }
+    },
+    {
+      "condition": "Q3_Float64_Shake",
+      "model": "BA",
+      "episodes": 20,
+      "metrics": {
+        "post_rev_rmse_mm": {
+          "value": 19.408699466280275,
+          "ci95": [
+            19.207155474796096,
+            19.62381437364993
+          ],
+          "n_independent_states": 20
+        },
+        "post_rev_overshoot_mm": {
+          "value": 5.484388375983511,
+          "ci95": [
+            5.235664297783427,
+            5.733928177383464
+          ],
+          "n_independent_states": 20
+        },
+        "full_track_rmse_mm": {
+          "value": 16.02157258052216,
+          "ci95": [
+            15.905019791673357,
+            16.139877186938758
+          ],
+          "n_independent_states": 20
+        },
+        "lockon_15mm_pct": {
+          "value": 36.33333333333333,
+          "ci95": [
+            34.916666666666664,
+            37.75
+          ],
+          "n_independent_states": 20
+        },
+        "lockon_20mm_pct": {
+          "value": 58.333333333333336,
+          "ci95": [
+            56.916666666666664,
+            59.833333333333336
+          ],
+          "n_independent_states": 20
+        },
+        "reacquire_15mm_pct": {
+          "value": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ],
+          "n_independent_states": 20
+        },
+        "reacquire_20mm_pct": {
+          "value": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ],
+          "n_independent_states": 20
+        },
+        "eef_jerk_mps3": {
+          "value": 18.968239674824666,
+          "ci95": [
+            18.659451774180802,
+            19.272571490181644
+          ],
+          "n_independent_states": 20
+        },
+        "cmd_jerk": {
+          "value": 6197.249174443354,
+          "ci95": [
+            6076.62314026546,
+            6323.413088782758
+          ],
+          "n_independent_states": 20
+        },
+        "dropout_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "jump_reject_rate": {
+          "value": 0.00047619047619047624,
+          "ci95": [
+            0.0,
+            0.0014285714285714288
+          ],
+          "n_independent_states": 20
+        },
+        "contact_steps": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "clipped_action_rate": {
+          "value": 0.008333333333333333,
+          "ci95": [
+            0.005555555555555555,
+            0.01111111111111111
+          ],
+          "n_independent_states": 20
+        },
+        "expected_spike_mean_Hz": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "spike_saturation_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "adc_clip_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "adc_overrange_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "warm_end_tracking_error_mm": {
+          "value": 15.000672188567943,
+          "ci95": [
+            14.329449387206454,
+            15.714677432160384
+          ],
+          "n_independent_states": 20
+        },
+        "jump_outlier_only_rate": {
+          "value": 0.00047619047619047624,
+          "ci95": [
+            0.0,
+            0.0014285714285714288
+          ],
+          "n_independent_states": 20
+        },
+        "corrected_RGB_error_median_mm": {
+          "value": 5.596156089987138,
+          "ci95": [
+            5.537389216928326,
+            5.656546016802637
+          ],
+          "n_independent_states": 20
+        },
+        "corrected_RGB_error_p95_mm": {
+          "value": 12.641433929916104,
+          "ci95": [
+            12.316972667727908,
+            12.962362243611087
+          ],
+          "n_independent_states": 20
+        }
+      }
+    },
+    {
+      "condition": "Q3_Float64_Shake",
+      "model": "IIR2",
+      "episodes": 20,
+      "metrics": {
+        "post_rev_rmse_mm": {
+          "value": 21.483219451576986,
+          "ci95": [
+            21.25994108061262,
+            21.71810576700646
+          ],
+          "n_independent_states": 20
+        },
+        "post_rev_overshoot_mm": {
+          "value": 7.341668730327209,
+          "ci95": [
+            7.044223882425684,
+            7.6309515710365305
+          ],
+          "n_independent_states": 20
+        },
+        "full_track_rmse_mm": {
+          "value": 16.890864864609494,
+          "ci95": [
+            16.771210272895036,
+            17.01420925321504
+          ],
+          "n_independent_states": 20
+        },
+        "lockon_15mm_pct": {
+          "value": 32.58333333333333,
+          "ci95": [
+            31.333333333333325,
+            33.916666666666664
+          ],
+          "n_independent_states": 20
+        },
+        "lockon_20mm_pct": {
+          "value": 49.75000000000001,
+          "ci95": [
+            48.75,
+            50.83333333333333
+          ],
+          "n_independent_states": 20
+        },
+        "reacquire_15mm_pct": {
+          "value": 99.16666666666666,
+          "ci95": [
+            97.49999999999999,
+            100.0
+          ],
+          "n_independent_states": 20
+        },
+        "reacquire_20mm_pct": {
+          "value": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ],
+          "n_independent_states": 20
+        },
+        "eef_jerk_mps3": {
+          "value": 19.11911880112363,
+          "ci95": [
+            18.757901902036583,
+            19.47201127565807
+          ],
+          "n_independent_states": 20
+        },
+        "cmd_jerk": {
+          "value": 6660.749674948522,
+          "ci95": [
+            6523.673098865035,
+            6812.786127467732
+          ],
+          "n_independent_states": 20
+        },
+        "dropout_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "jump_reject_rate": {
+          "value": 0.00047619047619047624,
+          "ci95": [
+            0.0,
+            0.0014285714285714288
+          ],
+          "n_independent_states": 20
+        },
+        "contact_steps": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "clipped_action_rate": {
+          "value": 0.02194444444444444,
+          "ci95": [
+            0.018333333333333326,
+            0.02583333333333333
+          ],
+          "n_independent_states": 20
+        },
+        "expected_spike_mean_Hz": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "spike_saturation_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "adc_clip_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "adc_overrange_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "warm_end_tracking_error_mm": {
+          "value": 15.000672188567943,
+          "ci95": [
+            14.329449387206454,
+            15.714677432160384
+          ],
+          "n_independent_states": 20
+        },
+        "jump_outlier_only_rate": {
+          "value": 0.00047619047619047624,
+          "ci95": [
+            0.0,
+            0.0014285714285714288
+          ],
+          "n_independent_states": 20
+        },
+        "corrected_RGB_error_median_mm": {
+          "value": 5.596156089986752,
+          "ci95": [
+            5.537389216927624,
+            5.656546016802073
+          ],
+          "n_independent_states": 20
+        },
+        "corrected_RGB_error_p95_mm": {
+          "value": 12.641433929916497,
+          "ci95": [
+            12.316972667728034,
+            12.962362243610995
+          ],
+          "n_independent_states": 20
+        }
+      }
+    },
+    {
+      "condition": "Q3_Float64_Shake",
+      "model": "IIR2_scaled",
+      "episodes": 20,
+      "metrics": {
+        "post_rev_rmse_mm": {
+          "value": 21.483219451576986,
+          "ci95": [
+            21.25994108061262,
+            21.71810576700646
+          ],
+          "n_independent_states": 20
+        },
+        "post_rev_overshoot_mm": {
+          "value": 7.341668730327209,
+          "ci95": [
+            7.044223882425684,
+            7.6309515710365305
+          ],
+          "n_independent_states": 20
+        },
+        "full_track_rmse_mm": {
+          "value": 16.890864864609494,
+          "ci95": [
+            16.771210272895036,
+            17.01420925321504
+          ],
+          "n_independent_states": 20
+        },
+        "lockon_15mm_pct": {
+          "value": 32.58333333333333,
+          "ci95": [
+            31.333333333333325,
+            33.916666666666664
+          ],
+          "n_independent_states": 20
+        },
+        "lockon_20mm_pct": {
+          "value": 49.75000000000001,
+          "ci95": [
+            48.75,
+            50.83333333333333
+          ],
+          "n_independent_states": 20
+        },
+        "reacquire_15mm_pct": {
+          "value": 99.16666666666666,
+          "ci95": [
+            97.49999999999999,
+            100.0
+          ],
+          "n_independent_states": 20
+        },
+        "reacquire_20mm_pct": {
+          "value": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ],
+          "n_independent_states": 20
+        },
+        "eef_jerk_mps3": {
+          "value": 19.11911880112363,
+          "ci95": [
+            18.757901902036583,
+            19.47201127565807
+          ],
+          "n_independent_states": 20
+        },
+        "cmd_jerk": {
+          "value": 6660.749674948522,
+          "ci95": [
+            6523.673098865035,
+            6812.786127467732
+          ],
+          "n_independent_states": 20
+        },
+        "dropout_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "jump_reject_rate": {
+          "value": 0.00047619047619047624,
+          "ci95": [
+            0.0,
+            0.0014285714285714288
+          ],
+          "n_independent_states": 20
+        },
+        "contact_steps": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "clipped_action_rate": {
+          "value": 0.02194444444444444,
+          "ci95": [
+            0.018333333333333326,
+            0.02583333333333333
+          ],
+          "n_independent_states": 20
+        },
+        "expected_spike_mean_Hz": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "spike_saturation_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "adc_clip_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "adc_overrange_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "warm_end_tracking_error_mm": {
+          "value": 15.000672188567943,
+          "ci95": [
+            14.329449387206454,
+            15.714677432160384
+          ],
+          "n_independent_states": 20
+        },
+        "jump_outlier_only_rate": {
+          "value": 0.00047619047619047624,
+          "ci95": [
+            0.0,
+            0.0014285714285714288
+          ],
+          "n_independent_states": 20
+        },
+        "corrected_RGB_error_median_mm": {
+          "value": 5.596156089986752,
+          "ci95": [
+            5.537389216927624,
+            5.656546016802073
+          ],
+          "n_independent_states": 20
+        },
+        "corrected_RGB_error_p95_mm": {
+          "value": 12.641433929916497,
+          "ci95": [
+            12.316972667728034,
+            12.962362243610995
+          ],
+          "n_independent_states": 20
+        }
+      }
+    },
+    {
+      "condition": "Q3_Float64_Shake",
+      "model": "EMA",
+      "episodes": 20,
+      "metrics": {
+        "post_rev_rmse_mm": {
+          "value": 20.40541905428872,
+          "ci95": [
+            20.20801141443413,
+            20.616553849448675
+          ],
+          "n_independent_states": 20
+        },
+        "post_rev_overshoot_mm": {
+          "value": 5.49335955359469,
+          "ci95": [
+            5.259943258121773,
+            5.726440864430481
+          ],
+          "n_independent_states": 20
+        },
+        "full_track_rmse_mm": {
+          "value": 16.414691346329963,
+          "ci95": [
+            16.300630338197898,
+            16.529773611572015
+          ],
+          "n_independent_states": 20
+        },
+        "lockon_15mm_pct": {
+          "value": 27.666666666666664,
+          "ci95": [
+            25.666666666666664,
+            29.749999999999993
+          ],
+          "n_independent_states": 20
+        },
+        "lockon_20mm_pct": {
+          "value": 52.333333333333336,
+          "ci95": [
+            51.00000000000001,
+            53.58333333333333
+          ],
+          "n_independent_states": 20
+        },
+        "reacquire_15mm_pct": {
+          "value": 98.33333333333333,
+          "ci95": [
+            95.83333333333333,
+            100.0
+          ],
+          "n_independent_states": 20
+        },
+        "reacquire_20mm_pct": {
+          "value": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ],
+          "n_independent_states": 20
+        },
+        "eef_jerk_mps3": {
+          "value": 17.942112128128947,
+          "ci95": [
+            17.656691951591245,
+            18.227625370606514
+          ],
+          "n_independent_states": 20
+        },
+        "cmd_jerk": {
+          "value": 6172.46891872754,
+          "ci95": [
+            6046.284332298494,
+            6303.139188236001
+          ],
+          "n_independent_states": 20
+        },
+        "dropout_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "jump_reject_rate": {
+          "value": 0.00047619047619047624,
+          "ci95": [
+            0.0,
+            0.0014285714285714288
+          ],
+          "n_independent_states": 20
+        },
+        "contact_steps": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "clipped_action_rate": {
+          "value": 0.0022222222222222222,
+          "ci95": [
+            0.0008333333333333333,
+            0.0036111111111111114
+          ],
+          "n_independent_states": 20
+        },
+        "expected_spike_mean_Hz": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "spike_saturation_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "adc_clip_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "adc_overrange_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "warm_end_tracking_error_mm": {
+          "value": 15.000672188567943,
+          "ci95": [
+            14.329449387206454,
+            15.714677432160384
+          ],
+          "n_independent_states": 20
+        },
+        "jump_outlier_only_rate": {
+          "value": 0.00047619047619047624,
+          "ci95": [
+            0.0,
+            0.0014285714285714288
+          ],
+          "n_independent_states": 20
+        },
+        "corrected_RGB_error_median_mm": {
+          "value": 5.596156089986307,
+          "ci95": [
+            5.537389216927252,
+            5.656546016802257
+          ],
+          "n_independent_states": 20
+        },
+        "corrected_RGB_error_p95_mm": {
+          "value": 12.641433929916342,
+          "ci95": [
+            12.316972667727846,
+            12.962362243610936
+          ],
+          "n_independent_states": 20
+        }
+      }
+    },
+    {
+      "condition": "Q3_Float64_Shake",
+      "model": "SNA",
+      "episodes": 20,
+      "metrics": {
+        "post_rev_rmse_mm": {
+          "value": 23.337992152028683,
+          "ci95": [
+            23.128955089953983,
+            23.560864558012135
+          ],
+          "n_independent_states": 20
+        },
+        "post_rev_overshoot_mm": {
+          "value": 6.775860296969958,
+          "ci95": [
+            6.5216391573666925,
+            7.023788267438928
+          ],
+          "n_independent_states": 20
+        },
+        "full_track_rmse_mm": {
+          "value": 17.779097232671113,
+          "ci95": [
+            17.66712681088019,
+            17.896059491756557
+          ],
+          "n_independent_states": 20
+        },
+        "lockon_15mm_pct": {
+          "value": 10.666666666666668,
+          "ci95": [
+            8.75,
+            12.583333333333336
+          ],
+          "n_independent_states": 20
+        },
+        "lockon_20mm_pct": {
+          "value": 38.25,
+          "ci95": [
+            37.0,
+            39.416666666666664
+          ],
+          "n_independent_states": 20
+        },
+        "reacquire_15mm_pct": {
+          "value": 94.16666666666666,
+          "ci95": [
+            90.83333333333331,
+            97.5
+          ],
+          "n_independent_states": 20
+        },
+        "reacquire_20mm_pct": {
+          "value": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ],
+          "n_independent_states": 20
+        },
+        "eef_jerk_mps3": {
+          "value": 16.38680750045205,
+          "ci95": [
+            16.114219833240313,
+            16.65543709922194
+          ],
+          "n_independent_states": 20
+        },
+        "cmd_jerk": {
+          "value": 5697.240274678408,
+          "ci95": [
+            5588.0018558966585,
+            5808.997979019883
+          ],
+          "n_independent_states": 20
+        },
+        "dropout_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "jump_reject_rate": {
+          "value": 0.00047619047619047624,
+          "ci95": [
+            0.0,
+            0.0014285714285714288
+          ],
+          "n_independent_states": 20
+        },
+        "contact_steps": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "clipped_action_rate": {
+          "value": 0.001388888888888889,
+          "ci95": [
+            0.0005555555555555556,
+            0.0025
+          ],
+          "n_independent_states": 20
+        },
+        "expected_spike_mean_Hz": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "spike_saturation_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "adc_clip_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "adc_overrange_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "warm_end_tracking_error_mm": {
+          "value": 15.000672188567943,
+          "ci95": [
+            14.329449387206454,
+            15.714677432160384
+          ],
+          "n_independent_states": 20
+        },
+        "jump_outlier_only_rate": {
+          "value": 0.00047619047619047624,
+          "ci95": [
+            0.0,
+            0.0014285714285714288
+          ],
+          "n_independent_states": 20
+        },
+        "corrected_RGB_error_median_mm": {
+          "value": 5.596156089986657,
+          "ci95": [
+            5.537389216927609,
+            5.656546016801822
+          ],
+          "n_independent_states": 20
+        },
+        "corrected_RGB_error_p95_mm": {
+          "value": 12.641433929916248,
+          "ci95": [
+            12.316972667727535,
+            12.962362243610714
+          ],
+          "n_independent_states": 20
+        }
+      }
+    },
+    {
+      "condition": "Q3_Float64_Shake",
+      "model": "FNA",
+      "episodes": 20,
+      "metrics": {
+        "post_rev_rmse_mm": {
+          "value": 17.212375938923927,
+          "ci95": [
+            17.023963212195916,
+            17.415366233422276
+          ],
+          "n_independent_states": 20
+        },
+        "post_rev_overshoot_mm": {
+          "value": 3.661990933421284,
+          "ci95": [
+            3.441134855547833,
+            3.8956005489137677
+          ],
+          "n_independent_states": 20
+        },
+        "full_track_rmse_mm": {
+          "value": 15.172294828962094,
+          "ci95": [
+            15.053960288182157,
+            15.292194356518774
+          ],
+          "n_independent_states": 20
+        },
+        "lockon_15mm_pct": {
+          "value": 43.0,
+          "ci95": [
+            41.16666666666666,
+            44.66666666666667
+          ],
+          "n_independent_states": 20
+        },
+        "lockon_20mm_pct": {
+          "value": 73.08333333333334,
+          "ci95": [
+            70.41666666666667,
+            75.83541666666666
+          ],
+          "n_independent_states": 20
+        },
+        "reacquire_15mm_pct": {
+          "value": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ],
+          "n_independent_states": 20
+        },
+        "reacquire_20mm_pct": {
+          "value": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ],
+          "n_independent_states": 20
+        },
+        "eef_jerk_mps3": {
+          "value": 23.189948602348373,
+          "ci95": [
+            22.80351037508852,
+            23.59504482271198
+          ],
+          "n_independent_states": 20
+        },
+        "cmd_jerk": {
+          "value": 8972.300067845417,
+          "ci95": [
+            8738.979095694373,
+            9212.085628583163
+          ],
+          "n_independent_states": 20
+        },
+        "dropout_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "jump_reject_rate": {
+          "value": 0.00047619047619047624,
+          "ci95": [
+            0.0,
+            0.0014285714285714288
+          ],
+          "n_independent_states": 20
+        },
+        "contact_steps": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "clipped_action_rate": {
+          "value": 0.006666666666666666,
+          "ci95": [
+            0.004166666666666667,
+            0.009444444444444445
+          ],
+          "n_independent_states": 20
+        },
+        "expected_spike_mean_Hz": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "spike_saturation_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "adc_clip_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "adc_overrange_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "warm_end_tracking_error_mm": {
+          "value": 15.000672188567943,
+          "ci95": [
+            14.329449387206454,
+            15.714677432160384
+          ],
+          "n_independent_states": 20
+        },
+        "jump_outlier_only_rate": {
+          "value": 0.00047619047619047624,
+          "ci95": [
+            0.0,
+            0.0014285714285714288
+          ],
+          "n_independent_states": 20
+        },
+        "corrected_RGB_error_median_mm": {
+          "value": 5.596156089984527,
+          "ci95": [
+            5.537389216923419,
+            5.656546016797817
+          ],
+          "n_independent_states": 20
+        },
+        "corrected_RGB_error_p95_mm": {
+          "value": 12.641433929916099,
+          "ci95": [
+            12.31697266772764,
+            12.96236224361135
+          ],
+          "n_independent_states": 20
+        }
+      }
+    },
+    {
+      "condition": "Q4_Spiking_Shake",
+      "model": "BA",
+      "episodes": 20,
+      "metrics": {
+        "post_rev_rmse_mm": {
+          "value": 19.73708760764397,
+          "ci95": [
+            19.394311332903435,
+            20.070581948798353
+          ],
+          "n_independent_states": 20
+        },
+        "post_rev_overshoot_mm": {
+          "value": 5.328468306095014,
+          "ci95": [
+            4.903254090068239,
+            5.807465468761422
+          ],
+          "n_independent_states": 20
+        },
+        "full_track_rmse_mm": {
+          "value": 16.40899733323095,
+          "ci95": [
+            16.234983267447475,
+            16.588518204060765
+          ],
+          "n_independent_states": 20
+        },
+        "lockon_15mm_pct": {
+          "value": 30.750000000000007,
+          "ci95": [
+            28.25,
+            33.24999999999999
+          ],
+          "n_independent_states": 20
+        },
+        "lockon_20mm_pct": {
+          "value": 57.5,
+          "ci95": [
+            55.58333333333335,
+            59.33333333333333
+          ],
+          "n_independent_states": 20
+        },
+        "reacquire_15mm_pct": {
+          "value": 98.33333333333333,
+          "ci95": [
+            95.83333333333333,
+            100.0
+          ],
+          "n_independent_states": 20
+        },
+        "reacquire_20mm_pct": {
+          "value": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ],
+          "n_independent_states": 20
+        },
+        "eef_jerk_mps3": {
+          "value": 25.882236037792477,
+          "ci95": [
+            25.43125165294737,
+            26.340848262769796
+          ],
+          "n_independent_states": 20
+        },
+        "cmd_jerk": {
+          "value": 10088.256280639673,
+          "ci95": [
+            9880.727015755094,
+            10311.877180253206
+          ],
+          "n_independent_states": 20
+        },
+        "dropout_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "jump_reject_rate": {
+          "value": 0.00047619047619047624,
+          "ci95": [
+            0.0,
+            0.0014285714285714288
+          ],
+          "n_independent_states": 20
+        },
+        "contact_steps": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "clipped_action_rate": {
+          "value": 0.026111111111111106,
+          "ci95": [
+            0.021388888888888884,
+            0.03138888888888889
+          ],
+          "n_independent_states": 20
+        },
+        "expected_spike_mean_Hz": {
+          "value": 46.41761641416132,
+          "ci95": [
+            46.17672222071327,
+            46.669832763266236
+          ],
+          "n_independent_states": 20
+        },
+        "spike_saturation_rate": {
+          "value": 0.0006770833333333332,
+          "ci95": [
+            0.00041666666666666664,
+            0.0009722222222222219
+          ],
+          "n_independent_states": 20
+        },
+        "adc_clip_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "adc_overrange_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "warm_end_tracking_error_mm": {
+          "value": 15.000672188567943,
+          "ci95": [
+            14.329449387206454,
+            15.714677432160384
+          ],
+          "n_independent_states": 20
+        },
+        "jump_outlier_only_rate": {
+          "value": 0.00047619047619047624,
+          "ci95": [
+            0.0,
+            0.0014285714285714288
+          ],
+          "n_independent_states": 20
+        },
+        "corrected_RGB_error_median_mm": {
+          "value": 5.596156089985919,
+          "ci95": [
+            5.537389216927523,
+            5.65654601680042
+          ],
+          "n_independent_states": 20
+        },
+        "corrected_RGB_error_p95_mm": {
+          "value": 12.641433929915008,
+          "ci95": [
+            12.316972667727352,
+            12.96236224360764
+          ],
+          "n_independent_states": 20
+        }
+      }
+    },
+    {
+      "condition": "Q4_Spiking_Shake",
+      "model": "IIR2",
+      "episodes": 20,
+      "metrics": {
+        "post_rev_rmse_mm": {
+          "value": 22.52965438872652,
+          "ci95": [
+            21.973205424691827,
+            23.065047816355097
+          ],
+          "n_independent_states": 20
+        },
+        "post_rev_overshoot_mm": {
+          "value": 7.3898596773687775,
+          "ci95": [
+            6.774294392607181,
+            8.00000077100711
+          ],
+          "n_independent_states": 20
+        },
+        "full_track_rmse_mm": {
+          "value": 18.22282343259771,
+          "ci95": [
+            17.952905016530387,
+            18.491042494612156
+          ],
+          "n_independent_states": 20
+        },
+        "lockon_15mm_pct": {
+          "value": 21.916666666666664,
+          "ci95": [
+            19.749999999999996,
+            23.999999999999996
+          ],
+          "n_independent_states": 20
+        },
+        "lockon_20mm_pct": {
+          "value": 45.83333333333333,
+          "ci95": [
+            43.333333333333336,
+            48.25000000000001
+          ],
+          "n_independent_states": 20
+        },
+        "reacquire_15mm_pct": {
+          "value": 88.33333333333331,
+          "ci95": [
+            83.33333333333331,
+            93.33333333333333
+          ],
+          "n_independent_states": 20
+        },
+        "reacquire_20mm_pct": {
+          "value": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ],
+          "n_independent_states": 20
+        },
+        "eef_jerk_mps3": {
+          "value": 36.90283882876011,
+          "ci95": [
+            36.45731550665393,
+            37.35649635915325
+          ],
+          "n_independent_states": 20
+        },
+        "cmd_jerk": {
+          "value": 16008.066254820984,
+          "ci95": [
+            15603.614248729897,
+            16397.12210731967
+          ],
+          "n_independent_states": 20
+        },
+        "dropout_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "jump_reject_rate": {
+          "value": 0.00047619047619047624,
+          "ci95": [
+            0.0,
+            0.0014285714285714288
+          ],
+          "n_independent_states": 20
+        },
+        "contact_steps": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "clipped_action_rate": {
+          "value": 0.11472222222222221,
+          "ci95": [
+            0.10666666666666666,
+            0.12305555555555554
+          ],
+          "n_independent_states": 20
+        },
+        "expected_spike_mean_Hz": {
+          "value": 16.981931608576737,
+          "ci95": [
+            16.93537294418215,
+            17.030853108553067
+          ],
+          "n_independent_states": 20
+        },
+        "spike_saturation_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "adc_clip_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "adc_overrange_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "warm_end_tracking_error_mm": {
+          "value": 15.000672188567943,
+          "ci95": [
+            14.329449387206454,
+            15.714677432160384
+          ],
+          "n_independent_states": 20
+        },
+        "jump_outlier_only_rate": {
+          "value": 0.00047619047619047624,
+          "ci95": [
+            0.0,
+            0.0014285714285714288
+          ],
+          "n_independent_states": 20
+        },
+        "corrected_RGB_error_median_mm": {
+          "value": 5.596156089986879,
+          "ci95": [
+            5.537389216928275,
+            5.656546016802769
+          ],
+          "n_independent_states": 20
+        },
+        "corrected_RGB_error_p95_mm": {
+          "value": 12.641433929916651,
+          "ci95": [
+            12.316972667727741,
+            12.96236224361124
+          ],
+          "n_independent_states": 20
+        }
+      }
+    },
+    {
+      "condition": "Q4_Spiking_Shake",
+      "model": "IIR2_scaled",
+      "episodes": 20,
+      "metrics": {
+        "post_rev_rmse_mm": {
+          "value": 21.691200512930457,
+          "ci95": [
+            21.358630220870698,
+            22.025188533569953
+          ],
+          "n_independent_states": 20
+        },
+        "post_rev_overshoot_mm": {
+          "value": 7.192428190639386,
+          "ci95": [
+            6.8189801466883795,
+            7.5996972330911605
+          ],
+          "n_independent_states": 20
+        },
+        "full_track_rmse_mm": {
+          "value": 17.151326015605086,
+          "ci95": [
+            17.010498800510565,
+            17.301575794543357
+          ],
+          "n_independent_states": 20
+        },
+        "lockon_15mm_pct": {
+          "value": 29.583333333333325,
+          "ci95": [
+            27.75,
+            31.418749999999978
+          ],
+          "n_independent_states": 20
+        },
+        "lockon_20mm_pct": {
+          "value": 50.166666666666664,
+          "ci95": [
+            48.74999999999999,
+            51.58333333333333
+          ],
+          "n_independent_states": 20
+        },
+        "reacquire_15mm_pct": {
+          "value": 98.33333333333333,
+          "ci95": [
+            95.83333333333333,
+            100.0
+          ],
+          "n_independent_states": 20
+        },
+        "reacquire_20mm_pct": {
+          "value": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ],
+          "n_independent_states": 20
+        },
+        "eef_jerk_mps3": {
+          "value": 24.001626829440234,
+          "ci95": [
+            23.592284708426746,
+            24.426101959645855
+          ],
+          "n_independent_states": 20
+        },
+        "cmd_jerk": {
+          "value": 9375.822826616128,
+          "ci95": [
+            9147.026710186497,
+            9608.453851596045
+          ],
+          "n_independent_states": 20
+        },
+        "dropout_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "jump_reject_rate": {
+          "value": 0.00047619047619047624,
+          "ci95": [
+            0.0,
+            0.0014285714285714288
+          ],
+          "n_independent_states": 20
+        },
+        "contact_steps": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "clipped_action_rate": {
+          "value": 0.034166666666666665,
+          "ci95": [
+            0.02944444444444444,
+            0.03916666666666667
+          ],
+          "n_independent_states": 20
+        },
+        "expected_spike_mean_Hz": {
+          "value": 31.18654498396175,
+          "ci95": [
+            31.045263822752187,
+            31.334997263337588
+          ],
+          "n_independent_states": 20
+        },
+        "spike_saturation_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "adc_clip_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "adc_overrange_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "warm_end_tracking_error_mm": {
+          "value": 15.000672188567943,
+          "ci95": [
+            14.329449387206454,
+            15.714677432160384
+          ],
+          "n_independent_states": 20
+        },
+        "jump_outlier_only_rate": {
+          "value": 0.00047619047619047624,
+          "ci95": [
+            0.0,
+            0.0014285714285714288
+          ],
+          "n_independent_states": 20
+        },
+        "corrected_RGB_error_median_mm": {
+          "value": 5.5961560899862155,
+          "ci95": [
+            5.537389216927425,
+            5.656546016802001
+          ],
+          "n_independent_states": 20
+        },
+        "corrected_RGB_error_p95_mm": {
+          "value": 12.641433929915882,
+          "ci95": [
+            12.316972667727649,
+            12.962362243610368
+          ],
+          "n_independent_states": 20
+        }
+      }
+    },
+    {
+      "condition": "Q4_Spiking_Shake",
+      "model": "EMA",
+      "episodes": 20,
+      "metrics": {
+        "post_rev_rmse_mm": {
+          "value": 21.332994765442717,
+          "ci95": [
+            20.82098440503382,
+            21.85013749700966
+          ],
+          "n_independent_states": 20
+        },
+        "post_rev_overshoot_mm": {
+          "value": 5.464271423648568,
+          "ci95": [
+            4.949740176987392,
+            5.957120750596747
+          ],
+          "n_independent_states": 20
+        },
+        "full_track_rmse_mm": {
+          "value": 17.726518667802402,
+          "ci95": [
+            17.4631198234597,
+            18.0035363755065
+          ],
+          "n_independent_states": 20
+        },
+        "lockon_15mm_pct": {
+          "value": 20.833333333333336,
+          "ci95": [
+            18.083333333333332,
+            23.666666666666664
+          ],
+          "n_independent_states": 20
+        },
+        "lockon_20mm_pct": {
+          "value": 48.58333333333333,
+          "ci95": [
+            45.5,
+            51.5
+          ],
+          "n_independent_states": 20
+        },
+        "reacquire_15mm_pct": {
+          "value": 92.49999999999999,
+          "ci95": [
+            88.33333333333331,
+            96.66666666666666
+          ],
+          "n_independent_states": 20
+        },
+        "reacquire_20mm_pct": {
+          "value": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ],
+          "n_independent_states": 20
+        },
+        "eef_jerk_mps3": {
+          "value": 36.86918621245151,
+          "ci95": [
+            36.159648159448025,
+            37.623912672531006
+          ],
+          "n_independent_states": 20
+        },
+        "cmd_jerk": {
+          "value": 15941.005472894914,
+          "ci95": [
+            15487.403676583395,
+            16392.737838994795
+          ],
+          "n_independent_states": 20
+        },
+        "dropout_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "jump_reject_rate": {
+          "value": 0.00047619047619047624,
+          "ci95": [
+            0.0,
+            0.0014285714285714288
+          ],
+          "n_independent_states": 20
+        },
+        "contact_steps": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "clipped_action_rate": {
+          "value": 0.0975,
+          "ci95": [
+            0.09055555555555554,
+            0.10500000000000001
+          ],
+          "n_independent_states": 20
+        },
+        "expected_spike_mean_Hz": {
+          "value": 16.98355950266751,
+          "ci95": [
+            16.937523669203223,
+            17.03095618104804
+          ],
+          "n_independent_states": 20
+        },
+        "spike_saturation_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "adc_clip_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "adc_overrange_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "warm_end_tracking_error_mm": {
+          "value": 15.000672188567943,
+          "ci95": [
+            14.329449387206454,
+            15.714677432160384
+          ],
+          "n_independent_states": 20
+        },
+        "jump_outlier_only_rate": {
+          "value": 0.00047619047619047624,
+          "ci95": [
+            0.0,
+            0.0014285714285714288
+          ],
+          "n_independent_states": 20
+        },
+        "corrected_RGB_error_median_mm": {
+          "value": 5.5961560899868,
+          "ci95": [
+            5.537389216927896,
+            5.656546016802505
+          ],
+          "n_independent_states": 20
+        },
+        "corrected_RGB_error_p95_mm": {
+          "value": 12.641433929915893,
+          "ci95": [
+            12.316972667727393,
+            12.962362243610826
+          ],
+          "n_independent_states": 20
+        }
+      }
+    },
+    {
+      "condition": "Q4_Spiking_Shake",
+      "model": "SNA",
+      "episodes": 20,
+      "metrics": {
+        "post_rev_rmse_mm": {
+          "value": 23.273110517086334,
+          "ci95": [
+            22.979030028056805,
+            23.581638798644562
+          ],
+          "n_independent_states": 20
+        },
+        "post_rev_overshoot_mm": {
+          "value": 7.911931642801621,
+          "ci95": [
+            7.588965705511776,
+            8.263941973217788
+          ],
+          "n_independent_states": 20
+        },
+        "full_track_rmse_mm": {
+          "value": 19.59416548114816,
+          "ci95": [
+            19.46195111823398,
+            19.736045376836028
+          ],
+          "n_independent_states": 20
+        },
+        "lockon_15mm_pct": {
+          "value": 6.416666666666667,
+          "ci95": [
+            5.416666666666667,
+            7.583333333333333
+          ],
+          "n_independent_states": 20
+        },
+        "lockon_20mm_pct": {
+          "value": 31.333333333333332,
+          "ci95": [
+            28.581249999999994,
+            34.08333333333333
+          ],
+          "n_independent_states": 20
+        },
+        "reacquire_15mm_pct": {
+          "value": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ],
+          "n_independent_states": 20
+        },
+        "reacquire_20mm_pct": {
+          "value": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ],
+          "n_independent_states": 20
+        },
+        "eef_jerk_mps3": {
+          "value": 19.87418420077279,
+          "ci95": [
+            19.58566858408761,
+            20.18679341702189
+          ],
+          "n_independent_states": 20
+        },
+        "cmd_jerk": {
+          "value": 7907.018572265757,
+          "ci95": [
+            7712.0451406203065,
+            8105.883466555883
+          ],
+          "n_independent_states": 20
+        },
+        "dropout_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "jump_reject_rate": {
+          "value": 0.00047619047619047624,
+          "ci95": [
+            0.0,
+            0.0014285714285714288
+          ],
+          "n_independent_states": 20
+        },
+        "contact_steps": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "clipped_action_rate": {
+          "value": 0.0016666666666666666,
+          "ci95": [
+            0.0005555555555555556,
+            0.002777777777777778
+          ],
+          "n_independent_states": 20
+        },
+        "expected_spike_mean_Hz": {
+          "value": 20.50689666703669,
+          "ci95": [
+            20.453255369341505,
+            20.559377280836156
+          ],
+          "n_independent_states": 20
+        },
+        "spike_saturation_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "adc_clip_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "adc_overrange_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "warm_end_tracking_error_mm": {
+          "value": 15.000672188567943,
+          "ci95": [
+            14.329449387206454,
+            15.714677432160384
+          ],
+          "n_independent_states": 20
+        },
+        "jump_outlier_only_rate": {
+          "value": 0.00047619047619047624,
+          "ci95": [
+            0.0,
+            0.0014285714285714288
+          ],
+          "n_independent_states": 20
+        },
+        "corrected_RGB_error_median_mm": {
+          "value": 5.596156089986658,
+          "ci95": [
+            5.537389216927427,
+            5.65654601680252
+          ],
+          "n_independent_states": 20
+        },
+        "corrected_RGB_error_p95_mm": {
+          "value": 12.641433929916472,
+          "ci95": [
+            12.31697266772819,
+            12.962362243611421
+          ],
+          "n_independent_states": 20
+        }
+      }
+    },
+    {
+      "condition": "Q4_Spiking_Shake",
+      "model": "FNA",
+      "episodes": 20,
+      "metrics": {
+        "post_rev_rmse_mm": {
+          "value": 17.361199602885417,
+          "ci95": [
+            17.06597183049449,
+            17.65478767650999
+          ],
+          "n_independent_states": 20
+        },
+        "post_rev_overshoot_mm": {
+          "value": 3.543691291111531,
+          "ci95": [
+            3.21132098731957,
+            3.9279296547531364
+          ],
+          "n_independent_states": 20
+        },
+        "full_track_rmse_mm": {
+          "value": 15.380245341925056,
+          "ci95": [
+            15.252351808903196,
+            15.529129130942199
+          ],
+          "n_independent_states": 20
+        },
+        "lockon_15mm_pct": {
+          "value": 38.666666666666664,
+          "ci95": [
+            36.08125,
+            41.25000000000001
+          ],
+          "n_independent_states": 20
+        },
+        "lockon_20mm_pct": {
+          "value": 72.41666666666666,
+          "ci95": [
+            69.75,
+            75.08333333333331
+          ],
+          "n_independent_states": 20
+        },
+        "reacquire_15mm_pct": {
+          "value": 99.16666666666666,
+          "ci95": [
+            97.49999999999999,
+            100.0
+          ],
+          "n_independent_states": 20
+        },
+        "reacquire_20mm_pct": {
+          "value": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ],
+          "n_independent_states": 20
+        },
+        "eef_jerk_mps3": {
+          "value": 27.183489790837797,
+          "ci95": [
+            26.634972061519253,
+            27.774189910378002
+          ],
+          "n_independent_states": 20
+        },
+        "cmd_jerk": {
+          "value": 11150.634829654573,
+          "ci95": [
+            10821.516807993665,
+            11495.26636912884
+          ],
+          "n_independent_states": 20
+        },
+        "dropout_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "jump_reject_rate": {
+          "value": 0.00047619047619047624,
+          "ci95": [
+            0.0,
+            0.0014285714285714288
+          ],
+          "n_independent_states": 20
+        },
+        "contact_steps": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "clipped_action_rate": {
+          "value": 0.01916666666666667,
+          "ci95": [
+            0.015555555555555553,
+            0.02277777777777778
+          ],
+          "n_independent_states": 20
+        },
+        "expected_spike_mean_Hz": {
+          "value": 31.19609832045169,
+          "ci95": [
+            31.05721817888207,
+            31.340325931004497
+          ],
+          "n_independent_states": 20
+        },
+        "spike_saturation_rate": {
+          "value": 0.0014930555555555556,
+          "ci95": [
+            0.0011631944444444446,
+            0.0018229166666666665
+          ],
+          "n_independent_states": 20
+        },
+        "adc_clip_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "adc_overrange_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_independent_states": 20
+        },
+        "warm_end_tracking_error_mm": {
+          "value": 15.000672188567943,
+          "ci95": [
+            14.329449387206454,
+            15.714677432160384
+          ],
+          "n_independent_states": 20
+        },
+        "jump_outlier_only_rate": {
+          "value": 0.00047619047619047624,
+          "ci95": [
+            0.0,
+            0.0014285714285714288
+          ],
+          "n_independent_states": 20
+        },
+        "corrected_RGB_error_median_mm": {
+          "value": 5.596156089986667,
+          "ci95": [
+            5.537389216928176,
+            5.656546016802296
+          ],
+          "n_independent_states": 20
+        },
+        "corrected_RGB_error_p95_mm": {
+          "value": 12.641433929916172,
+          "ci95": [
+            12.316972667728159,
+            12.962362243610846
+          ],
+          "n_independent_states": 20
+        }
+      }
+    }
+  ],
+  "protocol_sha256": "4d0f70508c5aebc39e860167a4e039d5e7a5715a02b3e6cf3db634fe12236fec",
+  "locks_sha256": {
+    "dev_parallax_lock": "05e2da697b4aaffde90d57f4945d26e40e48a9131abf95ce0d5fdb332fcc0809",
+    "stage0_servo_lock": "9d1c3602e7b8b7c7d8521ebc30710eddaf752fb6444a17d702d02e3354b75471",
+    "stage0_hardware_lock": "c794a30675159d3d04e1680363cde5a4165634f54a79428b2ee64ae87650bf21",
+    "protocol7b": "4d0f70508c5aebc39e860167a4e039d5e7a5715a02b3e6cf3db634fe12236fec",
+    "stage0_precheck_and_lock": "28b8ccfe75819c5c96db830bd9b99d3a6aa448308d74f8e5bf96b4eb2d6f76f1"
+  },
+  "Test_retuning": false,
+  "all_runs_retained_including_contacts_dropouts": true,
+  "ideal_IIR_equivalence_all20_exact": true,
+  "limitations": [
+    "Software finite-bin Bernoulli/Binomial count readout,not exactPoisson or membraneLIF or physical chip",
+    "Fixed directiongain does not ensure equal total firing/metabolic budget",
+    "4-bit signed symmetric15codes -7..7,one nominal signedcode unused; rail occupancy and overrange separate",
+    "Phase/mirror/speed/controller differ from07;no direct effect attribution from crossversion aggregate",
+    "All signed-rank p-values exploratory and unadjusted",
+    "No-FF GIF anchor is Q2 clean baseline; no velocitywire,not an additional Q1a arm"
+  ]
+}

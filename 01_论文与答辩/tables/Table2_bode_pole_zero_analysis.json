@@ -1,0 +1,563 @@
+{
+  "status": "complete",
+  "systems": {
+    "BA": {
+      "poles_rad_s": [
+        [
+          -16.666666666666814,
+          0.0
+        ],
+        [
+          -19.333333333333165,
+          0.0
+        ]
+      ],
+      "DC_gain": 3.0344827586206904,
+      "zeros_rad_s": [
+        -58.66666666666667
+      ],
+      "relative_degree": 1,
+      "asymptotic_rolloff_dB_dec": -20,
+      "DC_gain_frozen_one_second_calibration": 3.0344818955335735
+    },
+    "IIR2": {
+      "poles_rad_s": [
+        [
+          -11.9,
+          7.374957626996916
+        ],
+        [
+          -11.9,
+          -7.374957626996916
+        ]
+      ],
+      "DC_gain": 1.0,
+      "zeros_rad_s": [],
+      "relative_degree": 2,
+      "asymptotic_rolloff_dB_dec": -40
+    },
+    "SNA": {
+      "poles_rad_s": [
+        [
+          -5.49242580461534,
+          0.0
+        ]
+      ],
+      "DC_gain": 3.0344818955335735
+    },
+    "FNA": {
+      "poles_rad_s": [
+        [
+          -16.666666666666668,
+          0.0
+        ]
+      ],
+      "DC_gain": 3.0344818955335735
+    },
+    "EMA_cont_equiv": {
+      "poles_rad_s": [
+        [
+          -8.615658321849084,
+          0.0
+        ]
+      ],
+      "DC_gain": 1.0
+    }
+  },
+  "frequency_grid_Hz": [
+    0.05,
+    0.05104975373439365,
+    0.05212154712684481,
+    0.053215842901620417,
+    0.05433311349791807,
+    0.05547384127383158,
+    0.0566385187145989,
+    0.057827648645222406,
+    0.05904174444755297,
+    0.06028133028193167,
+    0.061546941313485176,
+    0.06283912394317198,
+    0.06415843604367939,
+    0.06550544720027358,
+    0.0668807389567059,
+    0.06828490506628208,
+    0.06971855174820302,
+    0.07118229794928693,
+    0.07267677561118666,
+    0.07420262994321732,
+    0.07576051970091181,
+    0.07735111747042456,
+    0.07897510995890657,
+    0.08063319829097686,
+    0.082326098311418,
+    0.08405454089422743,
+    0.08581927225815666,
+    0.08762105428887558,
+    0.08946066486790077,
+    0.09133889820842914,
+    0.09325656519822316,
+    0.09521449374969443,
+    0.09721352915733729,
+    0.09925453446266733,
+    0.10133839082682114,
+    0.10346599791097917,
+    0.10563827426477551,
+    0.10785615772286253,
+    0.1101206058098011,
+    0.1124325961534517,
+    0.11479312690704495,
+    0.1172032171801129,
+    0.11966390747846839,
+    0.12217626015342162,
+    0.12474135986042777,
+    0.1273603140273643,
+    0.13003425333263985,
+    0.13276433219334047,
+    0.13555172926362527,
+    0.1383976479435855,
+    0.14130331689878708,
+    0.14426999059072135,
+    0.14729894981839234,
+    0.15039150227127482,
+    0.15354898309388168,
+    0.15677275546218475,
+    0.16006421117213704,
+    0.16342477124055158,
+    0.1668558865185956,
+    0.17035903831816485,
+    0.17393573905140897,
+    0.17758753288368376,
+    0.1813159964002119,
+    0.1851227392867405,
+    0.18900940502448935,
+    0.19297767159968904,
+    0.19702925222801637,
+    0.20116589609423943,
+    0.205389389107391,
+    0.20970155467179732,
+    0.21410425447429487,
+    0.21859938928797418,
+    0.22318889979279866,
+    0.22787476741345278,
+    0.23265901517478002,
+    0.23754370857518153,
+    0.24253095647835193,
+    0.24762291202373632,
+    0.2528217735561033,
+    0.25812978557463434,
+    0.26354923970193855,
+    0.269082475673413,
+    0.27473188234737417,
+    0.28049989873639736,
+    0.2863890150603089,
+    0.2924017738212866,
+    0.2985407709015312,
+    0.3048086566839841,
+    0.31120813719657475,
+    0.3177419752804908,
+    0.32441299178297706,
+    0.33122406677517713,
+    0.3381781407955432,
+    0.3452782161193517,
+    0.35252735805487323,
+    0.359928696266754,
+    0.3674854261271833,
+    0.37520081009542855,
+    0.38307817912633274,
+    0.39112093410838467,
+    0.3993325473319809,
+    0.40771656398851464,
+    0.41627660370093666,
+    0.425016362086452,
+    0.43393961235202533,
+    0.443050206923383,
+    0.45235207910821706,
+    0.46184924479430894,
+    0.47154580418330344,
+    0.4814459435608851,
+    0.49155393710411965,
+    0.5018741487267387,
+    0.5124110339631697,
+    0.5231691418921167,
+    0.5341531171005323,
+    0.5453677016888185,
+    0.556817737318129,
+    0.5685081673006558,
+    0.5804440387337992,
+    0.5926305046791461,
+    0.6050728263871967,
+    0.6177763755687988,
+    0.6307466367142693,
+    0.6439892094612103,
+    0.6575098110120332,
+    0.6713142786022402,
+    0.68540857202053,
+    0.6997987761818099,
+    0.7144911037542293,
+    0.7294918978413703,
+    0.7448076347207486,
+    0.7604449266398089,
+    0.776410524670626,
+    0.792711321624537,
+    0.8093543550279668,
+    0.8263468101607344,
+    0.8436960231581453,
+    0.8614094841782122,
+    0.8794948406353761,
+    0.8979599005021154,
+    0.9168126356798725,
+    0.9360611854407573,
+    0.9557138599415057,
+    0.9757791438112131,
+    0.9962656998143986,
+    1.0171823725909686,
+    1.0385381924747041,
+    1.0603423793919193,
+    1.0826043468419704,
+    1.105333705961334,
+    1.1285402696730158,
+    1.1522340569230738,
+    1.176425297006085,
+    1.201124433981431,
+    1.2263421311823013,
+    1.2520892758193594,
+    1.2783769836810719,
+    1.3052166039327149,
+    1.3326197240161344,
+    1.360598174652386,
+    1.3891640349493977,
+    1.4183296376168675,
+    1.448107574290658,
+    1.4785107009689658,
+    1.5095521435626291,
+    1.5412453035619655,
+    1.5736038638225838,
+    1.6066417944726648,
+    1.6403733589442768,
+    1.6748131201313103,
+    1.7099759466766973,
+    1.745877019391641,
+    1.782531837809611,
+    1.8199562268779357,
+    1.8581663437898979,
+    1.89717868496026,
+    1.9370100931472418,
+    1.9776777647240324,
+    2.0,
+    2.0191992571029607,
+    2.0615924963155354,
+    2.104875784751639,
+    2.1490678090611968,
+    2.1941876482217406,
+    2.2402547817753646,
+    2.2872890982386047,
+    2.3353109036888826,
+    2.3843409305312355,
+    2.434400346449093,
+    2.485510763542976,
+    2.5376942476610735,
+    2.5909733279257057,
+    2.645371006459793,
+    2.700910768317551,
+    2.7576165916236604,
+    2.8155129579253173,
+    2.8746248627616358,
+    2.9349778264549333,
+    2.9965979051286067,
+    3.059511701956308,
+    3.1237463786473025,
+    3.1893296671729763,
+    3.2562898817395243,
+    3.3246559310120114,
+    3.394457330595089,
+    3.4657242157757335,
+    3.538487354533516,
+    3.612778160824042,
+    3.688628708141262,
+    3.766071743364521,
+    3.845140700896348,
+    3.9258697170970502,
+    4.0,
+    4.008293645022362,
+    4.092448069470534,
+    4.178369322345313,
+    4.266094498341471,
+    4.355661470959675,
+    4.447108908857567,
+    4.540476292544138,
+    4.63580393142462,
+    4.733132981203219,
+    4.832505461651216,
+    4.933964274748139,
+    5.0375532232037745,
+    5.143317029369077,
+    5.251301354544093,
+    5.3615528186912735,
+    5.474119020562677,
+    5.589048558249701,
+    5.7063910501643,
+    5.826197156460714,
+    5.948518600906884,
+    6.0,
+    6.0734081932151245,
+    6.20091985184162,
+    6.331108627264554,
+    6.464030725751008,
+    6.599743533622862,
+    6.738305642032085,
+    6.879776872256262,
+    7.024218301525189,
+    7.17169228938964,
+    7.322262504643817,
+    7.475993952813031,
+    7.632953004218433,
+    7.793207422631021,
+    7.956826394527251,
+    8.0,
+    8.123880558958795,
+    8.294442038049493,
+    8.468584468132581,
+    8.646383031541593,
+    8.827914489068764,
+    9.013257213104925,
+    9.20249122147508,
+    9.395698211984442,
+    9.592961597689778,
+    9.794366542911177,
+    10.0
+  ],
+  "selected_frequency_comparisons": [
+    {
+      "frequency_Hz": 2.0,
+      "BA_over_IIR2_magnitude": 1.0531768119379283,
+      "BA_phase_advantage_deg": 24.79386260866503
+    },
+    {
+      "frequency_Hz": 4.0,
+      "BA_over_IIR2_magnitude": 1.3840575072594066,
+      "BA_phase_advantage_deg": 40.376469575829205
+    },
+    {
+      "frequency_Hz": 6.0,
+      "BA_over_IIR2_magnitude": 1.6993404452964624,
+      "BA_phase_advantage_deg": 47.509487362646766
+    },
+    {
+      "frequency_Hz": 8.0,
+      "BA_over_IIR2_magnitude": 1.9885853050751343,
+      "BA_phase_advantage_deg": 52.80032135841358
+    },
+    {
+      "frequency_Hz": 10.0,
+      "BA_over_IIR2_magnitude": 2.2767286451035735,
+      "BA_phase_advantage_deg": 57.19150000330565
+    }
+  ],
+  "time_domain_audits": [
+    {
+      "model": "BA",
+      "frequency_Hz": 0.05,
+      "continuous_sinusoid_RK2_relative_error": 7.762028940426586e-08,
+      "held_sinusoid_RK2_vs_exact_discrete_relative_error": 1.993342445093807e-14,
+      "ZOH_vs_continuous_relative_difference": 0.0074761117082489635
+    },
+    {
+      "model": "BA",
+      "frequency_Hz": 0.5,
+      "continuous_sinusoid_RK2_relative_error": 7.767589390589586e-06,
+      "held_sinusoid_RK2_vs_exact_discrete_relative_error": 2.263503612126023e-14,
+      "ZOH_vs_continuous_relative_difference": 0.07481309072275143
+    },
+    {
+      "model": "BA",
+      "frequency_Hz": 2.0,
+      "continuous_sinusoid_RK2_relative_error": 0.000124493362166294,
+      "held_sinusoid_RK2_vs_exact_discrete_relative_error": 4.40843951881687e-14,
+      "ZOH_vs_continuous_relative_difference": 0.3023212396504117
+    },
+    {
+      "model": "BA",
+      "frequency_Hz": 4.0,
+      "continuous_sinusoid_RK2_relative_error": 0.00048227697014245407,
+      "held_sinusoid_RK2_vs_exact_discrete_relative_error": 1.106233701304659e-13,
+      "ZOH_vs_continuous_relative_difference": 0.6234672017203657
+    },
+    {
+      "model": "BA",
+      "frequency_Hz": 6.0,
+      "continuous_sinusoid_RK2_relative_error": 0.0010135795332150454,
+      "held_sinusoid_RK2_vs_exact_discrete_relative_error": 4.5312697358647923e-13,
+      "ZOH_vs_continuous_relative_difference": 0.9822374641260305
+    },
+    {
+      "model": "BA",
+      "frequency_Hz": 8.0,
+      "continuous_sinusoid_RK2_relative_error": 0.0016553104089234384,
+      "held_sinusoid_RK2_vs_exact_discrete_relative_error": 1.5317788645257816e-13,
+      "ZOH_vs_continuous_relative_difference": 1.4056532008398752
+    },
+    {
+      "model": "BA",
+      "frequency_Hz": 10.0,
+      "continuous_sinusoid_RK2_relative_error": 0.002366579908633124,
+      "held_sinusoid_RK2_vs_exact_discrete_relative_error": 7.195628460919407e-13,
+      "ZOH_vs_continuous_relative_difference": 1.9475607877916867
+    },
+    {
+      "model": "IIR2",
+      "frequency_Hz": 0.05,
+      "continuous_sinusoid_RK2_relative_error": 7.713795135428105e-08,
+      "held_sinusoid_RK2_vs_exact_discrete_relative_error": 2.8068379199613364e-15,
+      "ZOH_vs_continuous_relative_difference": 0.007841173958208353
+    },
+    {
+      "model": "IIR2",
+      "frequency_Hz": 0.5,
+      "continuous_sinusoid_RK2_relative_error": 8.242313751860216e-06,
+      "held_sinusoid_RK2_vs_exact_discrete_relative_error": 2.5715033963932363e-15,
+      "ZOH_vs_continuous_relative_difference": 0.07838868911923969
+    },
+    {
+      "model": "IIR2",
+      "frequency_Hz": 2.0,
+      "continuous_sinusoid_RK2_relative_error": 0.00019514911112332404,
+      "held_sinusoid_RK2_vs_exact_discrete_relative_error": 4.567431832269306e-14,
+      "ZOH_vs_continuous_relative_difference": 0.31209790862637876
+    },
+    {
+      "model": "IIR2",
+      "frequency_Hz": 4.0,
+      "continuous_sinusoid_RK2_relative_error": 0.0008596928735159007,
+      "held_sinusoid_RK2_vs_exact_discrete_relative_error": 2.397064839334808e-13,
+      "ZOH_vs_continuous_relative_difference": 0.6138947852342729
+    },
+    {
+      "model": "IIR2",
+      "frequency_Hz": 6.0,
+      "continuous_sinusoid_RK2_relative_error": 0.0019268534486796122,
+      "held_sinusoid_RK2_vs_exact_discrete_relative_error": 7.410348500978602e-13,
+      "ZOH_vs_continuous_relative_difference": 0.8949597731848561
+    },
+    {
+      "model": "IIR2",
+      "frequency_Hz": 8.0,
+      "continuous_sinusoid_RK2_relative_error": 0.0034050151095402644,
+      "held_sinusoid_RK2_vs_exact_discrete_relative_error": 1.0886175484737408e-12,
+      "ZOH_vs_continuous_relative_difference": 1.1545446553405019
+    },
+    {
+      "model": "IIR2",
+      "frequency_Hz": 10.0,
+      "continuous_sinusoid_RK2_relative_error": 0.005300686732982831,
+      "held_sinusoid_RK2_vs_exact_discrete_relative_error": 4.905391505497031e-12,
+      "ZOH_vs_continuous_relative_difference": 1.4576640635326819
+    },
+    {
+      "model": "SNA",
+      "frequency_Hz": 0.05,
+      "continuous_sinusoid_RK2_relative_error": 7.752709208356861e-08,
+      "held_sinusoid_RK2_vs_exact_discrete_relative_error": 3.979387506004991e-15,
+      "ZOH_vs_continuous_relative_difference": 0.00749318131744004
+    },
+    {
+      "model": "SNA",
+      "frequency_Hz": 0.5,
+      "continuous_sinusoid_RK2_relative_error": 6.864026640419981e-06,
+      "held_sinusoid_RK2_vs_exact_discrete_relative_error": 3.8110282078105665e-15,
+      "ZOH_vs_continuous_relative_difference": 0.07496196193484451
+    },
+    {
+      "model": "SNA",
+      "frequency_Hz": 2.0,
+      "continuous_sinusoid_RK2_relative_error": 6.288271622360932e-05,
+      "held_sinusoid_RK2_vs_exact_discrete_relative_error": 5.920514984738178e-14,
+      "ZOH_vs_continuous_relative_difference": 0.3014868558923304
+    },
+    {
+      "model": "SNA",
+      "frequency_Hz": 4.0,
+      "continuous_sinusoid_RK2_relative_error": 0.00019535378900398197,
+      "held_sinusoid_RK2_vs_exact_discrete_relative_error": 2.56705402022447e-13,
+      "ZOH_vs_continuous_relative_difference": 0.6136649224261733
+    },
+    {
+      "model": "SNA",
+      "frequency_Hz": 6.0,
+      "continuous_sinusoid_RK2_relative_error": 0.00040717003396844036,
+      "held_sinusoid_RK2_vs_exact_discrete_relative_error": 3.866916675988044e-13,
+      "ZOH_vs_continuous_relative_difference": 0.9496431974077574
+    },
+    {
+      "model": "SNA",
+      "frequency_Hz": 8.0,
+      "continuous_sinusoid_RK2_relative_error": 0.000701931029271857,
+      "held_sinusoid_RK2_vs_exact_discrete_relative_error": 3.7751071465374893e-13,
+      "ZOH_vs_continuous_relative_difference": 1.328726393603256
+    },
+    {
+      "model": "SNA",
+      "frequency_Hz": 10.0,
+      "continuous_sinusoid_RK2_relative_error": 0.0010804884290477462,
+      "held_sinusoid_RK2_vs_exact_discrete_relative_error": 2.5393615138566346e-13,
+      "ZOH_vs_continuous_relative_difference": 1.7838949891864169
+    },
+    {
+      "model": "FNA",
+      "frequency_Hz": 0.05,
+      "continuous_sinusoid_RK2_relative_error": 7.873453473634144e-08,
+      "held_sinusoid_RK2_vs_exact_discrete_relative_error": 1.1654634434714932e-15,
+      "ZOH_vs_continuous_relative_difference": 0.006770281786782942
+    },
+    {
+      "model": "FNA",
+      "frequency_Hz": 0.5,
+      "continuous_sinusoid_RK2_relative_error": 7.754876614048433e-06,
+      "held_sinusoid_RK2_vs_exact_discrete_relative_error": 3.146464627405297e-15,
+      "ZOH_vs_continuous_relative_difference": 0.06772775285203197
+    },
+    {
+      "model": "FNA",
+      "frequency_Hz": 2.0,
+      "continuous_sinusoid_RK2_relative_error": 0.00010398075412918883,
+      "held_sinusoid_RK2_vs_exact_discrete_relative_error": 1.706458256126604e-14,
+      "ZOH_vs_continuous_relative_difference": 0.27240459873400713
+    },
+    {
+      "model": "FNA",
+      "frequency_Hz": 4.0,
+      "continuous_sinusoid_RK2_relative_error": 0.00031432603900561625,
+      "held_sinusoid_RK2_vs_exact_discrete_relative_error": 3.85700902673778e-14,
+      "ZOH_vs_continuous_relative_difference": 0.5544902771719642
+    },
+    {
+      "model": "FNA",
+      "frequency_Hz": 6.0,
+      "continuous_sinusoid_RK2_relative_error": 0.0005828630234840035,
+      "held_sinusoid_RK2_vs_exact_discrete_relative_error": 2.2590497397831312e-13,
+      "ZOH_vs_continuous_relative_difference": 0.8577508683326426
+    },
+    {
+      "model": "FNA",
+      "frequency_Hz": 8.0,
+      "continuous_sinusoid_RK2_relative_error": 0.000918502147600159,
+      "held_sinusoid_RK2_vs_exact_discrete_relative_error": 3.2838648536769465e-14,
+      "ZOH_vs_continuous_relative_difference": 1.1987046853549375
+    },
+    {
+      "model": "FNA",
+      "frequency_Hz": 10.0,
+      "continuous_sinusoid_RK2_relative_error": 0.001330301560316677,
+      "held_sinusoid_RK2_vs_exact_discrete_relative_error": 2.5507903563045167e-13,
+      "ZOH_vs_continuous_relative_difference": 1.6042507692790113
+    }
+  ],
+  "continuous_sinusoid_RK2_pass": true,
+  "actual_ZOH_RK2_vs_discrete_transfer_pass": true,
+  "caveats": [
+    "BA transfer is an all-active first-harmonic linearization,not every rectified trajectory.",
+    "Frozen G is an empirical1s calibration and differs slightly from exact steady linearDC gain.",
+    "50ms held-input transfer differs from continuous transfer nearNyquist;this is not an RK2 integration error.",
+    "Equivalent continuous EMA pole does not equal its actual discrete frequency response;both are supplied.",
+    "Spiking formula elsewhere uses finite-bin Bernoulli counts,not exactPoisson or a membraneLIF model."
+  ]
+}

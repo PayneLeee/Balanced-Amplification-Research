@@ -1,0 +1,766 @@
+{
+  "all20_exact": true,
+  "states": [
+    {
+      "init": 10,
+      "fields": {
+        "target": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "eef": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "action": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "U": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "estimated_position": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "raw_position": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "contact": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "reversal": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        }
+      },
+      "all_exact": true
+    },
+    {
+      "init": 11,
+      "fields": {
+        "target": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "eef": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "action": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "U": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "estimated_position": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "raw_position": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "contact": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "reversal": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        }
+      },
+      "all_exact": true
+    },
+    {
+      "init": 12,
+      "fields": {
+        "target": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "eef": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "action": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "U": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "estimated_position": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "raw_position": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "contact": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "reversal": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        }
+      },
+      "all_exact": true
+    },
+    {
+      "init": 13,
+      "fields": {
+        "target": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "eef": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "action": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "U": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "estimated_position": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "raw_position": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "contact": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "reversal": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        }
+      },
+      "all_exact": true
+    },
+    {
+      "init": 14,
+      "fields": {
+        "target": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "eef": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "action": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "U": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "estimated_position": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "raw_position": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "contact": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "reversal": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        }
+      },
+      "all_exact": true
+    },
+    {
+      "init": 15,
+      "fields": {
+        "target": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "eef": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "action": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "U": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "estimated_position": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "raw_position": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "contact": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "reversal": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        }
+      },
+      "all_exact": true
+    },
+    {
+      "init": 16,
+      "fields": {
+        "target": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "eef": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "action": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "U": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "estimated_position": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "raw_position": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "contact": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "reversal": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        }
+      },
+      "all_exact": true
+    },
+    {
+      "init": 17,
+      "fields": {
+        "target": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "eef": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "action": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "U": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "estimated_position": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "raw_position": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "contact": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "reversal": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        }
+      },
+      "all_exact": true
+    },
+    {
+      "init": 18,
+      "fields": {
+        "target": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "eef": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "action": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "U": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "estimated_position": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "raw_position": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "contact": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "reversal": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        }
+      },
+      "all_exact": true
+    },
+    {
+      "init": 19,
+      "fields": {
+        "target": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "eef": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "action": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "U": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "estimated_position": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "raw_position": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "contact": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "reversal": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        }
+      },
+      "all_exact": true
+    },
+    {
+      "init": 40,
+      "fields": {
+        "target": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "eef": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "action": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "U": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "estimated_position": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "raw_position": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "contact": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "reversal": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        }
+      },
+      "all_exact": true
+    },
+    {
+      "init": 41,
+      "fields": {
+        "target": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "eef": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "action": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "U": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "estimated_position": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "raw_position": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "contact": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "reversal": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        }
+      },
+      "all_exact": true
+    },
+    {
+      "init": 42,
+      "fields": {
+        "target": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "eef": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "action": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "U": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "estimated_position": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "raw_position": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "contact": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "reversal": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        }
+      },
+      "all_exact": true
+    },
+    {
+      "init": 43,
+      "fields": {
+        "target": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "eef": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "action": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "U": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "estimated_position": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "raw_position": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "contact": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "reversal": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        }
+      },
+      "all_exact": true
+    },
+    {
+      "init": 44,
+      "fields": {
+        "target": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "eef": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "action": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "U": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "estimated_position": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "raw_position": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "contact": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "reversal": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        }
+      },
+      "all_exact": true
+    },
+    {
+      "init": 45,
+      "fields": {
+        "target": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "eef": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "action": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "U": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "estimated_position": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "raw_position": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "contact": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "reversal": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        }
+      },
+      "all_exact": true
+    },
+    {
+      "init": 46,
+      "fields": {
+        "target": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "eef": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "action": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "U": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "estimated_position": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "raw_position": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "contact": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "reversal": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        }
+      },
+      "all_exact": true
+    },
+    {
+      "init": 47,
+      "fields": {
+        "target": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "eef": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "action": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "U": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "estimated_position": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "raw_position": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "contact": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "reversal": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        }
+      },
+      "all_exact": true
+    },
+    {
+      "init": 48,
+      "fields": {
+        "target": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "eef": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "action": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "U": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "estimated_position": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "raw_position": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "contact": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "reversal": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        }
+      },
+      "all_exact": true
+    },
+    {
+      "init": 49,
+      "fields": {
+        "target": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "eef": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "action": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "U": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "estimated_position": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "raw_position": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "contact": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        },
+        "reversal": {
+          "exact": true,
+          "max_abs_difference": 0.0
+        }
+      },
+      "all_exact": true
+    }
+  ],
+  "no_Test_repair": true
+}

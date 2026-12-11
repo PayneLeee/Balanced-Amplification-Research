@@ -1,0 +1,58 @@
+figure,panel,actual_calls,actual_calls_ci_high,actual_calls_ci_low,aggregate_calls_per_simsecond,base_mode,condition,delay_ms,delay_steps,dev_target,episodes,hold_ci_high,hold_ci_low,hold_steps,hold_steps_ci_high,hold_steps_ci_low,label,mean_calls,mean_hold_steps,method,mode,period,seed_clusters,speed,success_ci_high,success_ci_low,success_percent,success_rate,success_rate_ci_high,success_rate_ci_low
+Fig4_closedloop_discrete_triggers,A,,,,,,,,,0.5,40,,,,,,BA,38.175,68.225,,BA,6,,,0.475,0.15,,0.3,,
+Fig4_closedloop_discrete_triggers,A,,,,,,,,,0.5,40,,,,,,IIR2,36.875,65.5,,IIR2,6,,,0.5,0.2,,0.35,,
+Fig4_closedloop_discrete_triggers,A,,,,,,,,,0.5,40,,,,,,EMA,38.275,68.8,,EMA,6,,,0.35,0.1,,0.225,,
+Fig4_closedloop_discrete_triggers,A,,,,,,,,,0.5,40,,,,,,Raw,37.1,72.075,,Raw,6,,,0.35,0.15,,0.25,,
+Fig4_closedloop_discrete_triggers,A,,,,,,,,,0.5,40,,,,,,SNA,36.725,66.625,,SNA,6,,,0.45,0.175,,0.3,,
+Fig4_closedloop_discrete_triggers,A,,,,,,,,,0.5,40,,,,,,FNA,37.925,70.025,,FNA,6,,,0.4,0.125,,0.25,,
+Fig4_closedloop_discrete_triggers,A,,,,,,,,,0.5,40,,,,,,GT-Oracle,42.725,63.25,,GT-Oracle,6,,,0.325,0.05,,0.175,,
+Fig4_closedloop_discrete_triggers,A,,,,,,,,,0.5,40,,,,,,Random,38.45,71.55,,Random,100,,,0.325,0.125,,0.225,,
+Fig4_closedloop_discrete_triggers,A,,,,,,,,,0.5,40,,,,,,Fixed10,38.125,72.4,,Fixed-Periodic,10,,,0.3,0.075,,0.175,,
+Fig4_closedloop_discrete_triggers,A,,,,,,,,,1.5,40,,,,,,Fixed6 (reference),39.65,13.675,,Fixed-Periodic,6,,,0.7,0.525,,0.6,,
+Fig4_closedloop_discrete_triggers,B,,,,,Fixed-Periodic,Reactive Study 2,,,,40,,,,,,,,72.4,,,,,,0.3,0.075,,0.175,,
+Fig4_closedloop_discrete_triggers,B,,,,,BA,Reactive Study 2,,,,40,,,,,,,,68.225,,,,,,0.475,0.15,,0.3,,
+Fig4_closedloop_discrete_triggers,B,,,,,IIR2,Reactive Study 2,,,,40,,,,,,,,65.5,,,,,,0.5,0.2,,0.35,,
+Fig4_closedloop_discrete_triggers,B,,,,,EMA,Reactive Study 2,,,,40,,,,,,,,68.8,,,,,,0.35,0.1,,0.225,,
+Fig4_closedloop_discrete_triggers,B,,,,,GT-Oracle,Reactive Study 2,,,,40,,,,,,,,63.25,,,,,,0.325,0.05,,0.175,,
+Fig4_closedloop_discrete_triggers,B,,,,,Fixed-Periodic,Prefetch Exp 4B,,,,40,0.0,0.0,,,,,,0.0,,,,,,0.65,0.5,,0.575,,
+Fig4_closedloop_discrete_triggers,B,,,,,BA,Prefetch Exp 4B,,,,40,0.0,0.0,,,,,,0.0,,,,,,0.675,0.475,,0.575,,
+Fig4_closedloop_discrete_triggers,B,,,,,IIR2,Prefetch Exp 4B,,,,40,0.0,0.0,,,,,,0.0,,,,,,0.675,0.475,,0.575,,
+Fig4_closedloop_discrete_triggers,B,,,,,EMA,Prefetch Exp 4B,,,,40,0.0,0.0,,,,,,0.0,,,,,,0.75,0.5,,0.625,,
+Fig4_closedloop_discrete_triggers,B,,,,,GT-Oracle,Prefetch Exp 4B,,,,40,0.0,0.0,,,,,,0.0,,,,,,0.7,0.525,,0.6,,
+Fig4_closedloop_discrete_triggers,C,,,,,BA,Matched15-ID Exp4B diagnostic reference,,,,30,,,,,,,,0.0,,,,,,0.7333333333333333,0.4666666666666667,,0.6,,
+Fig4_closedloop_discrete_triggers,C,,,,,IIR2,Matched15-ID Exp4B diagnostic reference,,,,30,,,,,,,,0.0,,,,,,0.7,0.43333333333333335,,0.5666666666666667,,
+Fig4_closedloop_discrete_triggers,C,,,,,EMA,Matched15-ID Exp4B diagnostic reference,,,,30,,,,,,,,0.0,,,,,,0.8,0.4666666666666667,,0.6333333333333333,,
+Fig4_closedloop_discrete_triggers,C,,,,,GT-Oracle,Matched15-ID Exp4B diagnostic reference,,,,30,,,,,,,,0.0,,,,,,0.7666666666666667,0.5333333333333333,,0.6333333333333333,,
+Fig4_closedloop_discrete_triggers,C,,,,,BA,Mechanism Isolation Diagnostic (True Grasp Gate),,,,30,,,,,,,,0.0,,,,,,0.7666666666666667,0.5,,0.6333333333333333,,
+Fig4_closedloop_discrete_triggers,C,,,,,IIR2,Mechanism Isolation Diagnostic (True Grasp Gate),,,,30,,,,,,,,0.0,,,,,,0.7,0.43333333333333335,,0.5666666666666667,,
+Fig4_closedloop_discrete_triggers,C,,,,,EMA,Mechanism Isolation Diagnostic (True Grasp Gate),,,,30,,,,,,,,0.0,,,,,,0.7666666666666667,0.43333333333333335,,0.6,,
+Fig4_closedloop_discrete_triggers,C,,,,,GT-Oracle,Mechanism Isolation Diagnostic (True Grasp Gate),,,,30,,,,,,,,0.0,,,,,,0.7333333333333333,0.4666666666666667,,0.6,,
+Fig4_closedloop_discrete_triggers,D,23.833333333333332,27.266666666666666,20.7,,,,0,0,,30,,,0.0,0.0,0.0,,,,BA,,,15,,,,,0.7333333333333333,0.8666666666666667,0.5666666666666667
+Fig4_closedloop_discrete_triggers,D,38.8,40.70083333333332,36.36666666666667,,,,100,2,,30,,,69.33333333333333,72.66666666666667,64.96666666666667,,,,BA,,,15,,,,,0.3333333333333333,0.5341666666666546,0.13333333333333333
+Fig4_closedloop_discrete_triggers,D,40.93333333333333,41.6,40.2,,,,200,4,,30,,,149.53333333333333,151.7,146.96666666666667,,,,BA,,,15,,,,,0.1,0.2,0.0
+Fig4_closedloop_discrete_triggers,D,25.233333333333334,28.566666666666666,22.1325,,,,0,0,,30,,,0.0,0.0,0.0,,,,EMA,,,15,,,,,0.6333333333333333,0.7666666666666667,0.5
+Fig4_closedloop_discrete_triggers,D,38.96666666666667,40.8,36.63333333333333,,,,100,2,,30,,,70.0,73.3,66.0325,,,,EMA,,,15,,,,,0.23333333333333334,0.4,0.1
+Fig4_closedloop_discrete_triggers,D,41.06666666666667,41.56666666666667,40.43333333333333,,,,200,4,,30,,,150.2,151.9,147.96666666666667,,,,EMA,,,15,,,,,0.06666666666666667,0.16666666666666666,0.0
+Fig4_closedloop_discrete_triggers,D,23.733333333333334,27.033333333333335,20.899166666666666,,,,0,0,,30,,,0.0,0.0,0.0,,,,Fixed-Periodic,,,15,,,,,0.7666666666666667,0.9,0.6
+Fig4_closedloop_discrete_triggers,D,38.93333333333333,40.733333333333334,36.46666666666667,,,,100,2,,30,,,74.0,77.5,69.16666666666667,,,,Fixed-Periodic,,,15,,,,,0.16666666666666666,0.3333333333333333,0.03333333333333333
+Fig4_closedloop_discrete_triggers,D,40.1,40.766666666666666,39.3,,,,200,4,,30,,,152.73333333333332,155.16666666666666,149.73333333333332,,,,Fixed-Periodic,,,15,,,,,0.16666666666666666,0.3,0.06666666666666667
+Fig4_closedloop_discrete_triggers,D,24.5,27.966666666666665,21.3,,,,0,0,,30,,,0.0,0.0,0.0,,,,IIR2,,,15,,,,,0.7,0.8333333333333334,0.5333333333333333
+Fig4_closedloop_discrete_triggers,D,38.333333333333336,40.733333333333334,35.2325,,,,100,2,,30,,,68.23333333333333,72.8,62.4,,,,IIR2,,,15,,,,,0.3333333333333333,0.5333333333333333,0.13333333333333333
+Fig4_closedloop_discrete_triggers,D,41.2,41.6,40.63333333333333,,,,200,4,,30,,,150.6,152.13333333333333,148.7,,,,IIR2,,,15,,,,,0.06666666666666667,0.16666666666666666,0.0
+Fig4_closedloop_discrete_triggers,E,23.833333333333332,27.266666666666666,20.7,,,,0,0,,30,,,0.0,0.0,0.0,,,,BA,,,15,,,,,0.7333333333333333,0.8666666666666667,0.5666666666666667
+Fig4_closedloop_discrete_triggers,E,38.8,40.70083333333332,36.36666666666667,,,,100,2,,30,,,69.33333333333333,72.66666666666667,64.96666666666667,,,,BA,,,15,,,,,0.3333333333333333,0.5341666666666546,0.13333333333333333
+Fig4_closedloop_discrete_triggers,E,40.93333333333333,41.6,40.2,,,,200,4,,30,,,149.53333333333333,151.7,146.96666666666667,,,,BA,,,15,,,,,0.1,0.2,0.0
+Fig4_closedloop_discrete_triggers,E,25.233333333333334,28.566666666666666,22.1325,,,,0,0,,30,,,0.0,0.0,0.0,,,,EMA,,,15,,,,,0.6333333333333333,0.7666666666666667,0.5
+Fig4_closedloop_discrete_triggers,E,38.96666666666667,40.8,36.63333333333333,,,,100,2,,30,,,70.0,73.3,66.0325,,,,EMA,,,15,,,,,0.23333333333333334,0.4,0.1
+Fig4_closedloop_discrete_triggers,E,41.06666666666667,41.56666666666667,40.43333333333333,,,,200,4,,30,,,150.2,151.9,147.96666666666667,,,,EMA,,,15,,,,,0.06666666666666667,0.16666666666666666,0.0
+Fig4_closedloop_discrete_triggers,E,23.733333333333334,27.033333333333335,20.899166666666666,,,,0,0,,30,,,0.0,0.0,0.0,,,,Fixed-Periodic,,,15,,,,,0.7666666666666667,0.9,0.6
+Fig4_closedloop_discrete_triggers,E,38.93333333333333,40.733333333333334,36.46666666666667,,,,100,2,,30,,,74.0,77.5,69.16666666666667,,,,Fixed-Periodic,,,15,,,,,0.16666666666666666,0.3333333333333333,0.03333333333333333
+Fig4_closedloop_discrete_triggers,E,40.1,40.766666666666666,39.3,,,,200,4,,30,,,152.73333333333332,155.16666666666666,149.73333333333332,,,,Fixed-Periodic,,,15,,,,,0.16666666666666666,0.3,0.06666666666666667
+Fig4_closedloop_discrete_triggers,E,24.5,27.966666666666665,21.3,,,,0,0,,30,,,0.0,0.0,0.0,,,,IIR2,,,15,,,,,0.7,0.8333333333333334,0.5333333333333333
+Fig4_closedloop_discrete_triggers,E,38.333333333333336,40.733333333333334,35.2325,,,,100,2,,30,,,68.23333333333333,72.8,62.4,,,,IIR2,,,15,,,,,0.3333333333333333,0.5333333333333333,0.13333333333333333
+Fig4_closedloop_discrete_triggers,E,41.2,41.6,40.63333333333333,,,,200,4,,30,,,150.6,152.13333333333333,148.7,,,,IIR2,,,15,,,,,0.06666666666666667,0.16666666666666666,0.0
+Fig4_closedloop_discrete_triggers,F,,,,2.5040827436037016,Fixed-Periodic,Prefetch Exp 4B,,,,,,,,,,,,,,,,,0.09,,,20.0,,,
+Fig4_closedloop_discrete_triggers,F,,,,2.546054440472917,BA,Prefetch Exp 4B,,,,,,,,,,,,,,,,,0.09,,,25.0,,,
+Fig4_closedloop_discrete_triggers,F,,,,2.5515077091008322,IIR2,Prefetch Exp 4B,,,,,,,,,,,,,,,,,0.09,,,30.0,,,
+Fig4_closedloop_discrete_triggers,F,,,,2.5546806649168854,EMA,Prefetch Exp 4B,,,,,,,,,,,,,,,,,0.09,,,40.0,,,
+Fig4_closedloop_discrete_triggers,F,,,,2.5934511735728774,GT-Oracle,Prefetch Exp 4B,,,,,,,,,,,,,,,,,0.09,,,35.0,,,

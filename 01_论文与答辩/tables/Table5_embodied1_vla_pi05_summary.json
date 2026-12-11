@@ -1,0 +1,5041 @@
+{
+  "status": "complete",
+  "stage0": {
+    "decision": "GO",
+    "episodes": 75,
+    "groups": [
+      {
+        "config_id": "C0",
+        "mode": "No-FF",
+        "gamma": 0.0,
+        "gate_mode": "all",
+        "low_successes": 4,
+        "low_n": 5,
+        "high_successes": 3,
+        "high_n": 10
+      },
+      {
+        "config_id": "C1",
+        "mode": "GT-Vel-FF",
+        "gamma": 0.5,
+        "gate_mode": "all",
+        "low_successes": 5,
+        "low_n": 5,
+        "high_successes": 8,
+        "high_n": 10,
+        "high_vs_C0_exact_mcnemar": {
+          "wins": 5,
+          "losses": 0,
+          "p_two_sided": 0.0625
+        }
+      },
+      {
+        "config_id": "C2",
+        "mode": "GT-Vel-FF",
+        "gamma": 1.0,
+        "gate_mode": "all",
+        "low_successes": 5,
+        "low_n": 5,
+        "high_successes": 6,
+        "high_n": 10,
+        "high_vs_C0_exact_mcnemar": {
+          "wins": 3,
+          "losses": 0,
+          "p_two_sided": 0.25
+        }
+      },
+      {
+        "config_id": "C3",
+        "mode": "GT-Vel-FF",
+        "gamma": 1.5,
+        "gate_mode": "all",
+        "low_successes": 5,
+        "low_n": 5,
+        "high_successes": 6,
+        "high_n": 10,
+        "high_vs_C0_exact_mcnemar": {
+          "wins": 4,
+          "losses": 1,
+          "p_two_sided": 0.375
+        }
+      },
+      {
+        "config_id": "C4",
+        "mode": "GT-Vel-FF",
+        "gamma": 1.0,
+        "gate_mode": "near_table_current",
+        "low_successes": 4,
+        "low_n": 5,
+        "high_successes": 7,
+        "high_n": 10,
+        "high_vs_C0_exact_mcnemar": {
+          "wins": 4,
+          "losses": 0,
+          "p_two_sided": 0.125
+        }
+      }
+    ],
+    "selected": {
+      "config_id": "C1",
+      "mode": "GT-Vel-FF",
+      "gamma": 0.5,
+      "gate_mode": "all",
+      "low_successes": 5,
+      "low_n": 5,
+      "high_successes": 8,
+      "high_n": 10,
+      "high_vs_C0_exact_mcnemar": {
+        "wins": 5,
+        "losses": 0,
+        "p_two_sided": 0.0625
+      }
+    },
+    "Test_started": false,
+    "protocol_sha256": "8132730c7905127f6ff968b9f5e0bad47c0bf98edc964570a0596ba7547f6103",
+    "scope": "Finite registered grid and frozen policy; mechanism of a failure is not identified by this gate"
+  },
+  "stage0_groups": [
+    {
+      "mode": "C0",
+      "speed": "pooled",
+      "seed_clusters": 10,
+      "episodes": 15,
+      "metrics": {
+        "success_rate": {
+          "value": 0.4666666666666667,
+          "ci95": [
+            0.3076923076923077,
+            0.6153846153846154
+          ],
+          "valid_episode_count": 15,
+          "valid_bootstrap_replicates": 5000
+        },
+        "wrong_way_overshoot_mm": {
+          "value": 18.639260340655763,
+          "ci95": [
+            11.80184834154388,
+            27.95170259637341
+          ],
+          "valid_episode_count": 15,
+          "valid_bootstrap_replicates": 5000
+        },
+        "old_direction_path_mm": {
+          "value": 18.697908859869244,
+          "ci95": [
+            11.857240021095151,
+            28.087848970361563
+          ],
+          "valid_episode_count": 15,
+          "valid_bootstrap_replicates": 5000
+        },
+        "tracking_rmse_mm": {
+          "value": 64.2885219260162,
+          "ci95": [
+            39.58937976235013,
+            105.77158227783268
+          ],
+          "valid_episode_count": 15,
+          "valid_bootstrap_replicates": 5000
+        },
+        "command_jerk_rms": {
+          "value": 1680.7128646833319,
+          "ci95": [
+            1537.6835693024866,
+            1845.5084419155844
+          ],
+          "valid_episode_count": 15,
+          "valid_bootstrap_replicates": 5000
+        },
+        "eef_jerk_rms_m_s3": {
+          "value": 5.618249488415387,
+          "ci95": [
+            4.94718081149147,
+            6.527166951057832
+          ],
+          "valid_episode_count": 15,
+          "valid_bootstrap_replicates": 5000
+        },
+        "calls_per_simsecond": {
+          "value": 2.5223263689696003,
+          "ci95": [
+            2.508368991768486,
+            2.5350949064907113
+          ],
+          "valid_episode_count": 15,
+          "valid_bootstrap_replicates": 5000
+        },
+        "hold_steps": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_episode_count": 15,
+          "valid_bootstrap_replicates": 5000
+        },
+        "ff_active_fraction": {
+          "value": 0.7485758683206938,
+          "ci95": [
+            0.6824337397042252,
+            0.8277092113392986
+          ],
+          "valid_episode_count": 15,
+          "valid_bootstrap_replicates": 5000
+        },
+        "world_cap_fraction": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_episode_count": 15,
+          "valid_bootstrap_replicates": 5000
+        },
+        "action_clip_fraction": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_episode_count": 15,
+          "valid_bootstrap_replicates": 5000
+        }
+      }
+    },
+    {
+      "mode": "C1",
+      "speed": "pooled",
+      "seed_clusters": 10,
+      "episodes": 15,
+      "metrics": {
+        "success_rate": {
+          "value": 0.8666666666666667,
+          "ci95": [
+            0.7058823529411765,
+            1.0
+          ],
+          "valid_episode_count": 15,
+          "valid_bootstrap_replicates": 5000
+        },
+        "wrong_way_overshoot_mm": {
+          "value": 11.803440576378883,
+          "ci95": [
+            8.025674297312728,
+            15.706116252897036
+          ],
+          "valid_episode_count": 15,
+          "valid_bootstrap_replicates": 5000
+        },
+        "old_direction_path_mm": {
+          "value": 11.803440576378883,
+          "ci95": [
+            8.025674297312728,
+            15.706116252897036
+          ],
+          "valid_episode_count": 15,
+          "valid_bootstrap_replicates": 5000
+        },
+        "tracking_rmse_mm": {
+          "value": 51.767780559280695,
+          "ci95": [
+            33.05995422099165,
+            84.28414435174511
+          ],
+          "valid_episode_count": 15,
+          "valid_bootstrap_replicates": 5000
+        },
+        "command_jerk_rms": {
+          "value": 1500.1068413990586,
+          "ci95": [
+            1365.7894017378023,
+            1656.368328573384
+          ],
+          "valid_episode_count": 15,
+          "valid_bootstrap_replicates": 5000
+        },
+        "eef_jerk_rms_m_s3": {
+          "value": 5.389011757185383,
+          "ci95": [
+            4.895065953058776,
+            5.961877207659051
+          ],
+          "valid_episode_count": 15,
+          "valid_bootstrap_replicates": 5000
+        },
+        "calls_per_simsecond": {
+          "value": 2.543103300769894,
+          "ci95": [
+            2.5392368964461056,
+            2.547996724705063
+          ],
+          "valid_episode_count": 15,
+          "valid_bootstrap_replicates": 5000
+        },
+        "hold_steps": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_episode_count": 15,
+          "valid_bootstrap_replicates": 5000
+        },
+        "ff_active_fraction": {
+          "value": 0.6417891748378202,
+          "ci95": [
+            0.5910001905302873,
+            0.6969717579858291
+          ],
+          "valid_episode_count": 15,
+          "valid_bootstrap_replicates": 5000
+        },
+        "world_cap_fraction": {
+          "value": 0.13815791446833917,
+          "ci95": [
+            0.12057028391541175,
+            0.15512958886261716
+          ],
+          "valid_episode_count": 15,
+          "valid_bootstrap_replicates": 5000
+        },
+        "action_clip_fraction": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_episode_count": 15,
+          "valid_bootstrap_replicates": 5000
+        }
+      }
+    },
+    {
+      "mode": "C2",
+      "speed": "pooled",
+      "seed_clusters": 10,
+      "episodes": 15,
+      "metrics": {
+        "success_rate": {
+          "value": 0.7333333333333333,
+          "ci95": [
+            0.46153846153846156,
+            0.9375
+          ],
+          "valid_episode_count": 15,
+          "valid_bootstrap_replicates": 5000
+        },
+        "wrong_way_overshoot_mm": {
+          "value": 6.480032436279402,
+          "ci95": [
+            4.952061315665519,
+            8.244389637986794
+          ],
+          "valid_episode_count": 15,
+          "valid_bootstrap_replicates": 5000
+        },
+        "old_direction_path_mm": {
+          "value": 6.578502610089641,
+          "ci95": [
+            5.195035388631337,
+            8.247485994316389
+          ],
+          "valid_episode_count": 15,
+          "valid_bootstrap_replicates": 5000
+        },
+        "tracking_rmse_mm": {
+          "value": 34.00025977312428,
+          "ci95": [
+            29.852226921038287,
+            39.09807755943499
+          ],
+          "valid_episode_count": 15,
+          "valid_bootstrap_replicates": 5000
+        },
+        "command_jerk_rms": {
+          "value": 1529.042660125232,
+          "ci95": [
+            1415.642838220897,
+            1659.4512076490055
+          ],
+          "valid_episode_count": 15,
+          "valid_bootstrap_replicates": 5000
+        },
+        "eef_jerk_rms_m_s3": {
+          "value": 5.280250842881213,
+          "ci95": [
+            4.818607066833754,
+            5.883077703186717
+          ],
+          "valid_episode_count": 15,
+          "valid_bootstrap_replicates": 5000
+        },
+        "calls_per_simsecond": {
+          "value": 2.5440410350190263,
+          "ci95": [
+            2.5182636849303517,
+            2.5653044251896655
+          ],
+          "valid_episode_count": 15,
+          "valid_bootstrap_replicates": 5000
+        },
+        "hold_steps": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_episode_count": 15,
+          "valid_bootstrap_replicates": 5000
+        },
+        "ff_active_fraction": {
+          "value": 0.6722118162120588,
+          "ci95": [
+            0.5819699550769092,
+            0.8010266924757883
+          ],
+          "valid_episode_count": 15,
+          "valid_bootstrap_replicates": 5000
+        },
+        "world_cap_fraction": {
+          "value": 0.14982461334795336,
+          "ci95": [
+            0.11376517477420385,
+            0.18042667088946623
+          ],
+          "valid_episode_count": 15,
+          "valid_bootstrap_replicates": 5000
+        },
+        "action_clip_fraction": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_episode_count": 15,
+          "valid_bootstrap_replicates": 5000
+        }
+      }
+    },
+    {
+      "mode": "C3",
+      "speed": "pooled",
+      "seed_clusters": 10,
+      "episodes": 15,
+      "metrics": {
+        "success_rate": {
+          "value": 0.7333333333333333,
+          "ci95": [
+            0.5,
+            0.9333333333333333
+          ],
+          "valid_episode_count": 15,
+          "valid_bootstrap_replicates": 5000
+        },
+        "wrong_way_overshoot_mm": {
+          "value": 2.066343097565245,
+          "ci95": [
+            1.4173421348128337,
+            2.804713515485243
+          ],
+          "valid_episode_count": 15,
+          "valid_bootstrap_replicates": 5000
+        },
+        "old_direction_path_mm": {
+          "value": 2.1885482964420193,
+          "ci95": [
+            1.6016126507188189,
+            2.8636420056552185
+          ],
+          "valid_episode_count": 15,
+          "valid_bootstrap_replicates": 5000
+        },
+        "tracking_rmse_mm": {
+          "value": 32.316993655887224,
+          "ci95": [
+            27.76946391107026,
+            38.07728801974667
+          ],
+          "valid_episode_count": 15,
+          "valid_bootstrap_replicates": 5000
+        },
+        "command_jerk_rms": {
+          "value": 1642.2712208599069,
+          "ci95": [
+            1557.3050942888958,
+            1752.1955450167561
+          ],
+          "valid_episode_count": 15,
+          "valid_bootstrap_replicates": 5000
+        },
+        "eef_jerk_rms_m_s3": {
+          "value": 5.420083252193214,
+          "ci95": [
+            4.8896506884082145,
+            6.107352682309641
+          ],
+          "valid_episode_count": 15,
+          "valid_bootstrap_replicates": 5000
+        },
+        "calls_per_simsecond": {
+          "value": 2.539473699962089,
+          "ci95": [
+            2.5258143975802683,
+            2.552346330751669
+          ],
+          "valid_episode_count": 15,
+          "valid_bootstrap_replicates": 5000
+        },
+        "hold_steps": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_episode_count": 15,
+          "valid_bootstrap_replicates": 5000
+        },
+        "ff_active_fraction": {
+          "value": 0.6438397998474724,
+          "ci95": [
+            0.5637665180844887,
+            0.743891026870079
+          ],
+          "valid_episode_count": 15,
+          "valid_bootstrap_replicates": 5000
+        },
+        "world_cap_fraction": {
+          "value": 0.13116052242488854,
+          "ci95": [
+            0.1066935119487751,
+            0.14981551064288662
+          ],
+          "valid_episode_count": 15,
+          "valid_bootstrap_replicates": 5000
+        },
+        "action_clip_fraction": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_episode_count": 15,
+          "valid_bootstrap_replicates": 5000
+        }
+      }
+    },
+    {
+      "mode": "C4",
+      "speed": "pooled",
+      "seed_clusters": 10,
+      "episodes": 15,
+      "metrics": {
+        "success_rate": {
+          "value": 0.7333333333333333,
+          "ci95": [
+            0.4666666666666667,
+            1.0
+          ],
+          "valid_episode_count": 15,
+          "valid_bootstrap_replicates": 5000
+        },
+        "wrong_way_overshoot_mm": {
+          "value": 9.046575087375873,
+          "ci95": [
+            5.729617769288642,
+            12.764362542352172
+          ],
+          "valid_episode_count": 15,
+          "valid_bootstrap_replicates": 5000
+        },
+        "old_direction_path_mm": {
+          "value": 9.04686832293586,
+          "ci95": [
+            5.730595221155268,
+            12.764362542352172
+          ],
+          "valid_episode_count": 15,
+          "valid_bootstrap_replicates": 5000
+        },
+        "tracking_rmse_mm": {
+          "value": 69.91328624886368,
+          "ci95": [
+            35.22306820147985,
+            108.00571023475356
+          ],
+          "valid_episode_count": 15,
+          "valid_bootstrap_replicates": 5000
+        },
+        "command_jerk_rms": {
+          "value": 1600.2629573543077,
+          "ci95": [
+            1456.7934040994305,
+            1761.8964889371855
+          ],
+          "valid_episode_count": 15,
+          "valid_bootstrap_replicates": 5000
+        },
+        "eef_jerk_rms_m_s3": {
+          "value": 5.356876337654885,
+          "ci95": [
+            4.816539320119403,
+            5.882649521058334
+          ],
+          "valid_episode_count": 15,
+          "valid_bootstrap_replicates": 5000
+        },
+        "calls_per_simsecond": {
+          "value": 2.55009696619335,
+          "ci95": [
+            2.5249822816599656,
+            2.5753785507222027
+          ],
+          "valid_episode_count": 15,
+          "valid_bootstrap_replicates": 5000
+        },
+        "hold_steps": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_episode_count": 15,
+          "valid_bootstrap_replicates": 5000
+        },
+        "ff_active_fraction": {
+          "value": 0.6442255606017858,
+          "ci95": [
+            0.5426191596686528,
+            0.7634229819636923
+          ],
+          "valid_episode_count": 15,
+          "valid_bootstrap_replicates": 5000
+        },
+        "world_cap_fraction": {
+          "value": 0.1334997150839407,
+          "ci95": [
+            0.0958161887153497,
+            0.168957388595362
+          ],
+          "valid_episode_count": 15,
+          "valid_bootstrap_replicates": 5000
+        },
+        "action_clip_fraction": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_episode_count": 15,
+          "valid_bootstrap_replicates": 5000
+        }
+      }
+    },
+    {
+      "mode": "C0",
+      "speed": 0.03,
+      "seed_clusters": 5,
+      "episodes": 5,
+      "metrics": {
+        "success_rate": {
+          "value": 0.8,
+          "ci95": [
+            0.4,
+            1.0
+          ],
+          "valid_episode_count": 5,
+          "valid_bootstrap_replicates": 5000
+        },
+        "wrong_way_overshoot_mm": {
+          "value": 6.158466158637,
+          "ci95": [
+            3.979425641289871,
+            8.72403393503151
+          ],
+          "valid_episode_count": 5,
+          "valid_bootstrap_replicates": 5000
+        },
+        "old_direction_path_mm": {
+          "value": 6.158466158637,
+          "ci95": [
+            3.979425641289871,
+            8.72403393503151
+          ],
+          "valid_episode_count": 5,
+          "valid_bootstrap_replicates": 5000
+        },
+        "tracking_rmse_mm": {
+          "value": 35.18241095677877,
+          "ci95": [
+            29.410422463390056,
+            43.87958116911155
+          ],
+          "valid_episode_count": 5,
+          "valid_bootstrap_replicates": 5000
+        },
+        "command_jerk_rms": {
+          "value": 1599.7082943553528,
+          "ci95": [
+            1221.468766639613,
+            1977.9478220710923
+          ],
+          "valid_episode_count": 5,
+          "valid_bootstrap_replicates": 5000
+        },
+        "eef_jerk_rms_m_s3": {
+          "value": 4.939561474955026,
+          "ci95": [
+            3.9640098670232633,
+            6.303769530675767
+          ],
+          "valid_episode_count": 5,
+          "valid_bootstrap_replicates": 5000
+        },
+        "calls_per_simsecond": {
+          "value": 2.5547302567514536,
+          "ci95": [
+            2.5214723926380365,
+            2.5879881208648707
+          ],
+          "valid_episode_count": 5,
+          "valid_bootstrap_replicates": 5000
+        },
+        "hold_steps": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_episode_count": 5,
+          "valid_bootstrap_replicates": 5000
+        },
+        "ff_active_fraction": {
+          "value": 0.5800240457207821,
+          "ci95": [
+            0.40755179357822613,
+            0.8012269938650306
+          ],
+          "valid_episode_count": 5,
+          "valid_bootstrap_replicates": 5000
+        },
+        "world_cap_fraction": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_episode_count": 5,
+          "valid_bootstrap_replicates": 5000
+        },
+        "action_clip_fraction": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_episode_count": 5,
+          "valid_bootstrap_replicates": 5000
+        }
+      }
+    },
+    {
+      "mode": "C1",
+      "speed": 0.03,
+      "seed_clusters": 5,
+      "episodes": 5,
+      "metrics": {
+        "success_rate": {
+          "value": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "valid_episode_count": 5,
+          "valid_bootstrap_replicates": 5000
+        },
+        "wrong_way_overshoot_mm": {
+          "value": 3.638194667251058,
+          "ci95": [
+            1.5091176001183895,
+            5.716056850710363
+          ],
+          "valid_episode_count": 5,
+          "valid_bootstrap_replicates": 5000
+        },
+        "old_direction_path_mm": {
+          "value": 3.638194667251058,
+          "ci95": [
+            1.5091176001183897,
+            5.716056850710362
+          ],
+          "valid_episode_count": 5,
+          "valid_bootstrap_replicates": 5000
+        },
+        "tracking_rmse_mm": {
+          "value": 35.063579512069865,
+          "ci95": [
+            29.162926035943222,
+            43.59157556477114
+          ],
+          "valid_episode_count": 5,
+          "valid_bootstrap_replicates": 5000
+        },
+        "command_jerk_rms": {
+          "value": 1245.6784346562001,
+          "ci95": [
+            1069.7305605990928,
+            1409.9136648704005
+          ],
+          "valid_episode_count": 5,
+          "valid_bootstrap_replicates": 5000
+        },
+        "eef_jerk_rms_m_s3": {
+          "value": 3.9423979610215243,
+          "ci95": [
+            3.459731134682263,
+            4.677182254693195
+          ],
+          "valid_episode_count": 5,
+          "valid_bootstrap_replicates": 5000
+        },
+        "calls_per_simsecond": {
+          "value": 2.5532277084762653,
+          "ci95": [
+            2.521480629075566,
+            2.580035721214521
+          ],
+          "valid_episode_count": 5,
+          "valid_bootstrap_replicates": 5000
+        },
+        "hold_steps": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_episode_count": 5,
+          "valid_bootstrap_replicates": 5000
+        },
+        "ff_active_fraction": {
+          "value": 0.49508618134788734,
+          "ci95": [
+            0.4204018436626845,
+            0.5808248682986867
+          ],
+          "valid_episode_count": 5,
+          "valid_bootstrap_replicates": 5000
+        },
+        "world_cap_fraction": {
+          "value": 0.1811240377531486,
+          "ci95": [
+            0.13528118816799264,
+            0.21664044910860306
+          ],
+          "valid_episode_count": 5,
+          "valid_bootstrap_replicates": 5000
+        },
+        "action_clip_fraction": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_episode_count": 5,
+          "valid_bootstrap_replicates": 5000
+        }
+      }
+    },
+    {
+      "mode": "C2",
+      "speed": 0.03,
+      "seed_clusters": 5,
+      "episodes": 5,
+      "metrics": {
+        "success_rate": {
+          "value": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "valid_episode_count": 5,
+          "valid_bootstrap_replicates": 5000
+        },
+        "wrong_way_overshoot_mm": {
+          "value": 1.4318789332381432,
+          "ci95": [
+            0.3235435467501819,
+            2.5402143197261045
+          ],
+          "valid_episode_count": 5,
+          "valid_bootstrap_replicates": 5000
+        },
+        "old_direction_path_mm": {
+          "value": 1.4318789332381432,
+          "ci95": [
+            0.3235435467501819,
+            2.5402143197261045
+          ],
+          "valid_episode_count": 5,
+          "valid_bootstrap_replicates": 5000
+        },
+        "tracking_rmse_mm": {
+          "value": 33.77070272973412,
+          "ci95": [
+            27.667932293188706,
+            42.98491450150029
+          ],
+          "valid_episode_count": 5,
+          "valid_bootstrap_replicates": 5000
+        },
+        "command_jerk_rms": {
+          "value": 1217.0243374454276,
+          "ci95": [
+            1005.948410111608,
+            1424.719412118814
+          ],
+          "valid_episode_count": 5,
+          "valid_bootstrap_replicates": 5000
+        },
+        "eef_jerk_rms_m_s3": {
+          "value": 3.997014537908661,
+          "ci95": [
+            3.7102955360347805,
+            4.297392126715329
+          ],
+          "valid_episode_count": 5,
+          "valid_bootstrap_replicates": 5000
+        },
+        "calls_per_simsecond": {
+          "value": 2.5807290034404056,
+          "ci95": [
+            2.549716102657279,
+            2.611741904223532
+          ],
+          "valid_episode_count": 5,
+          "valid_bootstrap_replicates": 5000
+        },
+        "hold_steps": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_episode_count": 5,
+          "valid_bootstrap_replicates": 5000
+        },
+        "ff_active_fraction": {
+          "value": 0.48154054092570375,
+          "ci95": [
+            0.4063365886895299,
+            0.5783113946539611
+          ],
+          "valid_episode_count": 5,
+          "valid_bootstrap_replicates": 5000
+        },
+        "world_cap_fraction": {
+          "value": 0.19695907782696598,
+          "ci95": [
+            0.18455598455598454,
+            0.20936217109794736
+          ],
+          "valid_episode_count": 5,
+          "valid_bootstrap_replicates": 5000
+        },
+        "action_clip_fraction": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_episode_count": 5,
+          "valid_bootstrap_replicates": 5000
+        }
+      }
+    },
+    {
+      "mode": "C3",
+      "speed": 0.03,
+      "seed_clusters": 5,
+      "episodes": 5,
+      "metrics": {
+        "success_rate": {
+          "value": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "valid_episode_count": 5,
+          "valid_bootstrap_replicates": 5000
+        },
+        "wrong_way_overshoot_mm": {
+          "value": 0.7797444905065145,
+          "ci95": [
+            0.18272559512065292,
+            1.416544196675181
+          ],
+          "valid_episode_count": 5,
+          "valid_bootstrap_replicates": 5000
+        },
+        "old_direction_path_mm": {
+          "value": 0.7797444905065144,
+          "ci95": [
+            0.18272559512065292,
+            1.4165441966751808
+          ],
+          "valid_episode_count": 5,
+          "valid_bootstrap_replicates": 5000
+        },
+        "tracking_rmse_mm": {
+          "value": 33.97027512834882,
+          "ci95": [
+            27.714703316366183,
+            43.345927629504565
+          ],
+          "valid_episode_count": 5,
+          "valid_bootstrap_replicates": 5000
+        },
+        "command_jerk_rms": {
+          "value": 1262.8025588213848,
+          "ci95": [
+            1110.2489745880207,
+            1415.3561430547493
+          ],
+          "valid_episode_count": 5,
+          "valid_bootstrap_replicates": 5000
+        },
+        "eef_jerk_rms_m_s3": {
+          "value": 3.762911129148238,
+          "ci95": [
+            3.2230955551196088,
+            4.230021356187333
+          ],
+          "valid_episode_count": 5,
+          "valid_bootstrap_replicates": 5000
+        },
+        "calls_per_simsecond": {
+          "value": 2.578097474423322,
+          "ci95": [
+            2.5359712230215825,
+            2.617963102581952
+          ],
+          "valid_episode_count": 5,
+          "valid_bootstrap_replicates": 5000
+        },
+        "hold_steps": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_episode_count": 5,
+          "valid_bootstrap_replicates": 5000
+        },
+        "ff_active_fraction": {
+          "value": 0.41719650228143956,
+          "ci95": [
+            0.3993304103438322,
+            0.43739027916422846
+          ],
+          "valid_episode_count": 5,
+          "valid_bootstrap_replicates": 5000
+        },
+        "world_cap_fraction": {
+          "value": 0.19367612005590568,
+          "ci95": [
+            0.18326673487637662,
+            0.20469185616071842
+          ],
+          "valid_episode_count": 5,
+          "valid_bootstrap_replicates": 5000
+        },
+        "action_clip_fraction": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_episode_count": 5,
+          "valid_bootstrap_replicates": 5000
+        }
+      }
+    },
+    {
+      "mode": "C4",
+      "speed": 0.03,
+      "seed_clusters": 5,
+      "episodes": 5,
+      "metrics": {
+        "success_rate": {
+          "value": 0.8,
+          "ci95": [
+            0.4,
+            1.0
+          ],
+          "valid_episode_count": 5,
+          "valid_bootstrap_replicates": 5000
+        },
+        "wrong_way_overshoot_mm": {
+          "value": 1.9854680154859061,
+          "ci95": [
+            0.4371869481036221,
+            3.900393887761523
+          ],
+          "valid_episode_count": 5,
+          "valid_bootstrap_replicates": 5000
+        },
+        "old_direction_path_mm": {
+          "value": 1.9854680154859061,
+          "ci95": [
+            0.4371869481036221,
+            3.900393887761523
+          ],
+          "valid_episode_count": 5,
+          "valid_bootstrap_replicates": 5000
+        },
+        "tracking_rmse_mm": {
+          "value": 33.65433781776172,
+          "ci95": [
+            27.4799278529047,
+            42.58720032731064
+          ],
+          "valid_episode_count": 5,
+          "valid_bootstrap_replicates": 5000
+        },
+        "command_jerk_rms": {
+          "value": 1374.4055502158385,
+          "ci95": [
+            1155.7121603892308,
+            1694.7052147502932
+          ],
+          "valid_episode_count": 5,
+          "valid_bootstrap_replicates": 5000
+        },
+        "eef_jerk_rms_m_s3": {
+          "value": 4.704231203479952,
+          "ci95": [
+            3.624296814801718,
+            6.468146719162235
+          ],
+          "valid_episode_count": 5,
+          "valid_bootstrap_replicates": 5000
+        },
+        "calls_per_simsecond": {
+          "value": 2.5846813121635788,
+          "ci95": [
+            2.5377700808180768,
+            2.6301004170716853
+          ],
+          "valid_episode_count": 5,
+          "valid_bootstrap_replicates": 5000
+        },
+        "hold_steps": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_episode_count": 5,
+          "valid_bootstrap_replicates": 5000
+        },
+        "ff_active_fraction": {
+          "value": 0.49146678481881934,
+          "ci95": [
+            0.36620757822242955,
+            0.7016884121681027
+          ],
+          "valid_episode_count": 5,
+          "valid_bootstrap_replicates": 5000
+        },
+        "world_cap_fraction": {
+          "value": 0.1700747886975096,
+          "ci95": [
+            0.11522014946182588,
+            0.20398064020434625
+          ],
+          "valid_episode_count": 5,
+          "valid_bootstrap_replicates": 5000
+        },
+        "action_clip_fraction": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_episode_count": 5,
+          "valid_bootstrap_replicates": 5000
+        }
+      }
+    },
+    {
+      "mode": "C0",
+      "speed": 0.09,
+      "seed_clusters": 10,
+      "episodes": 10,
+      "metrics": {
+        "success_rate": {
+          "value": 0.3,
+          "ci95": [
+            0.0,
+            0.6
+          ],
+          "valid_episode_count": 10,
+          "valid_bootstrap_replicates": 5000
+        },
+        "wrong_way_overshoot_mm": {
+          "value": 24.879657431665144,
+          "ci95": [
+            15.708351821272213,
+            34.02824098625716
+          ],
+          "valid_episode_count": 10,
+          "valid_bootstrap_replicates": 5000
+        },
+        "old_direction_path_mm": {
+          "value": 24.96763021048536,
+          "ci95": [
+            15.847636738225694,
+            34.11018843642367
+          ],
+          "valid_episode_count": 10,
+          "valid_bootstrap_replicates": 5000
+        },
+        "tracking_rmse_mm": {
+          "value": 78.84157741063493,
+          "ci95": [
+            42.06336093352373,
+            142.35592583222382
+          ],
+          "valid_episode_count": 10,
+          "valid_bootstrap_replicates": 5000
+        },
+        "command_jerk_rms": {
+          "value": 1721.2151498473213,
+          "ci95": [
+            1578.3390690247122,
+            1872.9901706718385
+          ],
+          "valid_episode_count": 10,
+          "valid_bootstrap_replicates": 5000
+        },
+        "eef_jerk_rms_m_s3": {
+          "value": 5.9575934951455665,
+          "ci95": [
+            5.29212875629661,
+            6.800607048020622
+          ],
+          "valid_episode_count": 10,
+          "valid_bootstrap_replicates": 5000
+        },
+        "calls_per_simsecond": {
+          "value": 2.5061244250786734,
+          "ci95": [
+            2.5,
+            2.5164124909222947
+          ],
+          "valid_episode_count": 10,
+          "valid_bootstrap_replicates": 5000
+        },
+        "hold_steps": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_episode_count": 10,
+          "valid_bootstrap_replicates": 5000
+        },
+        "ff_active_fraction": {
+          "value": 0.8328517796206494,
+          "ci95": [
+            0.7465688013915244,
+            0.9203182598039215
+          ],
+          "valid_episode_count": 10,
+          "valid_bootstrap_replicates": 5000
+        },
+        "world_cap_fraction": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_episode_count": 10,
+          "valid_bootstrap_replicates": 5000
+        },
+        "action_clip_fraction": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_episode_count": 10,
+          "valid_bootstrap_replicates": 5000
+        }
+      }
+    },
+    {
+      "mode": "C1",
+      "speed": 0.09,
+      "seed_clusters": 10,
+      "episodes": 10,
+      "metrics": {
+        "success_rate": {
+          "value": 0.8,
+          "ci95": [
+            0.5,
+            1.0
+          ],
+          "valid_episode_count": 10,
+          "valid_bootstrap_replicates": 5000
+        },
+        "wrong_way_overshoot_mm": {
+          "value": 15.886063530942796,
+          "ci95": [
+            11.330682679667278,
+            19.70152223251426
+          ],
+          "valid_episode_count": 10,
+          "valid_bootstrap_replicates": 5000
+        },
+        "old_direction_path_mm": {
+          "value": 15.886063530942796,
+          "ci95": [
+            11.330682679667278,
+            19.70152223251426
+          ],
+          "valid_episode_count": 10,
+          "valid_bootstrap_replicates": 5000
+        },
+        "tracking_rmse_mm": {
+          "value": 60.1198810828861,
+          "ci95": [
+            33.46579703278437,
+            108.91604310689334
+          ],
+          "valid_episode_count": 10,
+          "valid_bootstrap_replicates": 5000
+        },
+        "command_jerk_rms": {
+          "value": 1627.3210447704882,
+          "ci95": [
+            1479.4849136627877,
+            1806.948296656003
+          ],
+          "valid_episode_count": 10,
+          "valid_bootstrap_replicates": 5000
+        },
+        "eef_jerk_rms_m_s3": {
+          "value": 6.112318655267311,
+          "ci95": [
+            5.550623383485325,
+            6.90898886860178
+          ],
+          "valid_episode_count": 10,
+          "valid_bootstrap_replicates": 5000
+        },
+        "calls_per_simsecond": {
+          "value": 2.53804109691671,
+          "ci95": [
+            2.522291753684895,
+            2.552683719579845
+          ],
+          "valid_episode_count": 10,
+          "valid_bootstrap_replicates": 5000
+        },
+        "hold_steps": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_episode_count": 10,
+          "valid_bootstrap_replicates": 5000
+        },
+        "ff_active_fraction": {
+          "value": 0.7151406715827864,
+          "ci95": [
+            0.6605690109942915,
+            0.7892086999647346
+          ],
+          "valid_episode_count": 10,
+          "valid_bootstrap_replicates": 5000
+        },
+        "world_cap_fraction": {
+          "value": 0.1166748528259344,
+          "ci95": [
+            0.07624863121930428,
+            0.14863656642088544
+          ],
+          "valid_episode_count": 10,
+          "valid_bootstrap_replicates": 5000
+        },
+        "action_clip_fraction": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_episode_count": 10,
+          "valid_bootstrap_replicates": 5000
+        }
+      }
+    },
+    {
+      "mode": "C2",
+      "speed": 0.09,
+      "seed_clusters": 10,
+      "episodes": 10,
+      "metrics": {
+        "success_rate": {
+          "value": 0.6,
+          "ci95": [
+            0.3,
+            0.9
+          ],
+          "valid_episode_count": 10,
+          "valid_bootstrap_replicates": 5000
+        },
+        "wrong_way_overshoot_mm": {
+          "value": 9.004109187800033,
+          "ci95": [
+            7.59362209855769,
+            10.504149355416477
+          ],
+          "valid_episode_count": 10,
+          "valid_bootstrap_replicates": 5000
+        },
+        "old_direction_path_mm": {
+          "value": 9.15181444851539,
+          "ci95": [
+            7.88494665959647,
+            10.556478698310135
+          ],
+          "valid_episode_count": 10,
+          "valid_bootstrap_replicates": 5000
+        },
+        "tracking_rmse_mm": {
+          "value": 34.11503829481935,
+          "ci95": [
+            29.401614644798375,
+            38.16386058732178
+          ],
+          "valid_episode_count": 10,
+          "valid_bootstrap_replicates": 5000
+        },
+        "command_jerk_rms": {
+          "value": 1685.051821465134,
+          "ci95": [
+            1580.9991363196032,
+            1799.928193357893
+          ],
+          "valid_episode_count": 10,
+          "valid_bootstrap_replicates": 5000
+        },
+        "eef_jerk_rms_m_s3": {
+          "value": 5.921868995367489,
+          "ci95": [
+            5.368486589968217,
+            6.392699537706376
+          ],
+          "valid_episode_count": 10,
+          "valid_bootstrap_replicates": 5000
+        },
+        "calls_per_simsecond": {
+          "value": 2.5256970508083363,
+          "ci95": [
+            2.502238805970149,
+            2.5568866195339095
+          ],
+          "valid_episode_count": 10,
+          "valid_bootstrap_replicates": 5000
+        },
+        "hold_steps": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_episode_count": 10,
+          "valid_bootstrap_replicates": 5000
+        },
+        "ff_active_fraction": {
+          "value": 0.7675474538552364,
+          "ci95": [
+            0.6641593779662541,
+            0.8681476788511147
+          ],
+          "valid_episode_count": 10,
+          "valid_bootstrap_replicates": 5000
+        },
+        "world_cap_fraction": {
+          "value": 0.126257381108447,
+          "ci95": [
+            0.0917157903222678,
+            0.16357949295418897
+          ],
+          "valid_episode_count": 10,
+          "valid_bootstrap_replicates": 5000
+        },
+        "action_clip_fraction": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_episode_count": 10,
+          "valid_bootstrap_replicates": 5000
+        }
+      }
+    },
+    {
+      "mode": "C3",
+      "speed": 0.09,
+      "seed_clusters": 10,
+      "episodes": 10,
+      "metrics": {
+        "success_rate": {
+          "value": 0.6,
+          "ci95": [
+            0.3,
+            0.9
+          ],
+          "valid_episode_count": 10,
+          "valid_bootstrap_replicates": 5000
+        },
+        "wrong_way_overshoot_mm": {
+          "value": 2.7096424010946096,
+          "ci95": [
+            1.9475846453407861,
+            3.685749984140895
+          ],
+          "valid_episode_count": 10,
+          "valid_bootstrap_replicates": 5000
+        },
+        "old_direction_path_mm": {
+          "value": 2.8929501994097713,
+          "ci95": [
+            2.1349432769039303,
+            3.8000326738406174
+          ],
+          "valid_episode_count": 10,
+          "valid_bootstrap_replicates": 5000
+        },
+        "tracking_rmse_mm": {
+          "value": 31.49035291965643,
+          "ci95": [
+            26.683664175603365,
+            36.24280359663576
+          ],
+          "valid_episode_count": 10,
+          "valid_bootstrap_replicates": 5000
+        },
+        "command_jerk_rms": {
+          "value": 1832.0055518791676,
+          "ci95": [
+            1765.9610443533056,
+            1891.125141413663
+          ],
+          "valid_episode_count": 10,
+          "valid_bootstrap_replicates": 5000
+        },
+        "eef_jerk_rms_m_s3": {
+          "value": 6.248669313715702,
+          "ci95": [
+            5.793781426885923,
+            6.716278929659486
+          ],
+          "valid_episode_count": 10,
+          "valid_bootstrap_replicates": 5000
+        },
+        "calls_per_simsecond": {
+          "value": 2.520161812731472,
+          "ci95": [
+            2.503968253968254,
+            2.5369707691689114
+          ],
+          "valid_episode_count": 10,
+          "valid_bootstrap_replicates": 5000
+        },
+        "hold_steps": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_episode_count": 10,
+          "valid_bootstrap_replicates": 5000
+        },
+        "ff_active_fraction": {
+          "value": 0.757161448630489,
+          "ci95": [
+            0.6481230448000573,
+            0.8685024239241149
+          ],
+          "valid_episode_count": 10,
+          "valid_bootstrap_replicates": 5000
+        },
+        "world_cap_fraction": {
+          "value": 0.09990272360937995,
+          "ci95": [
+            0.06865306129628884,
+            0.13132784696813332
+          ],
+          "valid_episode_count": 10,
+          "valid_bootstrap_replicates": 5000
+        },
+        "action_clip_fraction": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_episode_count": 10,
+          "valid_bootstrap_replicates": 5000
+        }
+      }
+    },
+    {
+      "mode": "C4",
+      "speed": 0.09,
+      "seed_clusters": 10,
+      "episodes": 10,
+      "metrics": {
+        "success_rate": {
+          "value": 0.7,
+          "ci95": [
+            0.4,
+            1.0
+          ],
+          "valid_episode_count": 10,
+          "valid_bootstrap_replicates": 5000
+        },
+        "wrong_way_overshoot_mm": {
+          "value": 12.577128623320855,
+          "ci95": [
+            8.784161212494302,
+            15.952955631694795
+          ],
+          "valid_episode_count": 10,
+          "valid_bootstrap_replicates": 5000
+        },
+        "old_direction_path_mm": {
+          "value": 12.577568476660836,
+          "ci95": [
+            8.785040919174264,
+            15.952955631694799
+          ],
+          "valid_episode_count": 10,
+          "valid_bootstrap_replicates": 5000
+        },
+        "tracking_rmse_mm": {
+          "value": 88.04276046441467,
+          "ci95": [
+            35.66426531361929,
+            160.75689434641808
+          ],
+          "valid_episode_count": 10,
+          "valid_bootstrap_replicates": 5000
+        },
+        "command_jerk_rms": {
+          "value": 1713.191660923542,
+          "ci95": [
+            1562.0244427177836,
+            1868.2563000416387
+          ],
+          "valid_episode_count": 10,
+          "valid_bootstrap_replicates": 5000
+        },
+        "eef_jerk_rms_m_s3": {
+          "value": 5.68319890474235,
+          "ci95": [
+            4.988856548283311,
+            6.35026999444221
+          ],
+          "valid_episode_count": 10,
+          "valid_bootstrap_replicates": 5000
+        },
+        "calls_per_simsecond": {
+          "value": 2.5328047932082365,
+          "ci95": [
+            2.511095908326563,
+            2.556972310909833
+          ],
+          "valid_episode_count": 10,
+          "valid_bootstrap_replicates": 5000
+        },
+        "hold_steps": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_episode_count": 10,
+          "valid_bootstrap_replicates": 5000
+        },
+        "ff_active_fraction": {
+          "value": 0.7206049484932692,
+          "ci95": [
+            0.6148430399387604,
+            0.8177792806766124
+          ],
+          "valid_episode_count": 10,
+          "valid_bootstrap_replicates": 5000
+        },
+        "world_cap_fraction": {
+          "value": 0.11521217827715627,
+          "ci95": [
+            0.07200063220474213,
+            0.15570692407002087
+          ],
+          "valid_episode_count": 10,
+          "valid_bootstrap_replicates": 5000
+        },
+        "action_clip_fraction": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_episode_count": 10,
+          "valid_bootstrap_replicates": 5000
+        }
+      }
+    }
+  ],
+  "groups": {
+    "clean": [
+      {
+        "mode": "No-FF",
+        "speed": "pooled",
+        "seed_clusters": 20,
+        "episodes": 40,
+        "metrics": {
+          "success_rate": {
+            "value": 0.575,
+            "ci95": [
+              0.5,
+              0.65
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          },
+          "wrong_way_overshoot_mm": {
+            "value": 14.385628777149396,
+            "ci95": [
+              13.037950912389523,
+              15.67746167365442
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          },
+          "old_direction_path_mm": {
+            "value": 14.390635001391615,
+            "ci95": [
+              13.048395841684771,
+              15.678827020446281
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          },
+          "tracking_rmse_mm": {
+            "value": 54.16988205803104,
+            "ci95": [
+              35.48354556873516,
+              80.29462186736521
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          },
+          "command_jerk_rms": {
+            "value": 1547.791023810917,
+            "ci95": [
+              1437.3323492557763,
+              1662.5739682716735
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          },
+          "eef_jerk_rms_m_s3": {
+            "value": 5.189972776603057,
+            "ci95": [
+              4.868602503690672,
+              5.501462882817889
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          },
+          "calls_per_simsecond": {
+            "value": 2.539080722058049,
+            "ci95": [
+              2.5294297997413464,
+              2.5484226045635188
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          },
+          "hold_steps": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          },
+          "ff_active_fraction": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          },
+          "world_cap_fraction": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          },
+          "action_clip_fraction": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          }
+        }
+      },
+      {
+        "mode": "GT-Vel-FF",
+        "speed": "pooled",
+        "seed_clusters": 20,
+        "episodes": 40,
+        "metrics": {
+          "success_rate": {
+            "value": 0.65,
+            "ci95": [
+              0.5,
+              0.775
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          },
+          "wrong_way_overshoot_mm": {
+            "value": 8.758039674504287,
+            "ci95": [
+              7.641083869864829,
+              9.79477954389003
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          },
+          "old_direction_path_mm": {
+            "value": 8.75982100250391,
+            "ci95": [
+              7.642865197864454,
+              9.796170870423776
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          },
+          "tracking_rmse_mm": {
+            "value": 48.56274595783793,
+            "ci95": [
+              33.32597897198411,
+              69.0991329452792
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          },
+          "command_jerk_rms": {
+            "value": 1472.117987975893,
+            "ci95": [
+              1407.2467215894135,
+              1534.3468435419209
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          },
+          "eef_jerk_rms_m_s3": {
+            "value": 4.90895267441911,
+            "ci95": [
+              4.650163774097296,
+              5.161134434446304
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          },
+          "calls_per_simsecond": {
+            "value": 2.5498705440344853,
+            "ci95": [
+              2.536858383183103,
+              2.5620110402164733
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          },
+          "hold_steps": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          },
+          "ff_active_fraction": {
+            "value": 0.6436812415448946,
+            "ci95": [
+              0.5936047448782166,
+              0.6990572216391231
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          },
+          "world_cap_fraction": {
+            "value": 0.12750416464824327,
+            "ci95": [
+              0.10976022844507263,
+              0.14470742654173382
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          },
+          "action_clip_fraction": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          }
+        }
+      },
+      {
+        "mode": "BA-FF",
+        "speed": "pooled",
+        "seed_clusters": 20,
+        "episodes": 40,
+        "metrics": {
+          "success_rate": {
+            "value": 0.725,
+            "ci95": [
+              0.625,
+              0.825
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          },
+          "wrong_way_overshoot_mm": {
+            "value": 11.5375140688239,
+            "ci95": [
+              10.348913176801343,
+              12.696302298134496
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          },
+          "old_direction_path_mm": {
+            "value": 11.538241793586666,
+            "ci95": [
+              10.352233517550156,
+              12.696925204743295
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          },
+          "tracking_rmse_mm": {
+            "value": 50.371154828819265,
+            "ci95": [
+              34.585526564313604,
+              71.7669190476767
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          },
+          "command_jerk_rms": {
+            "value": 1497.5224188058205,
+            "ci95": [
+              1402.6070826503844,
+              1611.1838320237123
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          },
+          "eef_jerk_rms_m_s3": {
+            "value": 5.052905394211178,
+            "ci95": [
+              4.848273535496233,
+              5.278268119251512
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          },
+          "calls_per_simsecond": {
+            "value": 2.5475212547809987,
+            "ci95": [
+              2.5378493372921733,
+              2.5570829082928928
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          },
+          "hold_steps": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          },
+          "ff_active_fraction": {
+            "value": 0.6202877158260666,
+            "ci95": [
+              0.5871635498116705,
+              0.6533018422672379
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          },
+          "world_cap_fraction": {
+            "value": 0.0021874999999999998,
+            "ci95": [
+              0.0003125,
+              0.0046875
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          },
+          "action_clip_fraction": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          }
+        }
+      },
+      {
+        "mode": "IIR2-FF",
+        "speed": "pooled",
+        "seed_clusters": 20,
+        "episodes": 40,
+        "metrics": {
+          "success_rate": {
+            "value": 0.725,
+            "ci95": [
+              0.625,
+              0.825
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          },
+          "wrong_way_overshoot_mm": {
+            "value": 11.975036221378545,
+            "ci95": [
+              10.836920423330536,
+              13.071622340807052
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          },
+          "old_direction_path_mm": {
+            "value": 11.994386365088474,
+            "ci95": [
+              10.878169972614783,
+              13.084821903588509
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          },
+          "tracking_rmse_mm": {
+            "value": 51.58880301825532,
+            "ci95": [
+              34.74893713357824,
+              74.58611819010369
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          },
+          "command_jerk_rms": {
+            "value": 1534.1316736706435,
+            "ci95": [
+              1467.4292951842847,
+              1607.3681206309511
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          },
+          "eef_jerk_rms_m_s3": {
+            "value": 5.074657532810935,
+            "ci95": [
+              4.843786035234695,
+              5.315482385433865
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          },
+          "calls_per_simsecond": {
+            "value": 2.550136036340801,
+            "ci95": [
+              2.540627428798411,
+              2.5591025897234037
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          },
+          "hold_steps": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          },
+          "ff_active_fraction": {
+            "value": 0.63389070964331,
+            "ci95": [
+              0.6041641302258004,
+              0.6621957905172812
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          },
+          "world_cap_fraction": {
+            "value": 0.0015681818181818182,
+            "ci95": [
+              0.0,
+              0.0034431818181818188
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          },
+          "action_clip_fraction": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          }
+        }
+      },
+      {
+        "mode": "EMA-FF",
+        "speed": "pooled",
+        "seed_clusters": 20,
+        "episodes": 40,
+        "metrics": {
+          "success_rate": {
+            "value": 0.75,
+            "ci95": [
+              0.65,
+              0.85
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          },
+          "wrong_way_overshoot_mm": {
+            "value": 11.78149570085522,
+            "ci95": [
+              10.564945770343192,
+              12.922141821752005
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          },
+          "old_direction_path_mm": {
+            "value": 11.79458270315234,
+            "ci95": [
+              10.593664826019706,
+              12.927918200384028
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          },
+          "tracking_rmse_mm": {
+            "value": 51.94276929520531,
+            "ci95": [
+              34.76290947207253,
+              75.8435439957749
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          },
+          "command_jerk_rms": {
+            "value": 1544.1993770508307,
+            "ci95": [
+              1493.9271335916847,
+              1597.1476912405567
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          },
+          "eef_jerk_rms_m_s3": {
+            "value": 5.201288849328677,
+            "ci95": [
+              4.927313667365209,
+              5.45895997044004
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          },
+          "calls_per_simsecond": {
+            "value": 2.542231471433463,
+            "ci95": [
+              2.5355072998791606,
+              2.548680515375239
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          },
+          "hold_steps": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          },
+          "ff_active_fraction": {
+            "value": 0.6416492436841251,
+            "ci95": [
+              0.6099953327490957,
+              0.672578251764565
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          },
+          "world_cap_fraction": {
+            "value": 0.0044453125,
+            "ci95": [
+              0.0001953125,
+              0.011445312500000002
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          },
+          "action_clip_fraction": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          }
+        }
+      },
+      {
+        "mode": "SNA-FF",
+        "speed": "pooled",
+        "seed_clusters": 20,
+        "episodes": 40,
+        "metrics": {
+          "success_rate": {
+            "value": 0.675,
+            "ci95": [
+              0.55,
+              0.8
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          },
+          "wrong_way_overshoot_mm": {
+            "value": 12.141417628282024,
+            "ci95": [
+              10.944150476159475,
+              13.292452680783137
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          },
+          "old_direction_path_mm": {
+            "value": 12.151399581878465,
+            "ci95": [
+              10.961840402759321,
+              13.29609697299144
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          },
+          "tracking_rmse_mm": {
+            "value": 50.84862326338262,
+            "ci95": [
+              34.92446104820557,
+              73.20997531296544
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          },
+          "command_jerk_rms": {
+            "value": 1504.4696794170231,
+            "ci95": [
+              1440.404703651569,
+              1565.9143656512028
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          },
+          "eef_jerk_rms_m_s3": {
+            "value": 5.110924534390153,
+            "ci95": [
+              4.835114564685974,
+              5.376974408115537
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          },
+          "calls_per_simsecond": {
+            "value": 2.544510810250875,
+            "ci95": [
+              2.5345531213400623,
+              2.554776221974549
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          },
+          "hold_steps": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          },
+          "ff_active_fraction": {
+            "value": 0.6371851682434597,
+            "ci95": [
+              0.5960638052702095,
+              0.6804118545508663
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          },
+          "world_cap_fraction": {
+            "value": 0.004625,
+            "ci95": [
+              0.0005,
+              0.0115625
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          },
+          "action_clip_fraction": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          }
+        }
+      },
+      {
+        "mode": "Raw-FF",
+        "speed": "pooled",
+        "seed_clusters": 20,
+        "episodes": 40,
+        "metrics": {
+          "success_rate": {
+            "value": 0.625,
+            "ci95": [
+              0.5,
+              0.75
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          },
+          "wrong_way_overshoot_mm": {
+            "value": 11.383802196779481,
+            "ci95": [
+              9.748076188819175,
+              13.306837905560442
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          },
+          "old_direction_path_mm": {
+            "value": 11.39091204318703,
+            "ci95": [
+              9.753775494152602,
+              13.309197594345612
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          },
+          "tracking_rmse_mm": {
+            "value": 48.74936034791784,
+            "ci95": [
+              34.56315508265749,
+              67.8498871810854
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          },
+          "command_jerk_rms": {
+            "value": 1586.3913837672433,
+            "ci95": [
+              1507.2251194183884,
+              1671.7483421089657
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          },
+          "eef_jerk_rms_m_s3": {
+            "value": 5.218057764598085,
+            "ci95": [
+              4.983329372254375,
+              5.4753541159450725
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          },
+          "calls_per_simsecond": {
+            "value": 2.533897304869785,
+            "ci95": [
+              2.5248604901240634,
+              2.5431321751245917
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          },
+          "hold_steps": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          },
+          "ff_active_fraction": {
+            "value": 0.6699957422661436,
+            "ci95": [
+              0.6225990589520547,
+              0.7244472960057052
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          },
+          "world_cap_fraction": {
+            "value": 0.0010902303546168478,
+            "ci95": [
+              0.00027773035461684794,
+              0.002075301204819277
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          },
+          "action_clip_fraction": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_episode_count": 40,
+            "valid_bootstrap_replicates": 5000
+          }
+        }
+      },
+      {
+        "mode": "No-FF",
+        "speed": 0.03,
+        "seed_clusters": 20,
+        "episodes": 20,
+        "metrics": {
+          "success_rate": {
+            "value": 0.95,
+            "ci95": [
+              0.85,
+              1.0
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "wrong_way_overshoot_mm": {
+            "value": 6.988032062568189,
+            "ci95": [
+              5.319271818755172,
+              8.813284713681139
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "old_direction_path_mm": {
+            "value": 6.988032062568189,
+            "ci95": [
+              5.319271818755172,
+              8.813284713681139
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "tracking_rmse_mm": {
+            "value": 36.00628091295458,
+            "ci95": [
+              32.63826379713444,
+              39.67770566646942
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "command_jerk_rms": {
+            "value": 1366.5147913303597,
+            "ci95": [
+              1201.4492227919254,
+              1550.0917156968558
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "eef_jerk_rms_m_s3": {
+            "value": 4.494459218889647,
+            "ci95": [
+              4.062589726060019,
+              5.000001960092833
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "calls_per_simsecond": {
+            "value": 2.571876567376676,
+            "ci95": [
+              2.5511981853692216,
+              2.592143855341623
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "hold_steps": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "ff_active_fraction": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "world_cap_fraction": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "action_clip_fraction": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          }
+        }
+      },
+      {
+        "mode": "GT-Vel-FF",
+        "speed": 0.03,
+        "seed_clusters": 20,
+        "episodes": 20,
+        "metrics": {
+          "success_rate": {
+            "value": 0.85,
+            "ci95": [
+              0.7,
+              1.0
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "wrong_way_overshoot_mm": {
+            "value": 4.629272606236099,
+            "ci95": [
+              3.0255015793940636,
+              6.475064726601706
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "old_direction_path_mm": {
+            "value": 4.632835262235348,
+            "ci95": [
+              3.0305277594223763,
+              6.478678561990181
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "tracking_rmse_mm": {
+            "value": 34.935753235710756,
+            "ci95": [
+              31.341963103482954,
+              38.58675974569685
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "command_jerk_rms": {
+            "value": 1316.225652690358,
+            "ci95": [
+              1197.8272149128452,
+              1434.007953026746
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "eef_jerk_rms_m_s3": {
+            "value": 4.1417356159996315,
+            "ci95": [
+              3.8230991418974845,
+              4.508488538943069
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "calls_per_simsecond": {
+            "value": 2.5756190007963187,
+            "ci95": [
+              2.5555330061393144,
+              2.594602442268374
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "hold_steps": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "ff_active_fraction": {
+            "value": 0.4921606642130326,
+            "ci95": [
+              0.42513839039348594,
+              0.5748801307257992
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "world_cap_fraction": {
+            "value": 0.1704167456720952,
+            "ci95": [
+              0.14685650258768324,
+              0.19019943546236
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "action_clip_fraction": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          }
+        }
+      },
+      {
+        "mode": "BA-FF",
+        "speed": 0.03,
+        "seed_clusters": 20,
+        "episodes": 20,
+        "metrics": {
+          "success_rate": {
+            "value": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "wrong_way_overshoot_mm": {
+            "value": 5.681515610778906,
+            "ci95": [
+              4.0517285558196745,
+              7.531226820835157
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "old_direction_path_mm": {
+            "value": 5.681515610778906,
+            "ci95": [
+              4.0517285558196745,
+              7.531226820835156
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "tracking_rmse_mm": {
+            "value": 35.561059167867526,
+            "ci95": [
+              32.14210527251262,
+              39.06803988861246
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "command_jerk_rms": {
+            "value": 1294.194841455888,
+            "ci95": [
+              1172.5687889407825,
+              1425.0175458868125
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "eef_jerk_rms_m_s3": {
+            "value": 4.2320210844957185,
+            "ci95": [
+              4.025151126232649,
+              4.4525652716526345
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "calls_per_simsecond": {
+            "value": 2.5813436108590593,
+            "ci95": [
+              2.564247741748379,
+              2.597211471094714
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "hold_steps": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "ff_active_fraction": {
+            "value": 0.4384525674987363,
+            "ci95": [
+              0.4189423802808125,
+              0.4619199883494676
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "world_cap_fraction": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "action_clip_fraction": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          }
+        }
+      },
+      {
+        "mode": "IIR2-FF",
+        "speed": 0.03,
+        "seed_clusters": 20,
+        "episodes": 20,
+        "metrics": {
+          "success_rate": {
+            "value": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "wrong_way_overshoot_mm": {
+            "value": 5.911635461959159,
+            "ci95": [
+              4.269750173794348,
+              7.735795141440668
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "old_direction_path_mm": {
+            "value": 5.911635461959159,
+            "ci95": [
+              4.269750173794348,
+              7.735795141440668
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "tracking_rmse_mm": {
+            "value": 35.70275933618065,
+            "ci95": [
+              32.33602017697953,
+              39.124552855151
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "command_jerk_rms": {
+            "value": 1250.6012783506876,
+            "ci95": [
+              1144.855697069689,
+              1367.4664296765293
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "eef_jerk_rms_m_s3": {
+            "value": 3.9853533457542576,
+            "ci95": [
+              3.7438833977288177,
+              4.2532485480320155
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "calls_per_simsecond": {
+            "value": 2.5873939379605244,
+            "ci95": [
+              2.5728149111108696,
+              2.600938192677808
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "hold_steps": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "ff_active_fraction": {
+            "value": 0.43936223112535017,
+            "ci95": [
+              0.4179588682466147,
+              0.46394317686663744
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "world_cap_fraction": {
+            "value": 0.0011363636363636363,
+            "ci95": [
+              0.0,
+              0.003409090909090909
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "action_clip_fraction": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          }
+        }
+      },
+      {
+        "mode": "EMA-FF",
+        "speed": 0.03,
+        "seed_clusters": 20,
+        "episodes": 20,
+        "metrics": {
+          "success_rate": {
+            "value": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "wrong_way_overshoot_mm": {
+            "value": 5.702462805769883,
+            "ci95": [
+              4.144177558789093,
+              7.429018897167286
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "old_direction_path_mm": {
+            "value": 5.704377732176748,
+            "ci95": [
+              4.146092485195957,
+              7.431646510699136
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "tracking_rmse_mm": {
+            "value": 35.502715944141656,
+            "ci95": [
+              32.119362508025404,
+              38.94231470357737
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "command_jerk_rms": {
+            "value": 1383.5729808644965,
+            "ci95": [
+              1268.941758996959,
+              1512.7471872299532
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "eef_jerk_rms_m_s3": {
+            "value": 4.267005278949419,
+            "ci95": [
+              4.020990939225995,
+              4.555755815659643
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "calls_per_simsecond": {
+            "value": 2.5678133495733184,
+            "ci95": [
+              2.552455983662782,
+              2.5818574216816192
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "hold_steps": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "ff_active_fraction": {
+            "value": 0.45067027440895596,
+            "ci95": [
+              0.41968129283577643,
+              0.48977309777449113
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "world_cap_fraction": {
+            "value": 0.000390625,
+            "ci95": [
+              0.0,
+              0.001171875
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "action_clip_fraction": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          }
+        }
+      },
+      {
+        "mode": "SNA-FF",
+        "speed": 0.03,
+        "seed_clusters": 20,
+        "episodes": 20,
+        "metrics": {
+          "success_rate": {
+            "value": 0.95,
+            "ci95": [
+              0.85,
+              1.0
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "wrong_way_overshoot_mm": {
+            "value": 6.108829995207611,
+            "ci95": [
+              4.387964163216415,
+              7.9967469659952135
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "old_direction_path_mm": {
+            "value": 6.113896386881713,
+            "ci95": [
+              4.3883746517129065,
+              7.997612778095218
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "tracking_rmse_mm": {
+            "value": 36.017304699324214,
+            "ci95": [
+              32.621544366767964,
+              39.45187633690032
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "command_jerk_rms": {
+            "value": 1316.1473831592762,
+            "ci95": [
+              1224.9540022610392,
+              1403.0893629158977
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "eef_jerk_rms_m_s3": {
+            "value": 4.329453539988263,
+            "ci95": [
+              3.9833644198342553,
+              4.731111124030388
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "calls_per_simsecond": {
+            "value": 2.5737959641273553,
+            "ci95": [
+              2.5550350519559744,
+              2.592207609981706
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "hold_steps": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "ff_active_fraction": {
+            "value": 0.46622676733291557,
+            "ci95": [
+              0.426593116178546,
+              0.5159094734288083
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "world_cap_fraction": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "action_clip_fraction": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          }
+        }
+      },
+      {
+        "mode": "Raw-FF",
+        "speed": 0.03,
+        "seed_clusters": 20,
+        "episodes": 20,
+        "metrics": {
+          "success_rate": {
+            "value": 0.95,
+            "ci95": [
+              0.85,
+              1.0
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "wrong_way_overshoot_mm": {
+            "value": 5.18173835956013,
+            "ci95": [
+              3.5075657219678598,
+              7.102610032074721
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "old_direction_path_mm": {
+            "value": 5.183301271641968,
+            "ci95": [
+              3.508140437481525,
+              7.103164763597866
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "tracking_rmse_mm": {
+            "value": 34.82054907459576,
+            "ci95": [
+              31.08912116719937,
+              38.55933541441726
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "command_jerk_rms": {
+            "value": 1398.122847157844,
+            "ci95": [
+              1270.320165192769,
+              1536.5619738572373
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "eef_jerk_rms_m_s3": {
+            "value": 4.240420309093928,
+            "ci95": [
+              3.9517266699272797,
+              4.618969841185267
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "calls_per_simsecond": {
+            "value": 2.558575316277593,
+            "ci95": [
+              2.5384636284957334,
+              2.5784387435473315
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "hold_steps": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "ff_active_fraction": {
+            "value": 0.47413302191826184,
+            "ci95": [
+              0.41745876596042325,
+              0.5489861402294609
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "world_cap_fraction": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "action_clip_fraction": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          }
+        }
+      },
+      {
+        "mode": "No-FF",
+        "speed": 0.09,
+        "seed_clusters": 20,
+        "episodes": 20,
+        "metrics": {
+          "success_rate": {
+            "value": 0.2,
+            "ci95": [
+              0.05,
+              0.4
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "wrong_way_overshoot_mm": {
+            "value": 21.783225491730605,
+            "ci95": [
+              18.349690263817777,
+              24.80166999180779
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "old_direction_path_mm": {
+            "value": 21.793237940215043,
+            "ci95": [
+              18.37816001117172,
+              24.802421961497778
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "tracking_rmse_mm": {
+            "value": 72.33348320310752,
+            "ci95": [
+              35.393076487965004,
+              125.30556759192196
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "command_jerk_rms": {
+            "value": 1729.0672562914745,
+            "ci95": [
+              1593.607127417515,
+              1856.2042861954549
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "eef_jerk_rms_m_s3": {
+            "value": 5.885486334316466,
+            "ci95": [
+              5.413500090136892,
+              6.336907269631175
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "calls_per_simsecond": {
+            "value": 2.5062848767394224,
+            "ci95": [
+              2.5,
+              2.5143219343787524
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "hold_steps": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "ff_active_fraction": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "world_cap_fraction": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "action_clip_fraction": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          }
+        }
+      },
+      {
+        "mode": "GT-Vel-FF",
+        "speed": 0.09,
+        "seed_clusters": 20,
+        "episodes": 20,
+        "metrics": {
+          "success_rate": {
+            "value": 0.45,
+            "ci95": [
+              0.25,
+              0.65
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "wrong_way_overshoot_mm": {
+            "value": 12.886806742772475,
+            "ci95": [
+              10.397441495305204,
+              14.976134038608409
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "old_direction_path_mm": {
+            "value": 12.886806742772475,
+            "ci95": [
+              10.397441495305204,
+              14.976134038608409
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "tracking_rmse_mm": {
+            "value": 62.1897386799651,
+            "ci95": [
+              32.12146936465841,
+              104.10128255068153
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "command_jerk_rms": {
+            "value": 1628.0103232614283,
+            "ci95": [
+              1541.5465705830086,
+              1716.6448872323583
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "eef_jerk_rms_m_s3": {
+            "value": 5.67616973283859,
+            "ci95": [
+              5.281321799567547,
+              6.057601460494704
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "calls_per_simsecond": {
+            "value": 2.5241220872726515,
+            "ci95": [
+              2.5117248272350103,
+              2.537428569644125
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "hold_steps": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "ff_active_fraction": {
+            "value": 0.7952018188767564,
+            "ci95": [
+              0.7305585249325596,
+              0.8580498197343402
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "world_cap_fraction": {
+            "value": 0.08459158362439138,
+            "ci95": [
+              0.057634109769651234,
+              0.11217477662322152
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "action_clip_fraction": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          }
+        }
+      },
+      {
+        "mode": "BA-FF",
+        "speed": 0.09,
+        "seed_clusters": 20,
+        "episodes": 20,
+        "metrics": {
+          "success_rate": {
+            "value": 0.45,
+            "ci95": [
+              0.25,
+              0.65
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "wrong_way_overshoot_mm": {
+            "value": 17.39351252686889,
+            "ci95": [
+              14.51483741824607,
+              19.780233044449268
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "old_direction_path_mm": {
+            "value": 17.394967976394426,
+            "ci95": [
+              14.519077866969532,
+              19.781560238500216
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "tracking_rmse_mm": {
+            "value": 65.18125048977102,
+            "ci95": [
+              34.16362771385742,
+              108.73850554134377
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "command_jerk_rms": {
+            "value": 1700.8499961557525,
+            "ci95": [
+              1569.8622285578354,
+              1850.8558609239133
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "eef_jerk_rms_m_s3": {
+            "value": 5.87378970392664,
+            "ci95": [
+              5.5722611727838025,
+              6.22326611540048
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "calls_per_simsecond": {
+            "value": 2.5136988987029376,
+            "ci95": [
+              2.5043908616125803,
+              2.524656259661563
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "hold_steps": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "ff_active_fraction": {
+            "value": 0.802122864153397,
+            "ci95": [
+              0.7310056205963724,
+              0.8703563923150213
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "world_cap_fraction": {
+            "value": 0.004375,
+            "ci95": [
+              0.0005,
+              0.009378124999999956
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "action_clip_fraction": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          }
+        }
+      },
+      {
+        "mode": "IIR2-FF",
+        "speed": 0.09,
+        "seed_clusters": 20,
+        "episodes": 20,
+        "metrics": {
+          "success_rate": {
+            "value": 0.45,
+            "ci95": [
+              0.25,
+              0.65
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "wrong_way_overshoot_mm": {
+            "value": 18.038436980797933,
+            "ci95": [
+              15.338285577458397,
+              20.25232564150031
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "old_direction_path_mm": {
+            "value": 18.07713726821779,
+            "ci95": [
+              15.435822461713125,
+              20.25533501967879
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "tracking_rmse_mm": {
+            "value": 67.47484670033,
+            "ci95": [
+              34.27185635593885,
+              114.84540386965978
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "command_jerk_rms": {
+            "value": 1817.6620689905994,
+            "ci95": [
+              1704.0549260743244,
+              1929.971932434598
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "eef_jerk_rms_m_s3": {
+            "value": 6.163961719867612,
+            "ci95": [
+              5.7944820982057115,
+              6.56419946636099
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "calls_per_simsecond": {
+            "value": 2.5128781347210776,
+            "ci95": [
+              2.5036231874483046,
+              2.523933455030376
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "hold_steps": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "ff_active_fraction": {
+            "value": 0.8284191881612699,
+            "ci95": [
+              0.7682659024409386,
+              0.8853775976762767
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "world_cap_fraction": {
+            "value": 0.002,
+            "ci95": [
+              0.0,
+              0.005
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "action_clip_fraction": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          }
+        }
+      },
+      {
+        "mode": "EMA-FF",
+        "speed": 0.09,
+        "seed_clusters": 20,
+        "episodes": 20,
+        "metrics": {
+          "success_rate": {
+            "value": 0.5,
+            "ci95": [
+              0.3,
+              0.7
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "wrong_way_overshoot_mm": {
+            "value": 17.86052859594056,
+            "ci95": [
+              14.912985959282983,
+              20.295648652377125
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "old_direction_path_mm": {
+            "value": 17.884787674127928,
+            "ci95": [
+              14.974525191736296,
+              20.29947685778347
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "tracking_rmse_mm": {
+            "value": 68.38282264626898,
+            "ci95": [
+              34.50049540365826,
+              117.06361024207456
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "command_jerk_rms": {
+            "value": 1704.8257732371646,
+            "ci95": [
+              1563.7831724407297,
+              1830.8299563074959
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "eef_jerk_rms_m_s3": {
+            "value": 6.135572419707936,
+            "ci95": [
+              5.634132929415936,
+              6.608530455270313
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "calls_per_simsecond": {
+            "value": 2.516649593293608,
+            "ci95": [
+              2.5071964769720783,
+              2.5271524626370527
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "hold_steps": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "ff_active_fraction": {
+            "value": 0.8326282129592941,
+            "ci95": [
+              0.7791085474848907,
+              0.8845836004488099
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "world_cap_fraction": {
+            "value": 0.0085,
+            "ci95": [
+              0.0,
+              0.02225
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "action_clip_fraction": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          }
+        }
+      },
+      {
+        "mode": "SNA-FF",
+        "speed": 0.09,
+        "seed_clusters": 20,
+        "episodes": 20,
+        "metrics": {
+          "success_rate": {
+            "value": 0.4,
+            "ci95": [
+              0.2,
+              0.6
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "wrong_way_overshoot_mm": {
+            "value": 18.174005261356445,
+            "ci95": [
+              15.072412987440778,
+              20.73910514302474
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "old_direction_path_mm": {
+            "value": 18.18890277687522,
+            "ci95": [
+              15.112891095957615,
+              20.743752551577582
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "tracking_rmse_mm": {
+            "value": 65.67994182744101,
+            "ci95": [
+              34.258440367224175,
+              110.9421395053539
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "command_jerk_rms": {
+            "value": 1692.7919756747706,
+            "ci95": [
+              1550.2578692214072,
+              1827.238835696338
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "eef_jerk_rms_m_s3": {
+            "value": 5.892395528792044,
+            "ci95": [
+              5.4426898144241465,
+              6.285574644628185
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "calls_per_simsecond": {
+            "value": 2.515225656374395,
+            "ci95": [
+              2.5055537823172678,
+              2.5261511861773753
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "hold_steps": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "ff_active_fraction": {
+            "value": 0.8081435691540036,
+            "ci95": [
+              0.740558897540694,
+              0.8725506637361302
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "world_cap_fraction": {
+            "value": 0.00925,
+            "ci95": [
+              0.001,
+              0.022875
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "action_clip_fraction": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          }
+        }
+      },
+      {
+        "mode": "Raw-FF",
+        "speed": 0.09,
+        "seed_clusters": 20,
+        "episodes": 20,
+        "metrics": {
+          "success_rate": {
+            "value": 0.3,
+            "ci95": [
+              0.1,
+              0.5
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "wrong_way_overshoot_mm": {
+            "value": 17.585866033998837,
+            "ci95": [
+              13.90146629513065,
+              22.099498566268736
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "old_direction_path_mm": {
+            "value": 17.598522814732096,
+            "ci95": [
+              13.922989860293589,
+              22.112001538384163
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "tracking_rmse_mm": {
+            "value": 62.67817162123991,
+            "ci95": [
+              34.364799935768545,
+              101.27871546773585
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "command_jerk_rms": {
+            "value": 1774.6599203766423,
+            "ci95": [
+              1690.3959424636935,
+              1853.071885535247
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "eef_jerk_rms_m_s3": {
+            "value": 6.195695220102244,
+            "ci95": [
+              5.885987502066307,
+              6.5451721623383765
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "calls_per_simsecond": {
+            "value": 2.5092192934619773,
+            "ci95": [
+              2.501518218623482,
+              2.518875939081144
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "hold_steps": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "ff_active_fraction": {
+            "value": 0.8658584626140253,
+            "ci95": [
+              0.8029472224919488,
+              0.9239125952496449
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "world_cap_fraction": {
+            "value": 0.0021804607092336956,
+            "ci95": [
+              0.0005554607092336959,
+              0.004154858299595142
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "action_clip_fraction": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          }
+        }
+      }
+    ],
+    "shake": [
+      {
+        "mode": "BA-FF",
+        "speed": "pooled",
+        "seed_clusters": 20,
+        "episodes": 20,
+        "metrics": {
+          "success_rate": {
+            "value": 0.35,
+            "ci95": [
+              0.15,
+              0.55
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "wrong_way_overshoot_mm": {
+            "value": 17.255313488837164,
+            "ci95": [
+              14.167573685656278,
+              19.864410240936984
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "old_direction_path_mm": {
+            "value": 17.310321759130392,
+            "ci95": [
+              14.281616727495017,
+              19.88103442140432
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "tracking_rmse_mm": {
+            "value": 67.45853509664141,
+            "ci95": [
+              34.97062955345473,
+              114.22493510922676
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "command_jerk_rms": {
+            "value": 1785.2177369836513,
+            "ci95": [
+              1689.853872186181,
+              1875.2646623009243
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "eef_jerk_rms_m_s3": {
+            "value": 6.090303403183062,
+            "ci95": [
+              5.726487093549612,
+              6.457307181135824
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "calls_per_simsecond": {
+            "value": 2.5159771250259566,
+            "ci95": [
+              2.505973824936673,
+              2.5275373891847663
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "hold_steps": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "ff_active_fraction": {
+            "value": 0.8556946049163429,
+            "ci95": [
+              0.7825758690929322,
+              0.9195021968770164
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "world_cap_fraction": {
+            "value": 0.002375,
+            "ci95": [
+              0.0,
+              0.005
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "action_clip_fraction": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          }
+        }
+      },
+      {
+        "mode": "IIR2-FF",
+        "speed": "pooled",
+        "seed_clusters": 20,
+        "episodes": 20,
+        "metrics": {
+          "success_rate": {
+            "value": 0.4,
+            "ci95": [
+              0.2,
+              0.6
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "wrong_way_overshoot_mm": {
+            "value": 17.71803911894789,
+            "ci95": [
+              14.858080865384267,
+              20.140530333337022
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "old_direction_path_mm": {
+            "value": 17.75433209223454,
+            "ci95": [
+              14.957951329723764,
+              20.146766041499365
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "tracking_rmse_mm": {
+            "value": 59.111909077742006,
+            "ci95": [
+              36.237486612992235,
+              92.0028778675814
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "command_jerk_rms": {
+            "value": 1777.7547268620772,
+            "ci95": [
+              1690.8711991017083,
+              1872.3800252558851
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "eef_jerk_rms_m_s3": {
+            "value": 5.95471628815453,
+            "ci95": [
+              5.660697194300952,
+              6.257037996215364
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "calls_per_simsecond": {
+            "value": 2.510844894567566,
+            "ci95": [
+              2.5041913916496084,
+              2.5186988403677493
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "hold_steps": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "ff_active_fraction": {
+            "value": 0.8233721100871827,
+            "ci95": [
+              0.7586939175434336,
+              0.8859385436833056
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "world_cap_fraction": {
+            "value": 0.0013961988304093567,
+            "ci95": [
+              0.00014619883040935673,
+              0.003085800438596477
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "action_clip_fraction": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          }
+        }
+      },
+      {
+        "mode": "EMA-FF",
+        "speed": "pooled",
+        "seed_clusters": 20,
+        "episodes": 20,
+        "metrics": {
+          "success_rate": {
+            "value": 0.4,
+            "ci95": [
+              0.2,
+              0.6
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "wrong_way_overshoot_mm": {
+            "value": 17.648815463361046,
+            "ci95": [
+              14.699931776431095,
+              20.219431697065815
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "old_direction_path_mm": {
+            "value": 17.684866940711885,
+            "ci95": [
+              14.765551698720142,
+              20.23814783744764
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "tracking_rmse_mm": {
+            "value": 66.91970430944806,
+            "ci95": [
+              35.26110251306017,
+              112.61736086082422
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "command_jerk_rms": {
+            "value": 1705.8589201531624,
+            "ci95": [
+              1616.9729563848816,
+              1799.4705799183953
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "eef_jerk_rms_m_s3": {
+            "value": 5.810843144418085,
+            "ci95": [
+              5.516681767405722,
+              6.138208693879856
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "calls_per_simsecond": {
+            "value": 2.5194389748913664,
+            "ci95": [
+              2.5050362939401354,
+              2.537163706748717
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "hold_steps": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "ff_active_fraction": {
+            "value": 0.8116480960285439,
+            "ci95": [
+              0.7351117442284538,
+              0.883897941431076
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "world_cap_fraction": {
+            "value": 0.00025,
+            "ci95": [
+              0.0,
+              0.00075
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "action_clip_fraction": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          }
+        }
+      },
+      {
+        "mode": "SNA-FF",
+        "speed": "pooled",
+        "seed_clusters": 20,
+        "episodes": 20,
+        "metrics": {
+          "success_rate": {
+            "value": 0.45,
+            "ci95": [
+              0.25,
+              0.65
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "wrong_way_overshoot_mm": {
+            "value": 18.088219153326598,
+            "ci95": [
+              14.914074482823427,
+              20.79717646757098
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "old_direction_path_mm": {
+            "value": 18.092479431169473,
+            "ci95": [
+              14.91932086558068,
+              20.797176467570978
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "tracking_rmse_mm": {
+            "value": 67.20845636268072,
+            "ci95": [
+              35.020634076821274,
+              115.29465361614494
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "command_jerk_rms": {
+            "value": 1623.0562388435944,
+            "ci95": [
+              1494.1989818504428,
+              1736.489171536834
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "eef_jerk_rms_m_s3": {
+            "value": 5.699381115621583,
+            "ci95": [
+              5.230012619413175,
+              6.177270951608476
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "calls_per_simsecond": {
+            "value": 2.5073006096461845,
+            "ci95": [
+              2.501126126126126,
+              2.5150450399001936
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "hold_steps": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "ff_active_fraction": {
+            "value": 0.7749461505527917,
+            "ci95": [
+              0.6948858194280478,
+              0.8527653477045407
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "world_cap_fraction": {
+            "value": 0.00575,
+            "ci95": [
+              0.0,
+              0.016125
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "action_clip_fraction": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          }
+        }
+      },
+      {
+        "mode": "Raw-FF",
+        "speed": "pooled",
+        "seed_clusters": 20,
+        "episodes": 20,
+        "metrics": {
+          "success_rate": {
+            "value": 0.35,
+            "ci95": [
+              0.15,
+              0.55
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "wrong_way_overshoot_mm": {
+            "value": 16.360965056321998,
+            "ci95": [
+              13.601309292147045,
+              18.70632823221285
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "old_direction_path_mm": {
+            "value": 16.37471645674039,
+            "ci95": [
+              13.638935706696179,
+              18.711410191608422
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "tracking_rmse_mm": {
+            "value": 66.3826422128241,
+            "ci95": [
+              34.059459907119,
+              113.02398068932624
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "command_jerk_rms": {
+            "value": 2188.4705673875446,
+            "ci95": [
+              2069.4156487262185,
+              2306.4669574317663
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "eef_jerk_rms_m_s3": {
+            "value": 6.395524899724096,
+            "ci95": [
+              6.063827427751633,
+              6.748502020418091
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "calls_per_simsecond": {
+            "value": 2.5070841204554615,
+            "ci95": [
+              2.5,
+              2.516584354355352
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "hold_steps": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "ff_active_fraction": {
+            "value": 0.8354457917633938,
+            "ci95": [
+              0.755712401575937,
+              0.9085979028179008
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "world_cap_fraction": {
+            "value": 0.0229868679667556,
+            "ci95": [
+              0.017029197035183352,
+              0.0299293685520207
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "action_clip_fraction": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          }
+        }
+      },
+      {
+        "mode": "BA-FF",
+        "speed": 0.09,
+        "seed_clusters": 20,
+        "episodes": 20,
+        "metrics": {
+          "success_rate": {
+            "value": 0.35,
+            "ci95": [
+              0.15,
+              0.55
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "wrong_way_overshoot_mm": {
+            "value": 17.255313488837164,
+            "ci95": [
+              14.210086644218698,
+              19.896272447911844
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "old_direction_path_mm": {
+            "value": 17.31032175913039,
+            "ci95": [
+              14.328570576398203,
+              19.902031329524508
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "tracking_rmse_mm": {
+            "value": 67.45853509664141,
+            "ci95": [
+              34.8451064882434,
+              114.5285113385216
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "command_jerk_rms": {
+            "value": 1785.2177369836513,
+            "ci95": [
+              1690.9885825436122,
+              1877.4328088183383
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "eef_jerk_rms_m_s3": {
+            "value": 6.090303403183062,
+            "ci95": [
+              5.733208185969651,
+              6.458718730898305
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "calls_per_simsecond": {
+            "value": 2.5159771250259566,
+            "ci95": [
+              2.5059738249366736,
+              2.52788325733507
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "hold_steps": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "ff_active_fraction": {
+            "value": 0.8556946049163427,
+            "ci95": [
+              0.7831155093113243,
+              0.9205626004725261
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "world_cap_fraction": {
+            "value": 0.002375,
+            "ci95": [
+              0.0,
+              0.005124999999999999
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "action_clip_fraction": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          }
+        }
+      },
+      {
+        "mode": "IIR2-FF",
+        "speed": 0.09,
+        "seed_clusters": 20,
+        "episodes": 20,
+        "metrics": {
+          "success_rate": {
+            "value": 0.4,
+            "ci95": [
+              0.2,
+              0.6
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "wrong_way_overshoot_mm": {
+            "value": 17.71803911894789,
+            "ci95": [
+              14.817763804838984,
+              20.20885329115093
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "old_direction_path_mm": {
+            "value": 17.75433209223454,
+            "ci95": [
+              14.910691419763008,
+              20.212377597316912
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "tracking_rmse_mm": {
+            "value": 59.111909077742006,
+            "ci95": [
+              36.306970437537196,
+              91.68607216195386
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "command_jerk_rms": {
+            "value": 1777.7547268620772,
+            "ci95": [
+              1688.0613893837183,
+              1872.9491094272776
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "eef_jerk_rms_m_s3": {
+            "value": 5.954716288154529,
+            "ci95": [
+              5.65104954574312,
+              6.253700297641765
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "calls_per_simsecond": {
+            "value": 2.5108448945675654,
+            "ci95": [
+              2.5042148068630485,
+              2.5186357970528905
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "hold_steps": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "ff_active_fraction": {
+            "value": 0.8233721100871826,
+            "ci95": [
+              0.759783887300963,
+              0.8875979891356949
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "world_cap_fraction": {
+            "value": 0.0013961988304093567,
+            "ci95": [
+              0.000125,
+              0.0031461988304093565
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "action_clip_fraction": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          }
+        }
+      },
+      {
+        "mode": "EMA-FF",
+        "speed": 0.09,
+        "seed_clusters": 20,
+        "episodes": 20,
+        "metrics": {
+          "success_rate": {
+            "value": 0.4,
+            "ci95": [
+              0.2,
+              0.6
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "wrong_way_overshoot_mm": {
+            "value": 17.648815463361046,
+            "ci95": [
+              14.69277787634777,
+              20.233149795184524
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "old_direction_path_mm": {
+            "value": 17.68486694071189,
+            "ci95": [
+              14.759843994318366,
+              20.237097070829858
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "tracking_rmse_mm": {
+            "value": 66.91970430944806,
+            "ci95": [
+              35.31017983133801,
+              112.76611296299119
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "command_jerk_rms": {
+            "value": 1705.8589201531624,
+            "ci95": [
+              1615.0677298256726,
+              1802.3258118347815
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "eef_jerk_rms_m_s3": {
+            "value": 5.810843144418085,
+            "ci95": [
+              5.517227818537646,
+              6.140982993508126
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "calls_per_simsecond": {
+            "value": 2.5194389748913664,
+            "ci95": [
+              2.5054587860651933,
+              2.5368896634695037
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "hold_steps": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "ff_active_fraction": {
+            "value": 0.8116480960285439,
+            "ci95": [
+              0.7341072439548741,
+              0.8834001588016295
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "world_cap_fraction": {
+            "value": 0.00025,
+            "ci95": [
+              0.0,
+              0.00075
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "action_clip_fraction": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          }
+        }
+      },
+      {
+        "mode": "SNA-FF",
+        "speed": 0.09,
+        "seed_clusters": 20,
+        "episodes": 20,
+        "metrics": {
+          "success_rate": {
+            "value": 0.45,
+            "ci95": [
+              0.25,
+              0.65
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "wrong_way_overshoot_mm": {
+            "value": 18.088219153326598,
+            "ci95": [
+              14.939792561905401,
+              20.817552976957302
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "old_direction_path_mm": {
+            "value": 18.092479431169473,
+            "ci95": [
+              14.951022622989607,
+              20.81827510970647
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "tracking_rmse_mm": {
+            "value": 67.20845636268072,
+            "ci95": [
+              35.04408517640144,
+              115.15965726624579
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "command_jerk_rms": {
+            "value": 1623.0562388435944,
+            "ci95": [
+              1492.3080647801619,
+              1736.2032036258972
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "eef_jerk_rms_m_s3": {
+            "value": 5.699381115621584,
+            "ci95": [
+              5.233312571659977,
+              6.1704813618121115
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "calls_per_simsecond": {
+            "value": 2.5073006096461845,
+            "ci95": [
+              2.5010162601626016,
+              2.515460479636725
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "hold_steps": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "ff_active_fraction": {
+            "value": 0.7749461505527917,
+            "ci95": [
+              0.6940853563655132,
+              0.8519334660523884
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "world_cap_fraction": {
+            "value": 0.00575,
+            "ci95": [
+              0.0,
+              0.016125
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "action_clip_fraction": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          }
+        }
+      },
+      {
+        "mode": "Raw-FF",
+        "speed": 0.09,
+        "seed_clusters": 20,
+        "episodes": 20,
+        "metrics": {
+          "success_rate": {
+            "value": 0.35,
+            "ci95": [
+              0.15,
+              0.55
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "wrong_way_overshoot_mm": {
+            "value": 16.360965056321994,
+            "ci95": [
+              13.633942769856823,
+              18.71569563555741
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "old_direction_path_mm": {
+            "value": 16.37471645674039,
+            "ci95": [
+              13.670439308803813,
+              18.719902709155445
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "tracking_rmse_mm": {
+            "value": 66.3826422128241,
+            "ci95": [
+              33.96071660856922,
+              114.00232560911383
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "command_jerk_rms": {
+            "value": 2188.470567387544,
+            "ci95": [
+              2075.0515620026035,
+              2304.9109670299404
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "eef_jerk_rms_m_s3": {
+            "value": 6.395524899724096,
+            "ci95": [
+              6.061192427074976,
+              6.747279675604105
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "calls_per_simsecond": {
+            "value": 2.5070841204554615,
+            "ci95": [
+              2.5,
+              2.5167870675940858
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "hold_steps": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "ff_active_fraction": {
+            "value": 0.8354457917633941,
+            "ci95": [
+              0.755287994257981,
+              0.9074958654399813
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "world_cap_fraction": {
+            "value": 0.022986867966755604,
+            "ci95": [
+              0.017129708774613395,
+              0.029744014569703076
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          },
+          "action_clip_fraction": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_episode_count": 20,
+            "valid_bootstrap_replicates": 5000
+          }
+        }
+      }
+    ]
+  },
+  "new_stage0_episodes": 75,
+  "new_clean_episodes": 240,
+  "new_shake_episodes": 100,
+  "reused_baseline_episodes": 40,
+  "trajectory_scoring": "Common recorded pre-action grid only for historical/new rows;complete10futuresteps;window-end censoring explicit;start-precontact/proprio eligibility;contact during window retained and flagged",
+  "command_jerk_units": "normalized action per s^3",
+  "physical_jerk_units": "m/s^3",
+  "all_new_hold_steps_zero": true,
+  "limits": [
+    "NO-GO alone cannot identify out-of-distribution action-head causation.",
+    "Observed trajectory windows and early success/contact create group-dependent eligible samples; paired continuous metrics only use jointly valid episodes.",
+    "Both speeds repeat each seed;pooledMcNemar omitted.",
+    "Exploratory unadjusted p values;no universal efficacy claim from selectedDev configuration."
+  ]
+}

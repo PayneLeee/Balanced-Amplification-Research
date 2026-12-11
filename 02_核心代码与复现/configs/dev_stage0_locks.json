@@ -1,0 +1,83 @@
+{
+  "parallax": {
+    "status": "locked_before_servo_Dev_and_all_Test",
+    "bias_xy_m": [
+      -0.01413053734469533,
+      0.003415761407548998
+    ],
+    "static_grounding": 0.039182393777561976,
+    "Dev_ids": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "eligible_frames": 480,
+    "all_frames": 480,
+    "corrected_error_median_mm": 4.844813975582886,
+    "corrected_error_p95_mm": 9.455827790917326,
+    "source_preregistration_sha256": "74aa429b36b05d4924425f14a1ef13368a83bcfc58a85069bee56198b0ed1942",
+    "Test_used": false
+  },
+  "servo_controller": {
+    "GO": true,
+    "Kp": 1.4,
+    "Kv": 4.2,
+    "delay_pos": 1,
+    "Kz": 1.0,
+    "speed": 0.14,
+    "phase_seconds": 6.0,
+    "hover_offset": 0.12,
+    "mirror_xy_m": [
+      -0.1,
+      0
+    ],
+    "bias_xy_m": [
+      -0.01413053734469533,
+      0.003415761407548998
+    ],
+    "static_grounding": 0.039182393777561976,
+    "GT_rmse_mm": 11.640904366717486,
+    "NoFF_rmse_mm": 25.967432082100384,
+    "relative_improvement": 0.5517113771622539,
+    "absolute_improvement_mm": 14.326527715382898,
+    "GT_lockon_15mm_pct": 73.66666666666666,
+    "GT_lockon_20mm_pct": 99.33333333333333,
+    "stable_Kp": [
+      0.8,
+      1.1,
+      1.4
+    ],
+    "selected_GT_keys": [
+      "B_GT_kp1.4_kv4.2_s0",
+      "B_GT_kp1.4_kv4.2_s1",
+      "B_GT_kp1.4_kv4.2_s2",
+      "B_GT_kp1.4_kv4.2_s3",
+      "B_GT_kp1.4_kv4.2_s4"
+    ],
+    "Dev_ids": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "hardware_readout": {
+    "beta_servo": 29.8821904220383,
+    "positive_BA_p95": 2.007884935896454,
+    "V_FS": 16.011832173866416,
+    "ADC_delta_q": 2.2874045962666307,
+    "M": 2,
+    "r0": 10,
+    "rmax": 100,
+    "Dev_ids": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "Test_used": false
+  },
+  "offline_spiking_beta_off": 46.70710619967959
+}

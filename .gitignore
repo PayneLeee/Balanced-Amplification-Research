@@ -1,0 +1,15 @@
+# OS & Editor metadata
+.DS_Store
+Thumbs.db
+*.swp
+
+# Python bytecode & runtime caches
+__pycache__/
+*.py[cod]
+.mplconfig/
+numba_cache/
+02_核心代码与复现/outputs/
+
+# Local 1.42 GB raw historical trajectory database (.npz / .tar.gz / .tgz)
+# Kept read-only on local disk; canonical tables, figures & clean code are in 01_ & 02_
+experiments/
