@@ -1,10 +1,10 @@
 """
 离线反转检测规范化评估器与初态簇配对统计模块
 ================================================================
-对应论文章节：第 2.7 节（评估口径与统计检验规范）
+本文件用于后续重算。归档数据沿用各自历史口径。
 
-实现论文 `canonical00` 主口径：
-- 正检测窗口：真实反转帧 t_r 后 12 帧（600 ms），前后 2 帧保护带；
+课程修订版 course_v1：
+- 正检测窗口：真实反转帧 t_r 后 12 帧（600 ms），仅反转前 2 帧保护带；
 - 命中延迟（Hit-only Latency）与漏报率（Miss Rate）严格分列，不以封顶延迟掩盖漏报；
 - 负曝光误报率（Negative-exposure FAR，单位：次/分钟）；
 - 无量纲旧方向残留：反转后 10 帧正旧方向投影均值 / 反转前 5 帧正旧方向投影均值；
@@ -29,20 +29,35 @@ def score_reversal_detections(
     guard_band: int = 2,
 ) -> np.ndarray:
     """
-    对单个视频回合在给定阈值数组 `thresholds` 下计算 `canonical00` 8 维累计充分统计量：
+    对单个视频回合在给定阈值数组 `thresholds` 下计算 `course_v1` 8 维累计充分统计量：
       [0] sum_hit_latency_frames, [1] hit_count, [2] miss_count, [3] event_count,
       [4] false_alarms, [5] negative_exposure_frames, [6] sum_old_residual, [7] valid_residual_events
     """
     v_proj = np.asarray(decoded_vectors, dtype=np.float64) @ np.asarray(motion_axis, dtype=np.float64)
     T = len(v_proj)
     hs = np.asarray(thresholds, dtype=np.float64)
+    # 事后方向响应评分，保留窗口内首次正确证据，不模拟在线重规划。
+    true_sign_series = np.asarray(true_sign_series, dtype=float)
+    reversal_frames = np.asarray(reversal_frames)
+    if (v_proj.ndim != 1 or T == 0 or not np.isfinite(v_proj).all() or
+            true_sign_series.shape != (T,) or not np.isin(true_sign_series, [-1, 0, 1]).all()):
+        raise ValueError("需要有限的一维投影及逐帧方向符号")
+    if hs.ndim != 1 or not len(hs) or not np.isfinite(hs).all() or (hs < 0).any():
+        raise ValueError("阈值必须为有限非负数")
+    if min(warmup_frames, guard_band) < 0 or hit_window <= 0:
+        raise ValueError("窗口设置无效")
+    if reversal_frames.ndim != 1 or (reversal_frames.size and (
+            reversal_frames.dtype.kind not in "iu" or (reversal_frames < 0).any()
+            or (reversal_frames >= T).any() or (reversal_frames[1:] <= reversal_frames[:-1]).any()
+            or (true_sign_series[reversal_frames] == 0).any())):
+        raise ValueError("反转帧须为严格递增的有效索引且方向非零")
     totals = np.zeros((len(hs), 8), dtype=np.float64)
 
-    # 标记负曝光帧（排除预热期及所有真实反转事件 [-guard_band, +hit_window] 窗口）
+    # 标记负曝光帧（排除预热期及所有真实反转事件 [-guard_band, +hit_window) 窗口）
     neg_mask = np.ones(T, dtype=bool)
     neg_mask[:warmup_frames] = False
     for r in reversal_frames:
-        neg_mask[max(0, int(r) - guard_band) : min(T, int(r) + hit_window + 1)] = False
+        neg_mask[max(0, int(r) - guard_band) : min(T, int(r) + hit_window)] = False
 
     # 统计每个反转事件的命中延迟、漏报及无量纲旧方向残留
     residual_sum = 0.0
@@ -60,7 +75,7 @@ def score_reversal_detections(
 
         window_new = v_proj[r : min(T, r + hit_window)] * new_sign
         for idx, h_val in enumerate(hs):
-            hits = np.flatnonzero(window_new >= h_val)
+            hits = np.flatnonzero((window_new > 0) & (window_new >= h_val))
             totals[idx, 3] += 1.0
             if len(hits) > 0:
                 totals[idx, 0] += float(hits[0])
@@ -73,9 +88,11 @@ def score_reversal_detections(
 
     # 负曝光区间内反方向越过阈值且出现上升沿记为一次误报
     for idx, h_val in enumerate(hs):
-        wrong_way = neg_mask & ((v_proj * (-true_sign_series)) >= h_val)
+        # 在整条序列找上升沿，再应用曝光掩码，防止每次重新开放曝光都计为报警。
+        wrong = -v_proj * true_sign_series
+        wrong_way = (wrong > 0) & (wrong >= h_val)
         rising_edges = wrong_way & (~np.r_[False, wrong_way[:-1]])
-        totals[idx, 4] = float(rising_edges.sum())
+        totals[idx, 4] = float((rising_edges & neg_mask).sum())
         totals[idx, 5] = float(neg_mask.sum())
 
     return totals

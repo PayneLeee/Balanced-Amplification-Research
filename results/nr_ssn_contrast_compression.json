@@ -1,0 +1,17 @@
+{
+  "experiment": "Exp02C_NR_SSN_Contrast_Compression",
+  "candidate_params": {
+    "tau": 0.06,
+    "J": 6.0,
+    "k": 1.15,
+    "kappa_E": 0.8,
+    "kappa_I": 0.8,
+    "g_E": 1.0,
+    "g_I": 0.25,
+    "rmax": 1.5,
+    "x50": 0.3
+  },
+  "input_high_low_ratio": 2.9166666666666665,
+  "output_high_low_ratio": 1.4256496321592709,
+  "compression_achieved": true
+}

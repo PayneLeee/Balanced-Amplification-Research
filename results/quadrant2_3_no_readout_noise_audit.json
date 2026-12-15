@@ -1,0 +1,29 @@
+{
+  "experiment": "Exp02A_Offline_No_Readout_Noise_Confirm",
+  "zero_noise_scale_invariance": {
+    "passed": true,
+    "gain_G": 3.0344818955335735,
+    "scaled_vector_cancellation_error": 5.551115123125783e-17,
+    "detection_curve_max_abs_difference": 1.3877787807814457e-17
+  },
+  "archived_table3_path": "01_论文与答辩/tables/Table3_exp4a_offline_no_readout_noise.csv",
+  "locked_models": [
+    "BA",
+    "SNA",
+    "FNA",
+    "IIR2",
+    "IIR2_scaled",
+    "EMA",
+    "Raw"
+  ],
+  "hyperparameters_source": "02_核心代码与复现/configs/locked_params_v2_1.json",
+  "ba_params": {
+    "tau": 0.06,
+    "J": 8.0,
+    "k": 1.05,
+    "kappa_I": 0.8,
+    "kappa_E": 0.8,
+    "g_E": 1.0,
+    "g_I": 0.25
+  }
+}

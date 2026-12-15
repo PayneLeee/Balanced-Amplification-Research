@@ -1,15 +1,6 @@
 """
 实验 02B：下游读出噪声（Exp N2）与有限皮层群体生物脉冲读出（Exp 7A）
-================================================================
-对应论文章节：第 3.3 节（Figure 2C–F，Figure 3C–F，Table 4）
-支撑核心观点（观点 2 · 象限 ① 主场与象限 ④ 边界）：
-  1. 象限 ①（clean / pixel24 + 下游读出噪或有限脉冲神经元 M=2,5）：
-     - 单位增益工程滤波器（`IIR2`, `EMA`）淹没于下游噪底或离散脉冲散粒涨落，漏报率飙升崩盘；
-     - `BA` 凭“3.03× 内部放大 + 相对阶 1 零点快刹车”，不仅大幅快于慢循环 `SNA`（快 ~95–101 ms），
-       而且在 M=5（总 80 个 MT 脉冲神经元）下显著快于同增益强对照 `IIR2_scaled`（快 25.0 ms, p=0.00195；旧方向残留砍半, p=0.000488）；
-  2. 象限 ④（mixed20 强上游相机抖动 + 脉冲读出）：
-     - 高频滚降更陡（-40 dB/dec）且兼具 3× 增益的 `IIR2_scaled`（0% 漏报）反超 `BA`（50% 漏报）；
-  3. 代谢预算审计：`BA` 因正向共模耦合抬高了非偏好方向基线，平均发放率高于 `IIR2_scaled`（30.17 vs 21.74 Hz）。
+本模块沿用归档实验编号。历史结果、复算范围和限制见根目录《复核指南.md》。
 """
 from __future__ import annotations
 
@@ -128,13 +119,13 @@ def run_spiking_channel_unit_checks() -> dict:
 
 def run_offline_spiking_pipeline(cache_root: Path | None, output_dir: Path) -> dict:
     """
-    若提供原始缓存目录 `cache_root`（含 Dev init 0–3 与 Test init 20–31 的 `U_mt` 流），则执行完整重算；
-    否则运行脉冲生物物理单测并校验 `01_论文与答辩/tables/Table4B_*` 已归档统计表。
+    本发行版不包含逐帧缓存及历史批量重算器。
+    只运行脉冲生物物理单测并校验 `01_论文与答辩/tables/Table4B_*` 已归档统计表。
     """
     output_dir.mkdir(parents=True, exist_ok=True)
     unit_check = run_spiking_channel_unit_checks()
 
-    if cache_root is None or not cache_root.exists():
+    if cache_root is None:
         table4_path = CODE_ROOT.parent / "01_论文与答辩/tables/Table4B_exp7a_spiking_paired_stats.json"
         paired = json.loads(table4_path.read_text(encoding="utf-8"))
         m5_clean_vs_scaled = next(
@@ -157,13 +148,12 @@ def run_offline_spiking_pipeline(cache_root: Path | None, output_dir: Path) -> d
         )
         return report
 
-    # 若指定了本地/远端 U_mt 缓存路径，可完整重跑全部 7 模型 × 6 档 M × 4 工况
-    raise NotImplementedError("完整缓存重跑请传入包含 Dev/Test npz 缓存的根目录，详见 README.md。")
+    raise NotImplementedError("本包仅支持归档核表，不提供历史缓存批量重算。")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="离线下游读出噪声与有限群体生物脉冲读出（论文 3.3 节 Table 4 / Fig 2C-F）")
-    parser.add_argument("--cache-root", type=Path, default=None, help="可选：原始视频 U_mt 缓存根目录")
+    parser.add_argument("--cache-root", type=Path, default=None, help="保留参数，不支持缓存重跑")
     parser.add_argument("--outdir", type=Path, default=CODE_ROOT / "outputs" / "exp02_offline")
     args = parser.parse_args()
     res = run_offline_spiking_pipeline(args.cache_root, args.outdir)

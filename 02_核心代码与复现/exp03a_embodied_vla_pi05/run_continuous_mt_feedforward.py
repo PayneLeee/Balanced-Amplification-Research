@@ -1,15 +1,6 @@
 """
-实验 03A-2（具身系统一主实验）：冻结 64 位浮点 π0.5 VLA 仿生连续速度前馈闭环评测
-================================================================
-对应论文章节：第 2.5 节（接口 2）与第 3.4.1 节（Figure 5，Table 5）
-支撑核心观点（观点 3A · 常规高精度浮点大模型机械臂）：
-  1. 跨过闸门 B 改用仿生 MT→M1 连续速度前馈（独立 Dev 锁定 γ = 0.5, gate = all）后，
-     干净高速动态抓取成功率由 No-FF 的 20% 提升至 45%–50%（合并成功率 57.5% -> 72.5%–75.0%）；
-  2. 象限 ② 连续物理红利：BA-FF 在高速反转后 0.5 s 内的末端物理反向过冲全视觉最低（17.394 mm），
-     显著优于 No-FF (-4.39 mm, p=5.7e-6)、IIR2-FF (-0.65 mm, p=0.011)、EMA-FF (-0.47 mm, p=0.005)
-     与 SNA-FF (-0.78 mm, p=0.003)，水平追踪 RMSE 亦优于 IIR2-FF (-2.29 mm)；
-  3. 无下游噪声与大夹爪边界：因 64 位浮点系统无下游读出噪底且夹爪宽容度吸收了亚毫米轨迹差，
-     二值抓取成功率与 IIR2-FF / EMA-FF 持平；前端 0.15 px 微震（象限 ③）下亦不占优。
+实验 03A-2（具身系统一主实验）：冻结 π0.5 VLA 仿生连续速度前馈闭环评测
+本模块沿用归档实验编号。历史结果、复算范围和限制见根目录《复核指南.md》。
 """
 from __future__ import annotations
 
@@ -19,7 +10,6 @@ import sys
 from pathlib import Path
 from typing import Optional
 
-import cv2
 import numpy as np
 
 CODE_ROOT = Path(__file__).resolve().parent.parent
@@ -32,7 +22,7 @@ from core.camera_geometry import (
     blend_vla_feedforward_action,
     clip_world_step_xy,
 )
-from core.causal_frontend import CausalMotionFrontend, OwnKinematicsRobotProjector, ProprioceptiveGraspGate
+
 from core.libero_env import LiberoDynamicReversalEnv
 from core.models import FrozenTemporalModel, decode_population_vector, model_direction_gain
 from core.readout_channels import decode_float64_channel
@@ -55,13 +45,17 @@ def run_vla_feedforward_episode(
     在 LIBERO-Dynamic 上执行单回合冻结 π0.5 + 连续速度前馈闭环控制。
     `mode` 可选：'No-FF', 'GT-Vel-FF', 'BA-FF', 'IIR2-FF', 'EMA-FF', 'SNA-FF', 'Raw-FF'。
     """
+    import cv2
+    from core.causal_frontend import CausalMotionFrontend, OwnKinematicsRobotProjector, ProprioceptiveGraspGate
+    # 新版按公开 Dev 标定定值，投影高度与门控参考分别设置。归档结果尚未按新值重跑。
+    z_dev = json.loads((CODE_ROOT / "configs/dev_stage0_locks.json").read_text(encoding="utf-8"))["parallax"]["static_grounding"]
     env = LiberoDynamicReversalEnv(init_state_id=seed, speed_mps=speed_mps, phase_seconds=phase_seconds)
     try:
         policy = Pi05HttpClient(f"http://127.0.0.1:{policy_port}")
         projector = OwnKinematicsRobotProjector(env.raw, size=(128, 128))
         frontend = CausalMotionFrontend(initial_search_area=(24, 48, 44, 30))
-        grasp_gate = ProprioceptiveGraspGate(table_z=env.grounding_z)
-        mapper = CameraPlaneMapper.from_env(env, size=128, plane_z=env.grounding_z + 0.04)
+        grasp_gate = ProprioceptiveGraspGate(table_z=z_dev)
+        mapper = CameraPlaneMapper.from_env(env, size=128, plane_z=0.04)
         osc_xy_scale, _, _ = audit_osc_xy_scale(env)
 
         base_model_name = mode[:-3] if mode.endswith("-FF") else mode
@@ -95,7 +89,7 @@ def run_vla_feedforward_episode(
         for step_idx in range(1, max_steps + 1):
             steps_run = step_idx
             prop = env.proprio()
-            truth = env.truth()
+            truth = env.truth() if mode == "GT-Vel-FF" else None
             rgb, mask = observe_frontend_view()
             u_evidence, front_info = frontend.step(rgb, mask)
 
@@ -155,7 +149,7 @@ def run_vla_feedforward_episode(
 def audit_archived_vla_table5() -> dict:
     """校验 `01_论文与答辩/tables/Table5_*` 归档结果的关键指标一致性（无需启动远端 GPU π0.5 服务）。"""
     project_root = CODE_ROOT.parent
-    summary = json.loads((project_root / "01_论文与答辩/tables/Table5_embodied1_vla_pi05_summary.json").read_text())
+    summary = json.loads((project_root / "01_论文与答辩/tables/Table5_embodied1_vla_pi05_summary.json").read_text(encoding="utf-8"))
     ba_high = next(g for g in summary["groups"]["clean"] if g["mode"] == "BA-FF" and g["speed"] == 0.09)
     noff_high = next(g for g in summary["groups"]["clean"] if g["mode"] == "No-FF" and g["speed"] == 0.09)
     return {

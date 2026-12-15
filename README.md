@@ -2,7 +2,11 @@
 **Can Balanced Amplification Improve Robotic Responses to Motion Reversal?**  
 *清华大学《神经与认知计算 2026》（胡晓林教授）课程项目仓库*
 
-本项目围绕灵长类视觉皮层的**平衡放大（Balanced Amplification, BA）**机制（Murphy & Miller, *Neuron* 2009; Pattadkal et al., *Neuron* 2024），通过**“数学理论定调 $\rightarrow$ 真实视频四象限感知标定 $\rightarrow$ 两套对称具身机械臂系统闭环验证”**，完整界定了皮层非正规 E-I 动力学在运动反转任务中的核心优势区间与物理边界。
+**课程修订版**　[先读交接说明](交接说明.md) · [六页报告 PDF](paper/report.pdf) · [可编辑 Word](paper/report.docx) · [答辩讲稿与问答](答辩讲稿与问答.md) · [复核指南](复核指南.md)
+
+汤罐突然掉头，提前一帧发现反转，能让机器人更容易抓起它并放进篮子吗？在干净高速仿真中，平衡放大（BA）比所选二阶低通早一帧发现反转，低速时反而更慢。将方向信息用于动作修正后，高速下平均过冲更小，任务成功次数仍相同。
+
+修订版的复核入口为仓库根目录的 `python reproduce.py --full`。原始视频和机器人实验未重跑。下方保留原稿导航和旧实验编号，阅读结论及复现范围请以本页上方的修订版链接为准。
 
 <p align="center">
   <img src="01_论文与答辩/figures/Demo_spiking_panda_seed10.gif" width="560" alt="7-DoF Panda 脉冲读出视觉伺服四画面实录 (seed 10)" />
@@ -12,7 +16,7 @@
 
 ---
 
-## 快速阅读入口
+## 历史版本与原始资料
 
 - 📄 **完整学术论文终稿（Frontiers 体例）**：[`01_论文与答辩/Frontiers终稿_大纲与正文初稿.md`](01_论文与答辩/Frontiers终稿_大纲与正文初稿.md)
 - 📊 **队友低认知负担全景图解（离线单文件 HTML）**：[`01_论文与答辩/合作伙伴速览_平衡放大项目全景图解.html`](01_论文与答辩/合作伙伴速览_平衡放大项目全景图解.html)

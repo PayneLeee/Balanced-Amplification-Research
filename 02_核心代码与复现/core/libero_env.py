@@ -1,10 +1,6 @@
 """
-LIBERO-Dynamic 动态往返仿真环境封装
-================================================================
-对应论文章节：第 2.3 节、第 2.5 节与第 2.6 节
-
-封装原生任务 `libero_object_task00__l1__traj00`（7-DoF Panda 机械臂 + 匀速往返蓝黄汤罐 `alphabet_soup_1`），
-严格将控制器允许读取的本体/图像因果接口（`frame()`, `proprio()`）与仅供离线评估/GT 上界参考的特权接口（`truth()`）物理隔离。
+LIBERO-Dynamic 往返任务封装。frame 和 proprio 提供观测。truth 用于记录、评价及真值对照。
+环境对象仍能访问仿真状态。各入口是否读取特权信息需要分别审查。
 """
 from __future__ import annotations
 

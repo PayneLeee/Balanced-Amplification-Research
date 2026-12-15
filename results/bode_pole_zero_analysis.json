@@ -1,0 +1,95 @@
+{
+  "experiment": "Exp01B_Bode_Pole_Zero_Analysis",
+  "systems": {
+    "BA": {
+      "poles_rad_s": [
+        [
+          -16.66666666666667,
+          0.0
+        ],
+        [
+          -19.33333333333332,
+          0.0
+        ]
+      ],
+      "DC_gain": 3.0344827586206917,
+      "zeros_rad_s": [
+        -58.66666666666667
+      ],
+      "relative_degree": 1,
+      "asymptotic_rolloff_dB_dec": -20
+    },
+    "IIR2": {
+      "poles_rad_s": [
+        [
+          -11.9,
+          7.374957626996916
+        ],
+        [
+          -11.9,
+          -7.374957626996916
+        ]
+      ],
+      "DC_gain": 1.0,
+      "zeros_rad_s": [],
+      "relative_degree": 2,
+      "asymptotic_rolloff_dB_dec": -40
+    },
+    "SNA": {
+      "poles_rad_s": [
+        [
+          -5.49242580461534,
+          0.0
+        ]
+      ],
+      "DC_gain": 3.0344818955335735
+    },
+    "FNA": {
+      "poles_rad_s": [
+        [
+          -16.666666666666668,
+          0.0
+        ]
+      ],
+      "DC_gain": 3.0344818955335735
+    },
+    "EMA_cont_equiv": {
+      "poles_rad_s": [
+        [
+          -8.615658321849084,
+          0.0
+        ]
+      ],
+      "DC_gain": 1.0
+    }
+  },
+  "selected_frequency_comparisons": [
+    {
+      "frequency_Hz": 2.0,
+      "BA_over_IIR2_normalized_magnitude": 1.053176811937927,
+      "BA_phase_lead_over_IIR2_deg": 24.793862608665023
+    },
+    {
+      "frequency_Hz": 4.0,
+      "BA_over_IIR2_normalized_magnitude": 1.3840575072594055,
+      "BA_phase_lead_over_IIR2_deg": 40.37646957582922
+    },
+    {
+      "frequency_Hz": 6.0,
+      "BA_over_IIR2_normalized_magnitude": 1.6993404452964602,
+      "BA_phase_lead_over_IIR2_deg": 47.50948736264678
+    },
+    {
+      "frequency_Hz": 8.0,
+      "BA_over_IIR2_normalized_magnitude": 1.9885853050751319,
+      "BA_phase_lead_over_IIR2_deg": 52.800321358413555
+    },
+    {
+      "frequency_Hz": 10.0,
+      "BA_over_IIR2_normalized_magnitude": 2.276728645103573,
+      "BA_phase_lead_over_IIR2_deg": 57.191500003305705
+    }
+  ],
+  "time_domain_rk2_audits_passed": true,
+  "max_ZOH_RK2_error": 4.905391505497031e-12
+}

@@ -1,0 +1,6 @@
+﻿kind,condition,reference_condition,model,reference,metric,difference,ci_low,ci_high,p_unadjusted
+within_condition,Q1a_Spiking_Clean,,BA,IIR2_scaled,post_rev_rmse_mm,-1.930058641961807,-2.0575845659284466,-1.7984374679459576,1.9073486328125e-06
+within_condition,Q1b_ADC4bit_Clean,,BA,IIR2_scaled,post_rev_rmse_mm,-1.673205481855431,-1.7263378253411892,-1.620147802629465,1.9073486328125e-06
+within_condition,Q2_Float64_Clean,,BA,IIR2_scaled,post_rev_rmse_mm,-2.0308295681703674,-2.04130194321112,-2.0209961993853094,1.9073486328125e-06
+within_condition,Q3_Float64_Shake,,BA,IIR2_scaled,post_rev_rmse_mm,-2.0745199852967127,-2.123784254151551,-2.032077767581671,1.9073486328125e-06
+within_condition,Q4_Spiking_Shake,,BA,IIR2_scaled,post_rev_rmse_mm,-1.9541129052864847,-2.085447794604955,-1.8294054332833662,1.9073486328125e-06

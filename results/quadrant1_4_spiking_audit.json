@@ -1,0 +1,35 @@
+{
+  "mode": "unit_test_and_archived_table_audit",
+  "unit_checks": {
+    "passed": true,
+    "M_infinity_exact_convergence": true,
+    "unsaturated_gain_equivariance_error": 1.6653345369377348e-15,
+    "isotropic_spontaneous_bias_norm": 7.944109290391274e-15
+  },
+  "clean_M5_BA_minus_IIR2_scaled_hit_latency_ms": {
+    "BA_minus_reference": -25.0,
+    "ci95": [
+      -36.111111111111114,
+      -15.277777777777786
+    ],
+    "valid_bootstrap_replicates": 5000,
+    "Wilcoxon": {
+      "p_two_sided": 0.001953125,
+      "finite_pairs": 12,
+      "nonzero_pairs": 10
+    }
+  },
+  "clean_M5_BA_minus_IIR2_scaled_old_residual": {
+    "BA_minus_reference": -0.048368610572110365,
+    "ci95": [
+      -0.05134205724593865,
+      -0.045615298080641534
+    ],
+    "valid_bootstrap_replicates": 5000,
+    "Wilcoxon": {
+      "p_two_sided": 0.00048828125,
+      "finite_pairs": 12,
+      "nonzero_pairs": 12
+    }
+  }
+}

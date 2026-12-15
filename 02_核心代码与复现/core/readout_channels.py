@@ -9,7 +9,7 @@
 本模块集中实现论文中严格对照的四类下游通信信道：
 1. `decode_float64_channel`          : 64 位理想双精度浮点信道（ξ_down = 0，增益精确抵消）
 2. `decode_gaussian_readout_channel` : 连续下游固定高斯读出噪声信道（Exp N2）
-3. `decode_spiking_channel`          : 有限皮层群体泊松/二项脉冲计数信道（Exp 7A & Exp 7B-v2 Q1a/Q4）
+3. `decode_spiking_channel`          : 有限皮层群体二项脉冲计数信道（Exp 7A & Exp 7B-v2 Q1a/Q4）
 4. `decode_adc_4bit_channel`         : 零随机数外加的确定性 4-bit（对称 15 级）定点量化信道（Exp 7B-v2 Q1b）
 """
 from __future__ import annotations
@@ -85,7 +85,7 @@ def decode_spiking_population_sequence(
     rmax_hz: float = MAX_FIRING_RATE_HZ,
 ) -> Tuple[Dict[str, np.ndarray], Dict[str, dict]]:
     """
-    Exp 7A：离线真实视频流的有限皮层神经元群体脉冲读出与代谢发放预算审计。
+    Exp 7A：离线仿真视频流的有限皮层神经元群体脉冲读出与代谢发放预算审计。
     每帧 50 ms 划分为 20 个 2.5 ms 子步，每神经元独立抽取伯努利脉冲（总计数服从 Binomial(20*M, r_k*2.5ms)）。
     由于 16 个方向呈圆对称分布（sum_k r_0 d_k = 0），自发率 r_0 仅产生内生散粒噪声而不引入方向均值偏置。
     """

@@ -235,6 +235,7 @@ class CausalMotionFrontend:
             u_evidence = np.zeros(16, dtype=np.float64)
             med_flow = np.zeros(2, dtype=np.float64)
         else:
+            # 各像素先投影并整流，再沿像素池化。中位数仅用于诊断。
             u_evidence = np.maximum(valid_vectors @ DIRECTION_VECTORS.T, 0.0).mean(axis=0)
             med_flow = np.median(valid_vectors, axis=0)
 

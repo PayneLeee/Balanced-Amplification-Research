@@ -1,13 +1,6 @@
 """
-实验 02A：无下游读出噪声下的 12 新初态真实视频独立确认（象限 ② 与 ③）
-================================================================
-对应论文章节：第 3.2 节（Figure 3A–B，Table 3）
-支撑核心观点（观点 2 · 无下游噪声基准）：
-  1. 在无下游读出噪声的 64 位数字通道中，单纯线性放大倍数 G 被检测阈值精确抵消
-     （`IIR2` 与 `IIR2_scaled` 命中延迟浮点差 < 1e-12，论文实测 2.22e-16）；
-  2. 象限 ②（clean / pixel24）：BA 仅凭相对阶 1 零点的低相位滞后，明显快于一阶 `EMA` 与慢循环 `SNA`，
-     高速快 `IIR2` 一倍，且旧方向残留不到 `IIR2` 的一半；
-  3. 象限 ③（shake020 / mixed20）：面对强高频相机抖动，高频滚降更陡（-40 dB/dec）的 `IIR2` 误报率显著更低。
+实验 02A：无下游读出噪声下的 12 新初态仿真视频独立确认（象限 ② 与 ③）
+本模块沿用归档实验编号。历史结果、复算范围和限制见根目录《复核指南.md》。
 """
 from __future__ import annotations
 
@@ -71,22 +64,22 @@ def verify_zero_noise_scale_invariance() -> dict:
 
 
 def load_archived_exp4a_summary() -> dict:
-    """读取已归档的 12 新初态（init = 20–31）真实视频离线确认结果并与零噪声不变性核验汇总输出。"""
+    """读取已归档的 12 新初态（init = 20–31）仿真视频离线确认结果并与零噪声不变性核验汇总输出。"""
     project_root = CODE_ROOT.parent
     archived_csv = project_root / "01_论文与答辩/tables/Table3_exp4a_offline_no_readout_noise.csv"
     invariance = verify_zero_noise_scale_invariance()
     return {
         "experiment": "Exp02A_Offline_No_Readout_Noise_Confirm",
         "zero_noise_scale_invariance": invariance,
-        "archived_table3_path": str(archived_csv),
+        "archived_table3_path": archived_csv.relative_to(project_root).as_posix(),
         "locked_models": list(ALL_MODELS),
-        "hyperparameters_source": str(CODE_ROOT / "configs/locked_params_v2_1.json"),
+        "hyperparameters_source": (CODE_ROOT / "configs/locked_params_v2_1.json").relative_to(project_root).as_posix(),
         "ba_params": load_locked_hyperparameters()["BA"]["params"],
     }
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="验证无下游噪声增益抵消定理并汇总 12 新初态真实视频结果（论文 3.2 节 Table 3）")
+    parser = argparse.ArgumentParser(description="验证无下游噪声增益抵消定理并汇总 12 新初态仿真视频结果（论文 3.2 节 Table 3）")
     parser.add_argument("--outdir", type=Path, default=CODE_ROOT / "outputs" / "exp02_offline")
     args = parser.parse_args()
     args.outdir.mkdir(parents=True, exist_ok=True)

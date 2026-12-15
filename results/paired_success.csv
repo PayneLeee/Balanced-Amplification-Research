@@ -1,0 +1,6 @@
+﻿reference,both,BA_only,other_only,neither,McNemar
+No-FF,4,5,0,11,0.0625
+IIR2-FF,5,4,4,7,1
+EMA-FF,6,3,4,7,1
+SNA-FF,5,4,3,8,1
+Raw-FF,4,5,2,9,0.453125
