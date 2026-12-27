@@ -1,0 +1,840 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102e33">
+<title>探索实验存档 · 从视觉皮层到机器人运动控制｜平衡放大机制的工程化实现与适用性研究</title>
+<style>:root{--navy:#102e33;--ink:#17363a;--green:#006c60;--mint:#76e1c2;--warm:#b34a21;--grey:#536d6c;--line:#d6dfd9;--paper:#f7f8f3;--serif:"Songti SC","STSong","Noto Serif CJK SC",serif;--mono:"SFMono-Regular",Consolas,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.9 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+h1,h2,h3,h4,p,figure,dl,dd,ol{margin:0}h1,h2,h3,h4{line-height:1.42;text-wrap:pretty}h1,h2{font-family:var(--serif);letter-spacing:-.025em}h1{font-size:clamp(48px,5.15vw,78px);line-height:1.2;margin:22px 0 15px}h1 em{font-style:normal;color:var(--mint)}
+h2{font-size:clamp(31px,3vw,44px)}h3{font-size:clamp(23px,2.15vw,30px);margin:0 0 17px}h4{font-size:19px}strong{color:var(--green)}p+p,p+ul,ul+p{margin-top:16px}
+a{color:var(--green);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:5px}button{border:0;background:none;color:inherit;cursor:pointer;font:inherit;padding:0}
+button,a{touch-action:manipulation}button:hover{filter:brightness(.93)}:focus-visible{outline:3px solid #d3923b;outline-offset:4px}
+.wrap{width:min(1060px,89%);margin-inline:auto}.skip{position:fixed;z-index:10;inset:-100px auto auto 0;background:white;padding:6px 16px}.skip:focus{top:0}
+header{position:sticky;top:0;z-index:5;background:#fbfcf8f5;box-shadow:0 1px 0 #77898733;backdrop-filter:blur(16px)}
+.top,.brand,nav,.tools,.topline,.playbar,.legend,footer .wrap,.dialoghead,.shift{display:flex;align-items:center}
+.top,.topline,footer .wrap,.dialoghead,.shift{justify-content:space-between}
+.top{height:66px;font-size:14px;width:min(1220px,92%)}.brand{gap:11px;font-weight:700;font-size:16px;color:var(--ink)}.brand svg{color:var(--green)}
+nav{gap:clamp(14px,2.8vw,43px)}nav a{color:var(--grey);white-space:nowrap}nav a.active{color:var(--green);font-weight:700;text-decoration:underline;text-underline-offset:8px}
+.tools{gap:17px;font-weight:600}.tools button:first-child,#closeNotes{padding:5px 13px;border:1px solid #b3c7bf;border-radius:8px;color:var(--green)}#progress{position:absolute;height:3px;background:#31bb99;bottom:-2px}
+.hero,.closing{background:var(--navy);color:#f7f9f3}.hero{background:radial-gradient(ellipse at 85% 30%,#1d4749,transparent 57%),var(--navy)}
+.hero-in{width:min(1220px,90%);display:grid;grid-template-columns:.92fr 1.15fr;align-items:center;gap:5%;padding:clamp(58px,6.1vw,96px) 0}
+.eye,.eyebrow,.sectionTitle small,.part,.figlabel,.evidence article>small{font-size:14px;font-weight:650;letter-spacing:.07em;color:var(--green)}
+.eye{color:var(--mint)}.eye:before,.part:before{content:"";display:inline-block;width:32px;height:2px;background:currentColor;margin:0 12px 5px 0}
+.subtitle{font-size:clamp(19px,1.7vw,25px);font-weight:530;letter-spacing:.02em}
+.lede{color:#c3d6d4;line-height:1.88;margin:20px 0 29px;max-width:28em}
+.start,.link2{display:inline-block;font-size:15px;font-weight:630}.start{padding:10px 20px;background:var(--mint);color:#103c38;border-radius:8px}.link2{color:#dcf4ee;margin-left:25px}
+.trace{background:#0a272d80;border:1px solid #7bb6a453;border-radius:18px;padding:25px 28px 22px;box-shadow:0 18px 50px #051c201c;min-width:0}
+.tag{font-size:15px;font-weight:600}.tag i{display:inline-block;width:9px;height:9px;border-radius:100%;background:var(--mint);margin:0 6px 1px 0;box-shadow:0 0 0 5px #76e1c211}
+#clock,#distance{font-family:var(--mono);color:var(--mint);font-weight:600}
+.trace svg,.mechanism svg{display:block;width:100%;margin-top:18px}.tick,.axis{font:14px var(--mono);fill:#b4cdca}.axis{fill:var(--grey);font-size:16px}
+.legend{font-size:13px;gap:18px;flex-wrap:wrap}.legend span:before{content:"";display:inline-block;width:21px;border-top:3px solid #5bdfc3;margin:0 7px 4px 0}.legend .ref:before{border-top:2px dashed #fff7dc}.legend .turn:before{border-top:2px dashed #efb776}
+.playbar{margin-top:18px;gap:14px;border-top:1px solid #aec9c336;padding-top:16px;font-size:14px;white-space:nowrap}
+.playbar button{min-width:70px;border:1px solid #88aca7;padding:4px 8px;border-radius:6px}
+.playbar input{accent-color:var(--mint);flex:1;min-width:0;cursor:ew-resize}#distance{display:inline-block;min-width:7ch;text-align:right}
+figcaption,.caption{font-size:14px;line-height:1.75;color:var(--grey);margin-top:13px}.trace figcaption{color:#aec7c4;font-size:13px}
+.digest,.sectionTitle{display:grid;grid-template-columns:130px 1fr;gap:24px}
+.digest{padding:68px 0}.eyebrow{padding-top:10px}.digest h2{font-size:clamp(29px,2.7vw,40px)}.digest p{margin-top:16px;max-width:47em}
+.chapter{border-top:1px solid #bdccc4;padding:76px 0 86px}.sectionTitle{margin-bottom:37px;align-items:center}.sectionTitle>span{font:italic 68px/1 Georgia;color:var(--green)}.sectionTitle h2{margin-top:6px}
+.intro{font-size:20px;max-width:47em}.split,.pair{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}.open{grid-template-columns:1fr 294px;gap:7%;margin-bottom:44px}.movie video{border-radius:12px;display:block;width:100%;aspect-ratio:1;background:#152d30}.movie figcaption{font-size:13px}
+.history article,.decision article{display:grid;grid-template-columns:130px auto;gap:24px;padding:23px 0;border-top:1px solid var(--line)}.history b{font:600 24px/1.4 Georgia,var(--serif);color:var(--green)}article p{font-size:16px;color:#365454;margin-top:6px}
+.question,.take,.comment{border-left:4px solid #118f7d;background:#e5f2ea;padding:21px 25px;margin-top:26px}.question p{font-size:23px;font-weight:630;line-height:1.6;margin-top:6px}.take{font-size:18px;margin:27px 0}.take:last-child{margin-bottom:0}
+.panel,.baseline,.pair article{background:white;border:1px solid var(--line);border-radius:14px;padding:28px 30px;margin:24px 0;min-width:0}
+.pipeline{display:grid;grid-template-columns:1fr 5.2fr 1fr;align-items:center;gap:15px;margin:24px 0;line-height:1.45}
+.lane{display:grid;grid-template-columns:1fr auto 1.5fr auto 1fr;align-items:center;gap:9px}.lane+.lane{margin-top:10px}.lane i{font-style:normal;color:var(--grey)}
+.node{text-align:center;background:#eff3ef;padding:15px 6px;font-size:16px;font-weight:650;border-radius:8px;display:grid;align-content:center;min-height:82px}.node small{display:block;font-size:13px;font-weight:400;margin-top:4px}.node.focus{background:var(--green);color:white}.end{background:var(--navy);color:white;min-height:174px}
+.part{margin:65px 0 10px}.baseline{margin-bottom:10px;display:grid;gap:14px}.baseline>div{display:grid;grid-template-columns:110px 1fr 105px;align-items:center;gap:12px;font-size:16px}.baseline i{background:linear-gradient(to right,#9badaa var(--w),#eef1ee var(--w));height:18px;border-radius:3px}.baseline>div:nth-child(2) i{background:linear-gradient(to right,#70949f var(--w),#eef1ee var(--w))}.baseline>div:last-child i{background:linear-gradient(to right,var(--green) var(--w),#eef1ee var(--w))}.baseline b{text-align:right}
+.mechanism{grid-template-columns:1.25fr 1fr;margin:24px 0}.mechanism .panel{margin:0;padding:24px}.legend.light span:before{border-color:var(--green)}.legend.light span+span:before{border-color:var(--warm)}
+details{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:23px 0 0}details+details{margin-top:0;border-top:0}
+summary{list-style:none;cursor:pointer;padding:16px 32px 16px 0;font-weight:620;color:var(--green);position:relative;line-height:1.65}summary::-webkit-details-marker{display:none}summary:after{content:'＋';position:absolute;right:4px;font-weight:500}details[open]>summary:after{content:'−'}details>div{padding-bottom:24px;font-size:16px}
+pre{background:#e9efea;padding:20px;border-radius:6px;overflow:auto;font:15px/1.9 var(--mono)}
+.stats,.timeline,.files{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.stats{margin:30px 0}
+.stats>div{border-top:2px solid #20796d;padding-top:18px}.stats strong{font:600 43px Georgia}.stats strong small{font:600 20px sans-serif}.stats span,.stats div>small{display:block}.stats span{font-weight:650}.stats div>small{color:var(--grey);line-height:1.7}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:17px 0 14px}.tabs button{font-size:15px;padding:8px 18px;border-radius:6px;background:#eef3ef;color:var(--ink);font-weight:600;line-height:1.6}.tabs button[aria-pressed=true]{background:var(--green);color:white}
+.scroll{max-width:100%;overflow:auto;margin:15px 0}table{width:100%;border-spacing:0;border-collapse:collapse}.num{font-size:15px;white-space:nowrap}.num td,.num th{padding:9px 13px;border-bottom:1px solid #e0e6e2;text-align:right}.num th:first-child{text-align:left}.num td{font-family:var(--mono)}.num thead th{font-weight:550;font-size:14px;color:var(--grey);background:#f0f3f0}.num .ba>*{background:#e0f5eb;color:#00594e;font-weight:650}
+.comment{font-size:16px;margin-top:18px;padding:15px 20px}.defs{display:grid;grid-template-columns:160px auto;gap:10px}.defs dt{font-weight:700}
+.pair{align-items:stretch;gap:18px;margin:22px 0}.pair article{margin:0;border-radius:10px;padding:24px}.pair h4{font-size:18px}
+.rank td:nth-child(2){width:40%}.bar{display:grid;align-items:center;gap:10px;grid-template-columns:1fr auto;min-width:170px}.bar i{background:#9db1b5;height:13px;border-radius:2px}.bar.KF i{background:#c97642}.bar.BA i{background:#00796d}.bar b{font-weight:500}.plus{color:var(--green)}.minus,.low{color:var(--warm)}.low{font-weight:700}.own{border:1.5px solid #176e68;padding:4px}
+.evidence h4{margin:7px 0}.shift{border-block:1px solid var(--line);padding:15px 0;margin:17px 0;color:var(--grey);font-size:14px;gap:10px}.shift span>*{display:block}.shift b{font-size:clamp(17px,1.55vw,23px);color:var(--green)}.shift em{font-size:24px;font-style:normal}
+.timeline{grid-template-columns:repeat(4,1fr);margin:25px 0;gap:0}.timeline article{border-top:2px solid #78ac9f;position:relative;padding:15px 16px 0 0}.timeline article:before{content:"";width:12px;height:12px;border-radius:50%;background:var(--green);position:absolute;top:-7px;left:0}.timeline article:nth-child(3):before{background:#d8773b}.timeline small{color:var(--grey)}.timeline p{font-size:15px}
+.decision b{color:var(--green)}.decision article:nth-child(2) b{color:var(--grey)}.decision article:last-child b{color:var(--warm)}.closing{padding:78px 0}.closing h2{margin-top:15px}.closing ol{list-style:none;margin:35px 0 24px;counter-reset:contribution;padding:0}.closing li{display:flex;gap:40px;border-top:1px solid #ffffff38;padding:27px 0;counter-increment:contribution}.closing li:before{content:'0' counter(contribution);font:italic 42px Georgia;color:var(--mint)}.closing h3{font-size:22px;margin-bottom:6px}.closing p{color:#c8dbd7}
+#methods h4{margin:26px 0 8px}#methods h4:first-child{margin-top:0}.files{grid-template-columns:repeat(4,1fr);gap:10px;margin-top:15px}.files a{border:1px solid var(--line);padding:10px 12px;border-radius:6px;font-size:14px}.files small{float:right;color:var(--grey);margin-top:3px}.refsTitle{margin-top:50px;font-size:23px}.refs{font-size:15px;padding-left:24px}.refs li{padding:5px 0}.refs li:target{background:#fff0d5}
+footer{background:#e7eee8;color:var(--grey);font-size:14px;padding:26px 0}
+dialog{width:min(790px,94vw);max-height:85dvh;border:0;border-radius:14px;padding:0;color:var(--ink);background:var(--paper);overscroll-behavior:contain}
+dialog::backdrop{background:#0a2227b3}.dialoghead{position:sticky;top:0;padding:18px 32px;background:white;border-bottom:1px solid var(--line)}.dialoghead h2{font-size:26px}#closeNotes{font-size:14px}.script{padding:0 32px 34px}.script h4{color:var(--green);margin:25px 0 9px}body:has(dialog[open]){overflow:hidden}
+@media(max-width:1000px){
+.hero-in{grid-template-columns:1fr;gap:40px;max-width:760px}.lede{max-width:40em}.trace{padding:25px}.brand span{display:none}
+.open{grid-template-columns:1fr 240px;gap:24px}.digest,.sectionTitle,.history article,.decision article{grid-template-columns:92px 1fr;gap:12px}
+.mechanism{grid-template-columns:1fr}.mechanism figure{max-width:670px}.panel{padding:20px}.pipeline{grid-template-columns:1fr}.node.end{min-height:55px;display:block}.end small{display:inline;margin-left:12px}
+.files,.timeline{grid-template-columns:repeat(2,1fr)}.timeline{row-gap:30px}.pair{grid-template-columns:1fr}.shift{justify-content:flex-start;gap:35px}.shift b{font-size:22px}
+}
+@media(max-width:720px){
+body{font-size:16px;line-height:1.85}.wrap{width:90%}.top{height:88px;flex-wrap:wrap;align-content:center;row-gap:6px;font-size:13px}.tools{gap:14px}.tools button:first-child{padding:3px 10px}.brand span{display:block;font-size:14px}.brand svg{width:29px}.brand{gap:5px}nav{order:3;width:100%;justify-content:space-between;gap:0}nav a.active{text-underline-offset:5px}
+.hero-in{padding:40px 0;gap:30px}h1{font-size:clamp(39px,10.4vw,59px);margin-top:14px}.subtitle{font-size:18px}.lede{margin:13px 0 22px}.link2,.start{font-size:14px}.link2{margin-left:16px}.start{padding:9px 14px}
+.trace{padding:17px 14px}.trace figcaption,figcaption,.caption,.legend{font-size:12px}.legend{gap:10px}.legend span:before{width:14px;margin-right:4px}.playbar{gap:8px;font-size:12px;flex-wrap:wrap}.playbar button{min-width:56px}.playbar input{margin:0}.tick{font-size:18px}.tag{font-size:14px}.eye,.part,.eyebrow,.figlabel,.evidence article>small,.sectionTitle small{font-size:13px;letter-spacing:.02em}
+.digest,.sectionTitle,.open,.history article,.decision article,.stats,.defs{grid-template-columns:1fr}.digest{padding:34px 0}.digest h2{font-size:24px}.digest p{margin-top:12px}.chapter,.closing{padding:45px 0}.sectionTitle>span{font-size:44px}.sectionTitle{gap:7px;margin-bottom:24px}h2{font-size:27px}h3{font-size:22px}h4{font-size:18px}.open{margin-bottom:32px}.movie{width:min(100%,296px);margin:auto}
+.history article,.decision article{gap:5px;padding:18px 0}.history b{font-size:20px}.intro,.take,.question p{font-size:17px}.question,.take,.comment,.panel,.baseline,.mechanism .panel,.pair article{padding:16px}.panel,.baseline{margin:19px 0}.part{margin-top:43px}.node{min-height:76px;font-size:13px;padding:8px 3px}.lane{gap:3px;grid-template-columns:.9fr auto 1.3fr auto .9fr}.lane i,.node small{font-size:11px}.pipeline{gap:9px}.node.end{min-height:0}
+.baseline>div{grid-template-columns:82px 1fr 73px;gap:5px;font-size:13px}.baseline i{height:14px}.mechanism{gap:22px}.stats{gap:18px}.stats strong{font-size:33px}.stats span{display:inline;margin-left:12px}.tabs button{font-size:13px;flex-grow:1;padding:8px}.num td,.num th{font-size:13px;padding:8px}.num thead th{font-size:12px}.num th:first-child{position:sticky;left:0;background:#eff5f0;box-shadow:1px 0 0 #c4d9d4}.scroll{margin-right:-8px;max-width:calc(100% + 8px)}.bar{min-width:122px}.shift{gap:10px;justify-content:space-between}.shift b{font-size:16px}.timeline{grid-template-columns:1fr;row-gap:0}.timeline article{border-top:0;border-left:2px solid #78ac9f;padding:0 0 20px 17px}.timeline article:before{top:8px;left:-7px}.timeline article:last-child{padding-bottom:0}
+.closing li{gap:16px}.closing li:before{font-size:27px}.closing h3{font-size:19px}.files{grid-template-columns:1fr}.refs{font-size:14px}footer .wrap{font-size:12px;gap:12px}footer a{white-space:nowrap}.dialoghead,.script{padding:18px}.script{padding-top:1px}.dialoghead h2{font-size:21px}.script h4{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{
+@page{size:A4;margin:16mm 14mm}
+*{print-color-adjust:exact;-webkit-print-color-adjust:exact}html{scroll-padding-top:0}body{font-size:10.5pt;line-height:1.65;background:white}
+header,footer,dialog,.playbar,.start,.link2,.tabs button[aria-pressed=false],.files,summary:after,.skip{display:none!important}
+.wrap{width:100%}.hero,.closing{padding:25px 30px}.hero-in{display:grid;grid-template-columns:1fr;padding:0;gap:19px}.trace{max-width:550px;padding:16px}.trace svg{max-height:195px}h1{font-size:31pt;margin:10px 0}h1 br{display:none}.lede{margin:10px 0 0;max-width:100%}.digest,.chapter{padding:28px 0}.sectionTitle,.digest{grid-template-columns:75px 1fr}.sectionTitle>span{font-size:39px}.sectionTitle{margin-bottom:18px}.intro,.take,.question p{font-size:11pt}h2,.digest h2{font-size:19pt}h3{font-size:15pt}h4,.pair h4,.closing h3{font-size:12pt}
+article p,details>div,.comment,.closing p,.refs{font-size:10pt}.part{margin-top:28px}.panel,.baseline,.pair article{padding:13px}.scroll,pre{overflow:visible}.num th,.num td,.num thead th{font-size:8.6pt;padding:5px}.bar{min-width:120px}.tabs button{padding:4px 10px;font-size:10pt}.pair{grid-template-columns:1fr 1fr;gap:12px}.shift{gap:10px}.shift b{font-size:11pt}.timeline{grid-template-columns:1fr 1fr}.open{grid-template-columns:1fr 170px}.mechanism{grid-template-columns:1fr 1fr;gap:17px}.stats strong{font-size:27px}.movie video{max-width:165px}
+h2,h3,h4,summary,.sectionTitle,.part,.figlabel{break-after:avoid}figure,article,table,.stats,.question,.baseline,.take,li,.trace,.closing,.panel:not(:has(details)){break-inside:avoid}.chapter,.closing{break-before:page}p{widows:2;orphans:2}
+}
+.phase{display:grid;grid-template-columns:16% 1fr 1fr;gap:16px 24px;align-items:center;margin:22px 0;font-size:16px}.phase>span{font-size:14px;color:var(--grey);border-bottom:1px solid var(--line);padding-bottom:7px}.segment{display:grid;grid-template-columns:auto 6ch;gap:13px;align-items:center;font:16px var(--mono)}.segment>div{height:27px;background:linear-gradient(to right,#f8f4ed 50%,#eff7f3 50%);position:relative}.segment>div:after{content:"";height:100%;position:absolute;left:50%;border-left:1px solid #759491}.segment i{position:absolute;left:50%;top:6px;height:15px;background:var(--green)}.segment.lose i{left:auto;right:50%;background:#c26030}.segment b{font-weight:550;color:var(--green);text-align:right}.segment.lose b{color:var(--warm)}
+@media screen and (max-width:720px){
+.phase{font-size:13px;gap:12px 7px;grid-template-columns:20% 1fr 1fr}.phase>span{font-size:11px}.segment{font-size:12px;gap:4px;grid-template-columns:auto 5ch}.segment>div{height:24px}.segment i{top:5px;height:14px}.desktopLegend,.rank .bar i{display:none}.rank .bar{display:block;min-width:0}.rank td:nth-child(2){width:auto}.rank.num th,.rank.num td{padding:9px 4px;font-size:12px}.rank.num thead th{font-size:11px;white-space:normal;line-height:1.45}.rank th:nth-child(2),.rank th:nth-child(3){max-width:60px}.scroll{scrollbar-width:thin}.scroll:not(:has(.rank)):after{display:block;content:"宽表可左右滑动查看";position:sticky;left:0;max-width:100%;font-size:11px;color:var(--grey);margin-top:5px}
+}
+@media print{.phase{font-size:10pt;gap:10px 14px}}
+.answer,.cue{color:var(--green);font-weight:590;font-size:18px;line-height:1.7;margin:10px 0 17px;text-wrap:pretty}
+.sectionTitle .chapterAnswer{margin:10px 0 0;font-size:20px}
+.chapter .sectionTitle{align-items:start;margin-bottom:29px}
+.sectionTitle>span{margin-top:10px}
+.digest .leadAnswer{color:var(--ink);margin:0;line-height:1.45}
+.history+.question h4{font-size:21px;margin-top:5px}
+.question .answer{font-size:17px;font-weight:500}
+details .answer,.cue,.pair .answer{font-size:16px}
+details .answer{margin:0 0 14px}
+.pair .answer{margin-bottom:0}.pair .cardAnswer{color:#365454;font-weight:500}
+.closing .answer{margin:16px 0 0;color:var(--mint)}
+.closing .contrib{font-weight:400;color:#c8dbd7;font-size:17px;margin:6px 0 0}
+#quickButton{background:var(--green);color:white}
+#quickClose{font-size:15px;color:var(--green);padding:5px 10px;border:1px solid var(--line);border-radius:6px}
+#quick{width:min(855px,96vw);max-height:88dvh}
+#quickList{padding:6px 32px 35px}
+#quickList h3{color:var(--green);font-size:16px;margin:20px 0 1px;padding:9px 0;border-bottom:2px solid var(--green)}
+#quickList a{display:block;padding:15px 26px 15px 0;border-bottom:1px solid var(--line);position:relative;color:var(--ink);line-height:1.65;text-decoration:none}
+#quickList a:hover{background:#eaf4ee}
+#quickList a:after{content:'↗';color:var(--green);position:absolute;top:15px;right:4px}
+#quickList strong{display:block;color:var(--ink);font-size:17px;font-weight:650}
+#quickList span{display:block;font-size:16px;margin-top:4px;color:#335353}
+#quickList .summaryRow span{color:var(--green);font-weight:600}
+#quickList a:last-child{border:0}
+.answer:target{background:#e3f3e7}
+.closing .answer:target{background:#1a4c49}
+@media(max-width:900px){.tools{gap:10px}.tools button:first-child{padding:5px 9px}}
+@media(max-width:720px){
+.sectionTitle .chapterAnswer,.answer,.question .answer,.closing .contrib,.cue{font-size:16px}
+#quickList{padding:0 17px 18px}#quickList a{padding:13px 20px 13px 0}#quickList span{font-size:15px}#quickList strong{font-size:16px}
+.tools button:first-child{padding:3px 7px}.tools{gap:9px}.brand span{font-size:13px}.sectionTitle>span{margin:0}
+}
+@media(max-width:415px){.brand span{display:none}.tools{gap:16px}}
+@media print{.answer,.sectionTitle .chapterAnswer,.closing .contrib,.question .answer,.pair .answer,details .answer{font-size:11pt;break-inside:avoid;margin:6px 0 10px}.tools{display:none}}
+.hero h1{font-size:clamp(36px,4.3vw,60px);line-height:1.29}
+.hero .subtitle{font-size:clamp(17px,1.59vw,22px)}
+.hero-in{grid-template-columns:1fr 1.12fr;gap:4%}
+.routes{margin:20px 0}.route{display:grid;grid-template-columns:20% 1fr 40px 1fr;align-items:stretch;text-align:center;margin:10px 0}.route>div{display:flex;flex-direction:column;justify-content:center;padding:16px 10px;background:#edf2f1;border-radius:6px}
+.route .rname{background:#314e54;color:#fff;font-weight:650;margin-right:16px}.route small,.stage span{font-size:14px;font-weight:450}.route i{align-self:center;font-style:normal}.fast .stage{background:#e5f4eb;color:#006557}.fast .rname{background:#006c60}
+.traceLayout{display:grid;grid-template-columns:1fr 218px;gap:32px;align-items:center;margin:24px 0}.traceLayout svg{width:100%;display:block}.traceRead{background:#f0f5f0;padding:15px;border-radius:8px;font-size:14px}.traceRead span{display:flex;justify-content:space-between;gap:10px;font-size:14px;line-height:2.3}.traceRead small{font-size:13px;color:var(--grey)}.traceRead i{font-style:normal}.traceRead p{border-top:1px solid #c9dad0;color:var(--green);padding-top:10px;margin-top:8px;line-height:1.65}.verify .legend.light span+span:before{border-top-style:dashed}
+.chapter .sectionTitle+.part{margin-top:32px}
+@media(max-width:1000px){.hero-in{grid-template-columns:1fr;gap:30px}.hero h1{font-size:clamp(36px,7.3vw,57px)}.traceLayout{gap:14px;grid-template-columns:1fr 200px}.stage span{font-size:12px}.route{grid-template-columns:22% 1fr 24px 1fr}}
+@media(max-width:720px){.hero h1{font-size:clamp(28px,10.5vw,52px)}.hero .subtitle{font-size:clamp(14px,4.35vw,20px)}.traceLayout{grid-template-columns:1fr;margin:16px 0}.traceLayout .axis{font-size:20px}.traceRead{padding:11px}.traceRead span{line-height:1.8}.route{grid-template-columns:1fr 20px 1fr;font-size:14px}.route .rname{grid-column:1/-1;margin:4px 0 7px;flex-direction:row;gap:13px;align-items:center;padding:5px}.route .stage{padding:12px 6px;line-height:1.5;gap:6px}.route .stage b{font-size:13px}.route small{font-size:12px}.route .stage span{font-size:12px}.verify .tabs{gap:4px}.verify .tabs button{font-size:12px;padding:7px 6px}}
+@media print{.hero-in{display:block}.hero h1{font-size:26pt}.traceLayout{grid-template-columns:1fr 185px}.traceRead span,.traceRead p{font-size:9pt}.route{font-size:10pt}.route .stage span{font-size:9pt}.route>div{padding:8px}.route .rname{margin-right:8px}}
+.watchLinks{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0 28px}.watchLinks a{font-size:14px;background:#e4efe7;padding:6px 13px;border-radius:7px;color:#006455;font-weight:600}
+.whyBA .answer{font-size:17px;color:var(--green);margin:9px 0 6px}.whyBA p+p{margin-top:5px}.whyBA article{grid-template-columns:96px 1fr}
+.weightBox{margin:34px 0}.weightBox h4{margin-top:14px}.weightTitle,.labels,.vidTools{display:flex;justify-content:space-between;align-items:center}.weightTitle{font-weight:600;font-size:16px;margin-top:22px}.weightTitle output{font:600 24px var(--mono);color:var(--green)}#weight{width:100%;display:block;accent-color:#007566;margin:12px 0 4px;cursor:pointer}.labels{font-size:14px;color:var(--grey)}.labels button:hover{text-decoration:underline}
+.weightRows{padding:18px 0;margin:20px 0 14px;border-block:1px solid var(--line)}
+.weightLine{display:grid;grid-template-columns:100px 1fr 84px 100px;gap:13px;align-items:center;font-size:16px;padding:4px 0}.weightLine small{text-align:right;color:var(--grey)}.weightLine strong{font:550 16px var(--mono);text-align:right}.weightRail{position:relative;height:24px;background:linear-gradient(to right,#fbf4ed 50%,#f0f6f0 50%)}.weightRail:after{content:"";position:absolute;left:50%;height:100%;border-left:1px solid #789990}.weightRail i{position:absolute;height:14px;top:5px;background:var(--green);left:50%}.weightRail .cost{background:#c26030;left:auto;right:50%}
+.cinema{background:#102e33;color:#fff;border-radius:16px;display:grid;grid-template-columns:minmax(0,1fr) 235px;align-items:center;gap:20px;padding:24px}
+.player{min-width:0}#videoHeading{font-size:20px;line-height:1.55;font-weight:600;margin-bottom:16px;color:#d8f6ed}#showcase{width:100%;aspect-ratio:16/9;display:block;background:#0c222b;border-radius:6px}
+#videoDesc{font-size:14px;color:#c4dcd6;line-height:1.65;min-height:3.3em}.vidTools{justify-content:flex-start;gap:18px;margin:14px 0;font-size:14px;flex-wrap:wrap}.vidTools a{margin-left:auto;color:var(--mint)}.vidTools button[aria-pressed=true]{color:var(--mint)}.vidTools button:hover{color:var(--mint)}
+.playlist{display:grid;gap:4px}.playlist button{padding:7px 9px;border-radius:6px;display:flex;align-items:center;gap:12px;line-height:1.6;font-size:14px;color:#cbe0dc;text-align:left}.playlist small{font:13px var(--mono);opacity:.85}.playlist button[aria-pressed=true]{background:var(--mint);color:var(--navy);font-weight:600}.playlist button:hover:not([aria-pressed=true]){background:#25474a}
+#movies .sectionTitle>span{font-size:42px}.top nav{gap:clamp(13px,2vw,31px)}
+@media(max-width:1040px){.cinema{grid-template-columns:minmax(0,1fr) 183px;gap:13px;padding:18px}.playlist button{font-size:13px;gap:7px;padding:6px}.vidTools{gap:14px}#videoHeading{font-size:17px}}
+@media(max-width:850px){.cinema{grid-template-columns:1fr;gap:10px}.playlist{grid-template-columns:1fr 1fr}.playlist button{font-size:13px}.top nav{gap:11px}.top{font-size:13px}.tools{gap:10px}.weightLine{grid-template-columns:84px 1fr 70px 88px;gap:8px}}
+@media(max-width:720px){.top nav{gap:0}.cinema{padding:13px;border-radius:12px;margin-inline:-8px}.playlist button{font-size:12px;padding:6px 4px;gap:5px}.playlist small{font-size:11px}.vidTools{font-size:12px;gap:11px}#videoDesc{font-size:13px}#videoHeading{font-size:16px}.whyBA article{grid-template-columns:1fr}.whyBA .answer{font-size:16px}.weightLine{grid-template-columns:62px 1fr 51px 66px;gap:4px;font-size:13px}.weightLine small{font-size:11px}.weightLine strong{font-size:12px}.labels{font-size:12px}.weightTitle{font-size:14px}.watchLinks a{font-size:12px;padding:6px 9px}.weightTitle output{font-size:18px}}
+@media(max-width:370px){.top nav{font-size:12px}.playlist button{font-size:11px}.playlist small{font-size:10px}.weightLine{grid-template-columns:57px 1fr 46px 59px}.weightLine small{font-size:10px}.labels{font-size:11px}.vidTools{gap:7px;font-size:11px}}
+@media print{.watchLinks,.vidTools,#weight,.labels{display:none}.cinema{display:block;break-inside:avoid}.playlist{grid-template-columns:1fr 1fr 1fr}.playlist button{font-size:9pt}.player video{max-height:250px}.weightBox{break-inside:avoid}}
+.transport,.frameTools{display:flex;gap:15px;align-items:center;margin:12px 0;font-size:14px}.transport input{flex:1;accent-color:var(--mint);min-width:0}.transport output{min-width:7ch;text-align:right;font-family:var(--mono)}#clipPlay,.frameTools button{border-radius:6px;padding:3px 12px;background:#25474a}#clipPlay{color:var(--navy);background:var(--mint);font-weight:650}#showcase{cursor:pointer}.player:fullscreen{background:#0c222b;padding:12px 5%;display:flex;flex-direction:column;justify-content:center}.player:fullscreen #showcase{height:calc(100dvh - 200px);min-height:0;object-fit:contain}.player:fullscreen #videoDesc,.player:fullscreen #videoHeading{display:none}
+@media (max-width:720px){.frameTools,.transport{gap:8px;font-size:12px}.frameTools button,#clipPlay{padding:4px 7px}.player:fullscreen #showcase{height:calc(100dvh - 98px)}.player:fullscreen .vidTools{display:none}.player:fullscreen .frameTools,.player:fullscreen .transport{margin:3px 0}}
+@media print{.transport,.frameTools{display:none}}
+</style></head>
+<body id="top">
+<a class="skip" href="#main">前往正文</a>
+<header><div class="wrap top"><a href="#top" class="brand"><svg viewBox="0 0 42 26" width="38" aria-hidden="true"><path d="M1 13H8L13 2L21 24L29 2L34 13H41" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="21" cy="13" r="3" fill="currentColor"/></svg><span>神经与认知计算</span></a>
+<nav aria-label="章节"><a href="#why">01 动机</a><a href="#how">02 工程化</a><a href="#when">03 适用性</a><a href="#movies">视频</a><a href="#summary">贡献</a><a href="#methods">附录</a></nav>
+<div class="tools"><button id="quickButton" aria-haspopup="dialog">问答速览</button><button data-notes>五分钟讲稿</button><button id="print">打印</button></div></div><div id="progress"></div></header>
+<main id="main">
+<div class="hero">
+<div class="wrap hero-in">
+<div><div class="eye">神经计算　/　机器人视觉伺服</div>
+<h1>从视觉皮层<br>到<em>机器人运动控制</em></h1>
+<p class="subtitle">平衡放大机制的工程化实现与适用性研究</p>
+<p class="lede">目标突然掉头，手还在往前走。我们把视觉皮层的平衡放大机制（Balanced Amplification，BA）做成运动估计模块，检验它能否让机械臂及时纠偏，又不增加抖动。</p>
+<a href="#why" class="start">阅读研究 ↓</a><a class="link2" href="#movies">播放 12 组仿真对照 ↘</a></div>
+<figure class="trace">
+<div class="topline"><div class="tag"><i></i> MuJoCo 轨迹回放</div><span id="clock">0.70 s</span></div>
+<svg role="img" aria-label="一条实测仿真轨迹，目标参考点与机械臂沿运动轴的位置随时间变化。橙色虚线标记反转。" viewBox="0 0 535 229">
+<g class="tick"><text x="2" y="11">mm</text><text x="5" y="54">60</text><text x="13" y="111">0</text><text x="0" y="169">−60</text><text x="40" y="219">0</text><text x="158" y="219">1</text><text x="278" y="219">2</text><text x="398" y="219">3</text><text x="502" y="219">4 s</text></g>
+<path d="M42 49H522 M42 107H522 M42 165H522 M42 194H522" stroke="#ffffff24" fill="none"/><line x1="114" x2="114" y1="20" y2="194" stroke="#e7ad654d" stroke-dasharray="3 4"/><line x1="234" x2="234" y1="20" y2="194" stroke="#e7ad654d" stroke-dasharray="3 4"/><line x1="354" x2="354" y1="20" y2="194" stroke="#e7ad654d" stroke-dasharray="3 4"/><line x1="474" x2="474" y1="20" y2="194" stroke="#e7ad654d" stroke-dasharray="3 4"/>
+<polyline points="42.00,109.92 48.00,103.15 54.00,96.39 60.00,89.62 66.00,82.85 72.00,76.09 78.00,69.32 84.00,62.55 90.00,55.79 96.00,49.02 102.00,42.25 108.00,41.31 114.00,50.19 120.00,56.57 126.00,63.33 132.00,70.09 138.00,76.86 144.00,83.63 150.00,90.39 156.00,97.16 162.00,103.93 168.00,110.69 174.00,117.46 180.00,124.23 186.00,130.99 192.00,137.76 198.00,144.53 204.00,151.29 210.00,158.06 216.00,164.83 222.00,171.59 228.00,172.69 234.00,163.77 240.00,157.27 246.00,150.51 252.00,143.74 258.00,136.98 264.00,130.21 270.00,123.44 276.00,116.68 282.00,109.91 288.00,103.14 294.00,96.38 300.00,89.61 306.00,82.85 312.00,76.09 318.00,69.32 324.00,62.55 330.00,55.79 336.00,49.02 342.00,42.25 348.00,41.31 354.00,50.19 360.00,56.57 366.00,63.33 372.00,70.09 378.00,76.86 384.00,83.63 390.00,90.39 396.00,97.16 402.00,103.93 408.00,110.69 414.00,117.46 420.00,124.23 426.00,130.99 432.00,137.76 438.00,144.53 444.00,151.29 450.00,158.06 456.00,164.83 462.00,171.59 468.00,172.69 474.00,163.77 480.00,157.27 486.00,150.51 492.00,143.74 498.00,136.98 504.00,130.21 510.00,123.44 516.00,116.68 522.00,109.91" fill="none" stroke="#fff7dc" stroke-width="2.2" stroke-dasharray="6 4"/>
+<polyline points="42.00,123.38 48.00,114.42 54.00,107.81 60.00,101.16 66.00,93.88 72.00,86.82 78.00,80.74 84.00,74.13 90.00,66.95 96.00,59.75 102.00,52.84 108.00,47.29 114.00,41.66 120.00,37.63 126.00,39.37 132.00,46.03 138.00,53.92 144.00,62.98 150.00,72.86 156.00,82.72 162.00,91.22 168.00,97.50 174.00,102.17 180.00,108.04 186.00,114.80 192.00,121.05 198.00,127.53 204.00,134.72 210.00,142.36 216.00,150.94 222.00,160.45 228.00,169.82 234.00,177.49 240.00,182.56 246.00,180.86 252.00,172.08 258.00,159.76 264.00,147.72 270.00,138.58 276.00,130.14 282.00,121.56 288.00,113.29 294.00,106.28 300.00,99.82 306.00,93.36 312.00,87.20 318.00,79.62 324.00,73.15 330.00,68.52 336.00,63.94 342.00,59.54 348.00,54.22 354.00,47.25 360.00,41.82 366.00,42.35 372.00,47.65 378.00,54.99 384.00,63.44 390.00,72.20 396.00,81.11 402.00,88.67 408.00,94.55 414.00,99.29 420.00,105.09 426.00,113.24 432.00,120.52 438.00,127.13 444.00,135.67 450.00,144.81 456.00,153.65 462.00,162.25 468.00,170.16 474.00,177.10 480.00,180.09 486.00,177.34 492.00,170.88 498.00,162.47 504.00,152.69 510.00,143.00 516.00,132.99 522.00,122.92" fill="none" stroke="#5bdfc3" stroke-width="2.8" stroke-linejoin="round"/>
+<g id="pointer"><line x1="0" x2="0" y1="16" y2="194" stroke="#d9ede994"/><circle id="tc" r="5.4" fill="#fff7dc" stroke="#17363a" stroke-width="2"/><circle id="ac" r="5.4" fill="#5bdfc3" stroke="#17363a" stroke-width="2"/></g></svg>
+<div class="legend"><span class="ref">目标参考点</span><span class="baLine">完整 BA · 机械臂</span><span class="turn">反转时刻</span></div>
+<div class="playbar"><button id="play" aria-label="播放轨迹">▶ 播放</button><input aria-label="轨迹时间，单位为帧" id="time" type="range" min="0" max="80" step="1" value="14"><div>水平误差 <b id="distance"></b></div></div>
+<figcaption>拖动查看 4 秒轨迹。曲线为沿运动轴的位置，误差按水平面内两点距离计算。初态 1，BA 时间常数 72 ms，固定控制参数。</figcaption>
+</figure></div></div>
+<div class="digest wrap"><div class="eyebrow">核心结论</div><div><h2 class="answer leadAnswer" data-q="把 BA 用在机械臂上，最重要的发现是什么？">BA 最值得试在换向后就要跟准、能逐帧修正动作、目前又受平滑延迟影响的系统中。</h2>
+<p>四状态滤波器能复现完整 BA 在本次仿真中的跟踪精度。在每秒折返、动作平滑度相近时，换用 BA 比指数平滑少了 <strong>0.54 mm</strong> 跟踪误差，却比卡尔曼滤波多了 <strong>1.03 mm</strong>。在<a href="#intercept">半径 18 mm 的限时拦截</a>中，固定增益时 BA 命中 94/180，比 EMA 多 12 次，比 Kalman 和 α-β 分别少 15 次和 6 次。在<a href="#fine">12 mm 触盘的早期窗口复验</a>中，BA 比两种预测方法多命中 10 次和 12 次（各试 210 次）。在新一批微震下做<a href="#cause">因果消融</a>，只延迟位置反馈就让 Kalman 追平 BA，持续延迟时两种预测方法都超过了 BA。</p></div></div>
+<section id="why" class="chapter wrap"><div class="sectionTitle"><span>01</span><div><small>研究动机 · 机器人遇到的难题</small><h2>为什么从视觉皮层寻找运动控制的线索？</h2><p class="answer chapterAnswer" data-q="为什么从视觉皮层寻找运动控制的线索？">机械臂既要忽略相机抖动，又要及时跟上目标折返，BA 提供了放大新信号并快速消退旧活动的机制。</p>
+</div></div>
+<div class="split open"><div>
+<h3>看到目标反向移动，机械臂该马上转向吗？</h3><p class="answer " data-q="看到目标反向移动，机械臂该马上转向吗？">单帧变化也可能来自相机抖动，机械臂需要在抑制误判和及时转向之间权衡。</p>
+<p>以画面中向右移动的汤罐为例，参考过去几帧能减少抖动引起的多余修正，代价是折返时可能慢半拍。</p>
+<p>项目中的相机每秒采样 20 次。罐子以 0.09 m/s 移动时，一帧就能走 <b>4.5 mm</b>。这说明延迟值得关心，但它不能直接换算成机械臂节省的误差。</p>
+<p>工程上常用平滑和运动预测处理这个问题，我们从视觉皮层寻找另一种处理方向信号的办法。</p></div>
+<figure class="movie"><video controls playsinline muted preload="auto" aria-label="原始 MuJoCo 汤罐动态抓取实验录像" src="抓取_初态10.mp4"></video><figcaption>原始动态抓取实验录像 · 初态 10，目标速度 0.09 m/s，BA 触发重规划。这里只展示任务场景，开头的曲线来自另一组无接触跟踪实验。</figcaption></figure></div>
+<h3>视觉皮层给了我们什么启发？</h3><p class="answer " data-q="视觉皮层给了我们什么启发？">兴奋与抑制群体的相互作用可以短暂放大方向信号，同时让旧活动较快消退。</p>
+<div class="history"><article><b>2009</b><div><h4>放大输入，同时让旧活动很快消退</h4><p>Murphy 与 Miller 提出，兴奋与抑制群体间的强耦合，可以让特定模式的活动短暂增强，同时保持系统稳定。<a href="#ref1">[1]</a></p></div></article>
+<article><b>2024</b><div><h4>灵长类视觉运动皮层提供生理证据</h4><p>Pattadkal 等人在清醒狨猴的视觉运动区 MT 记录到与平衡放大相符的群体动力学。机器人能否获益仍要单独验证。<a href="#ref2">[2]</a></p></div></article>
+<article><b>本研究</b><div><h4>在同一控制器上检验方向响应</h4><p>我们把完整 BA、由它推导的简化递推和常用工程滤波器接入同一套机械臂控制系统。</p></div></article></div>
+<div class="part">机制假设　/　短暂放大与快速消退</div>
+<h3>BA 会选择性地放大什么？</h3><p class="answer " data-q="BA 会选择性地放大什么？">兴奋与抑制活动一升一降时，扰动会短暂增强，因此噪声若引起同样的变化也会被放大。</p>
+<div class="split mechanism">
+<figure class="panel"><div class="figlabel">图 1　两种扰动下的群体活动幅度</div>
+<svg viewBox="0 0 546 235" role="img" aria-label="反向扰动在54毫秒放大到2.27倍，同向扰动衰减到0.35倍。"><g stroke="#d6dfdc" fill="none"><path d="M38 14H518M38 49.4H518M38 84.8H518M38 120.2H518M38 155.6H518M38 191H518"/><path d="M124.4 14V191" stroke="#889b98" stroke-dasharray="3,4"/></g>
+<g class="axis"><text x="9" y="196">0</text><text x="9" y="125">1</text><text x="9" y="54">2</text><text x="36" y="214">0</text><text x="109" y="214">54</text><text x="262" y="214">150</text><text x="466" y="214">300 ms</text></g>
+<polyline points="38.00,120.20 39.60,120.96 41.20,120.91 42.80,120.15 44.40,118.77 46.00,116.88 47.60,114.57 49.20,111.93 50.80,109.06 52.40,106.01 54.00,102.84 55.60,99.60 57.20,96.33 58.80,93.06 60.40,89.81 62.00,86.61 63.60,83.46 65.20,80.38 66.80,77.39 68.40,74.47 70.00,71.66 71.60,68.93 73.20,66.31 74.80,63.79 76.40,61.37 78.00,59.05 79.60,56.84 81.20,54.72 82.80,52.71 84.40,50.80 86.00,48.99 87.60,47.27 89.20,45.65 90.80,44.12 92.40,42.69 94.00,41.34 95.60,40.09 97.20,38.92 98.80,37.83 100.40,36.82 102.00,35.89 103.60,35.05 105.20,34.27 106.80,33.57 108.40,32.94 110.00,32.38 111.60,31.89 113.20,31.46 114.80,31.09 116.40,30.79 118.00,30.55 119.60,30.36 121.20,30.23 122.80,30.15 124.40,30.13 126.00,30.15 127.60,30.22 129.20,30.35 130.80,30.51 132.40,30.72 134.00,30.97 135.60,31.27 137.20,31.60 138.80,31.97 140.40,32.38 142.00,32.82 143.60,33.29 145.20,33.80 146.80,34.34 148.40,34.91 150.00,35.51 151.60,36.13 153.20,36.78 154.80,37.46 156.40,38.16 158.00,38.89 159.60,39.63 161.20,40.40 162.80,41.19 164.40,42.00 166.00,42.82 167.60,43.66 169.20,44.52 170.80,45.40 172.40,46.29 174.00,47.19 175.60,48.11 177.20,49.04 178.80,49.98 180.40,50.93 182.00,51.90 183.60,52.87 185.20,53.85 186.80,54.85 188.40,55.84 190.00,56.85 191.60,57.86 193.20,58.88 194.80,59.91 196.40,60.94 198.00,61.97 199.60,63.01 201.20,64.05 202.80,65.10 204.40,66.15 206.00,67.20 207.60,68.25 209.20,69.30 210.80,70.36 212.40,71.42 214.00,72.47 215.60,73.53 217.20,74.59 218.80,75.64 220.40,76.70 222.00,77.75 223.60,78.80 225.20,79.85 226.80,80.90 228.40,81.95 230.00,82.99 231.60,84.03 233.20,85.07 234.80,86.11 236.40,87.14 238.00,88.16 239.60,89.19 241.20,90.21 242.80,91.22 244.40,92.24 246.00,93.24 247.60,94.24 249.20,95.24 250.80,96.23 252.40,97.22 254.00,98.20 255.60,99.18 257.20,100.15 258.80,101.12 260.40,102.08 262.00,103.03 263.60,103.98 265.20,104.92 266.80,105.86 268.40,106.79 270.00,107.71 271.60,108.63 273.20,109.54 274.80,110.44 276.40,111.34 278.00,112.23 279.60,113.12 281.20,113.99 282.80,114.86 284.40,115.73 286.00,116.59 287.60,117.44 289.20,118.28 290.80,119.12 292.40,119.95 294.00,120.77 295.60,121.59 297.20,122.40 298.80,123.20 300.40,124.00 302.00,124.79 303.60,125.57 305.20,126.35 306.80,127.11 308.40,127.88 310.00,128.63 311.60,129.38 313.20,130.12 314.80,130.85 316.40,131.58 318.00,132.30 319.60,133.01 321.20,133.72 322.80,134.42 324.40,135.11 326.00,135.79 327.60,136.47 329.20,137.14 330.80,137.81 332.40,138.47 334.00,139.12 335.60,139.77 337.20,140.40 338.80,141.04 340.40,141.66 342.00,142.28 343.60,142.89 345.20,143.50 346.80,144.10 348.40,144.69 350.00,145.28 351.60,145.86 353.20,146.43 354.80,147.00 356.40,147.56 358.00,148.12 359.60,148.67 361.20,149.21 362.80,149.75 364.40,150.28 366.00,150.81 367.60,151.33 369.20,151.84 370.80,152.35 372.40,152.86 374.00,153.35 375.60,153.84 377.20,154.33 378.80,154.81 380.40,155.28 382.00,155.75 383.60,156.22 385.20,156.68 386.80,157.13 388.40,157.58 390.00,158.02 391.60,158.46 393.20,158.89 394.80,159.31 396.40,159.74 398.00,160.15 399.60,160.57 401.20,160.97 402.80,161.37 404.40,161.77 406.00,162.16 407.60,162.55 409.20,162.93 410.80,163.31 412.40,163.69 414.00,164.06 415.60,164.42 417.20,164.78 418.80,165.14 420.40,165.49 422.00,165.83 423.60,166.18 425.20,166.52 426.80,166.85 428.40,167.18 430.00,167.51 431.60,167.83 433.20,168.14 434.80,168.46 436.40,168.77 438.00,169.07 439.60,169.38 441.20,169.67 442.80,169.97 444.40,170.26 446.00,170.55 447.60,170.83 449.20,171.11 450.80,171.38 452.40,171.66 454.00,171.93 455.60,172.19 457.20,172.45 458.80,172.71 460.40,172.97 462.00,173.22 463.60,173.47 465.20,173.71 466.80,173.96 468.40,174.19 470.00,174.43 471.60,174.66 473.20,174.89 474.80,175.12 476.40,175.34 478.00,175.56 479.60,175.78 481.20,176.00 482.80,176.21 484.40,176.42 486.00,176.62 487.60,176.83 489.20,177.03 490.80,177.23 492.40,177.42 494.00,177.62 495.60,177.81 497.20,178.00 498.80,178.18 500.40,178.36 502.00,178.54 503.60,178.72 505.20,178.90 506.80,179.07 508.40,179.24 510.00,179.41 511.60,179.58 513.20,179.74 514.80,179.90 516.40,180.06 518.00,180.22" stroke="#00776c" fill="none" stroke-width="3.7"/><polyline points="38.00,120.20 39.60,121.56 41.20,122.89 42.80,124.19 44.40,125.47 46.00,126.72 47.60,127.95 49.20,129.16 50.80,130.35 52.40,131.51 54.00,132.65 55.60,133.76 57.20,134.86 58.80,135.93 60.40,136.99 62.00,138.02 63.60,139.04 65.20,140.03 66.80,141.01 68.40,141.97 70.00,142.90 71.60,143.83 73.20,144.73 74.80,145.61 76.40,146.48 78.00,147.34 79.60,148.17 81.20,148.99 82.80,149.80 84.40,150.59 86.00,151.36 87.60,152.12 89.20,152.86 90.80,153.59 92.40,154.31 94.00,155.01 95.60,155.70 97.20,156.38 98.80,157.04 100.40,157.69 102.00,158.33 103.60,158.95 105.20,159.57 106.80,160.17 108.40,160.76 110.00,161.34 111.60,161.91 113.20,162.46 114.80,163.01 116.40,163.55 118.00,164.07 119.60,164.59 121.20,165.09 122.80,165.59 124.40,166.08 126.00,166.55 127.60,167.02 129.20,167.48 130.80,167.93 132.40,168.37 134.00,168.81 135.60,169.23 137.20,169.65 138.80,170.06 140.40,170.46 142.00,170.85 143.60,171.24 145.20,171.61 146.80,171.99 148.40,172.35 150.00,172.71 151.60,173.06 153.20,173.40 154.80,173.74 156.40,174.07 158.00,174.39 159.60,174.71 161.20,175.02 162.80,175.33 164.40,175.63 166.00,175.92 167.60,176.21 169.20,176.49 170.80,176.77 172.40,177.04 174.00,177.31 175.60,177.57 177.20,177.83 178.80,178.08 180.40,178.33 182.00,178.57 183.60,178.81 185.20,179.04 186.80,179.27 188.40,179.50 190.00,179.72 191.60,179.93 193.20,180.15 194.80,180.35 196.40,180.56 198.00,180.76 199.60,180.95 201.20,181.15 202.80,181.33 204.40,181.52 206.00,181.70 207.60,181.88 209.20,182.05 210.80,182.23 212.40,182.39 214.00,182.56 215.60,182.72 217.20,182.88 218.80,183.03 220.40,183.19 222.00,183.34 223.60,183.48 225.20,183.63 226.80,183.77 228.40,183.91 230.00,184.04 231.60,184.18 233.20,184.31 234.80,184.43 236.40,184.56 238.00,184.68 239.60,184.80 241.20,184.92 242.80,185.04 244.40,185.15 246.00,185.27 247.60,185.38 249.20,185.48 250.80,185.59 252.40,185.69 254.00,185.79 255.60,185.89 257.20,185.99 258.80,186.09 260.40,186.18 262.00,186.27 263.60,186.36 265.20,186.45 266.80,186.54 268.40,186.63 270.00,186.71 271.60,186.79 273.20,186.87 274.80,186.95 276.40,187.03 278.00,187.10 279.60,187.18 281.20,187.25 282.80,187.32 284.40,187.39 286.00,187.46 287.60,187.53 289.20,187.60 290.80,187.66 292.40,187.73 294.00,187.79 295.60,187.85 297.20,187.91 298.80,187.97 300.40,188.03 302.00,188.09 303.60,188.14 305.20,188.20 306.80,188.25 308.40,188.30 310.00,188.35 311.60,188.40 313.20,188.45 314.80,188.50 316.40,188.55 318.00,188.60 319.60,188.64 321.20,188.69 322.80,188.73 324.40,188.78 326.00,188.82 327.60,188.86 329.20,188.90 330.80,188.94 332.40,188.98 334.00,189.02 335.60,189.06 337.20,189.09 338.80,189.13 340.40,189.17 342.00,189.20 343.60,189.24 345.20,189.27 346.80,189.30 348.40,189.34 350.00,189.37 351.60,189.40 353.20,189.43 354.80,189.46 356.40,189.49 358.00,189.52 359.60,189.55 361.20,189.57 362.80,189.60 364.40,189.63 366.00,189.65 367.60,189.68 369.20,189.71 370.80,189.73 372.40,189.75 374.00,189.78 375.60,189.80 377.20,189.83 378.80,189.85 380.40,189.87 382.00,189.89 383.60,189.91 385.20,189.93 386.80,189.95 388.40,189.97 390.00,189.99 391.60,190.01 393.20,190.03 394.80,190.05 396.40,190.07 398.00,190.09 399.60,190.10 401.20,190.12 402.80,190.14 404.40,190.15 406.00,190.17 407.60,190.19 409.20,190.20 410.80,190.22 412.40,190.23 414.00,190.25 415.60,190.26 417.20,190.28 418.80,190.29 420.40,190.30 422.00,190.32 423.60,190.33 425.20,190.34 426.80,190.35 428.40,190.37 430.00,190.38 431.60,190.39 433.20,190.40 434.80,190.41 436.40,190.43 438.00,190.44 439.60,190.45 441.20,190.46 442.80,190.47 444.40,190.48 446.00,190.49 447.60,190.50 449.20,190.51 450.80,190.52 452.40,190.53 454.00,190.54 455.60,190.54 457.20,190.55 458.80,190.56 460.40,190.57 462.00,190.58 463.60,190.59 465.20,190.59 466.80,190.60 468.40,190.61 470.00,190.62 471.60,190.62 473.20,190.63 474.80,190.64 476.40,190.65 478.00,190.65 479.60,190.66 481.20,190.67 482.80,190.67 484.40,190.68 486.00,190.68 487.60,190.69 489.20,190.70 490.80,190.70 492.40,190.71 494.00,190.71 495.60,190.72 497.20,190.72 498.80,190.73 500.40,190.73 502.00,190.74 503.60,190.74 505.20,190.75 506.80,190.75 508.40,190.76 510.00,190.76 511.60,190.77 513.20,190.77 514.80,190.78 516.40,190.78 518.00,190.79" stroke="#bd5527" fill="none" stroke-width="3.7"/>
+<circle cx="124.4" cy="30.1" r="5" fill="#00776c"/><circle cx="124.4" cy="166.1" r="5" fill="#bd5527"/><text x="144" y="25" fill="#00776c" font-size="19" font-weight="700">2.27 ×</text><text x="144" y="161" fill="#ad4c21" font-size="19" font-weight="700">0.35 ×</text></svg>
+<div class="legend light"><span>兴奋、抑制一升一降</span><span>两者同向变化</span></div>
+<figcaption>原时间常数 60 ms 的线性化分析。初始扰动大小相同，后续不再施加扰动。纵轴是内部状态幅度，不能解读为视觉精度提高了 2.27 倍。</figcaption>
+</figure>
+<div><p>神经回路里，兴奋群体推动活动增加，抑制群体限制这种增长。两个群体的活动<strong>一升一降</strong>时，差异会短暂驱动更强的活动。两者<strong>同向变化</strong>时，活动迅速回落。</p>
+<p>单独一个一阶 EMA 没有这两个耦合状态。多状态工程滤波器则可以实现类似的动态响应。</p><p>如果目标方向信号主要激发前一种模式，而背景干扰激发后一种模式，回路就可能突出目标。干扰若也激发第一种模式，同样会被放大。</p>
+<p><b>这给出了机制假设。</b>我们还没有实测相机噪声在两类神经群体中如何分布。</p></div></div>
+<details><summary>为什么系统稳定，响应却可以先增大？</summary><div><p class="answer " data-q="为什么系统稳定，响应却可以先增大？">两个衰减模式最初相互抵消，抵消作用减弱时，合成响应就能先变大再回落。</p>
+<p>在第一方向模的线性工作区，令 E、I 为两个群体相对于基线的方向活动，u 为输入投影。模型每个坐标都满足下式。</p>
+<pre>τ dE/dt =  2.20 E − 3.36 I + u
+τ dI/dt =  3.20 E − 4.36 I + 0.25 u</pre>
+<p>系统特征值为 −1/τ 与 −1.16/τ，自然模式最终都衰减。由于特征向量不正交，某些初始扰动的合成幅度可先增后减，这称为非正规动力学的瞬态放大。工程多状态系统同样可以设计出这种响应。</p>
+<p>以理想方向反转为输入、方向增益相同，慢循环放大 SNA、BA 和强前馈放大 FNA 分别约需 126、76、42 ms 过零。BA 减轻了慢循环的滞后，强前馈仍更快。这里测的是连续模型的过零时间，与第三章使用连续两帧确认的延迟不同。</p>
+</div></details>
+<div class="question"><strong>可检验的预测</strong><h4>如果 BA 能更快摆脱旧方向，机械臂就能跟得更准吗？</h4><p class="answer " data-q="如果 BA 能更快摆脱旧方向，机械臂就能跟得更准吗？">若控制器能及时利用新方向，BA 可能减少反转后的过冲，全程收益还取决于其余时段的误差。</p>
+</div></section><section id="how" class="chapter wrap"><div class="sectionTitle"><span>02</span><div><small>工程化实现 · 从群体活动到速度前馈</small><h2>怎样把 BA 做成机器人能用的模块？</h2><p class="answer chapterAnswer" data-q="怎样把 BA 做成机器人能用的模块？">把神经回路的二维方向响应写成四状态数字滤波器，每帧估计目标位移，送入机械臂的速度前馈支路。</p>
+</div></div>
+<div class="part">2.1　从回路到滤波器</div>
+<h3>为什么 32 个状态可以简化为 4 个？</h3><p class="answer " data-q="为什么 32 个状态可以简化为 4 个？">控制器只读取平面运动，在线性工作区内，每个坐标用两个状态就能保留它需要的方向响应。</p>
+<figure class="panel reduction"><div class="figlabel">图 2　同一组光流证据，两条实现路径</div>
+<div class="routes">
+<div class="route"><div class="rname">完整 BA<small>32 个状态</small></div><div class="stage"><b>16 个方向</b><span>各自更新兴奋和抑制活动</span></div><i>→</i><div class="stage"><b>再投影到 x、y</b><span>把各方向活动合成位移</span></div></div>
+<div class="route fast"><div class="rname">工程版 BA<small>4 个状态</small></div><div class="stage"><b>先投影到 x、y</b><span>取出两轴的运动信息</span></div><i>→</i><div class="stage"><b>两轴分别递推</b><span>每轴更新兴奋和抑制两个量</span></div></div>
+</div><figcaption>两条路径都输出每帧的二维位移估计。完整网络保留 16 个方向各自的活动，工程版只保留它们在两轴上的投影。输出按相同方向增益归一化。</figcaption></figure>
+<h3>四状态滤波器是这次提出的新算法吗？</h3><p class="answer " data-q="四状态滤波器是这次提出的新算法吗？">二阶递推是已有方法，本轮工作把项目已有的推导接入机器人闭环，并检验精度、成本和失效条件。</p>
+<p>原版项目已写出方向响应的二阶传递函数，修订分支又用 60 帧阶跃和 240 帧随机二维运动核对了数字递推。<a href="#ref6">[6]</a> <a href="#ref7">[7]</a> 本轮保留每轴的两个内部状态，便于逐帧更新。两种写法描述同一条线性响应。</p><details><summary>为什么它仍然叫 BA，和普通二阶低通有什么区别？</summary><div><p class="answer " data-q="为什么它仍然叫 BA，和普通二阶低通有什么区别？">工程版沿用 BA 回路决定的两个极点和一个零点，实验中的普通二阶低通只调固有频率和阻尼。</p><p>极点决定旧活动怎么衰减，零点也会改变反转时的响应形状。这里的运动模块直接采用 BA 第一方向谐波的动力学，系数来自神经回路的连接权重，无需用评价轨迹拟合。通用数字滤波器也能实现这种响应。</p>
+<pre>H(s) = (τs + 3.52) / [(τs + 1)(τs + 1.16)]</pre>
+<p>每轴可用两个内部状态递推，也可以消去内部状态，改写成以下二阶差分式。u 是该轴输入，y 是除以方向增益之前的输出。</p>
+<pre>y[t] = a₁ y[t−1] + a₂ y[t−2] + b₀ u[t] + b₁ u[t−1]</pre>
+<p>在原版 τ = 60 ms、每帧 50 ms、20 个中点积分子步下，系数依次约为 0.815204、−0.165405、1.026077、0.036602。用工程版在增益归一化之前反推的系数与修订分支记录的最大绝对差小于 6 × 10⁻¹⁵。主评价使用开发集选出的 72 ms，需重新计算系数。<a href="#ref8">[8]</a></p></div></details>
+<div class="part">2.2　接入视觉伺服</div>
+<h3>方向估计怎样变成机械臂动作？</h3><p class="answer " data-q="方向估计怎样变成机械臂动作？">位置反馈纠正手已经落后的距离，速度前馈根据目标的运动估计让手提前跟上。</p>
+<figure class="panel"><div class="figlabel">图 3　视觉伺服的两条信息支路 <a href="#ref3">[3]</a></div>
+<div class="pipeline"><div class="node end">相机图像<small>20 Hz</small></div><div class="branches"><div class="lane"><div class="node">目标定位</div><i>→</i><div class="node">与手的位置比较</div><i>→</i><div class="node">位置反馈<small>纠正偏差</small></div></div><div class="lane"><div class="node">局部光流<small>16 个方向</small></div><i>→</i><div class="node focus">工程版 BA 或对照<small>估计每帧位移</small></div><i>→</i><div class="node">速度前馈<small>跟随目标</small></div></div></div><div class="node end">动作合成<small>Panda 机械臂</small></div></div>
+<figcaption>简化控制律　动作 = Kₚ × 位置偏差 + Kᵥ × 估计位移。仿真真值用于评分，控制器从图像和自身状态获取信息。位置版 α-β 与 Kalman 改用连续位置观测估计位移，单列比较。</figcaption></figure>
+<h3>速度前馈和 BA 各自贡献了多少？</h3><p class="answer " data-q="速度前馈和 BA 各自贡献了多少？">早期固定控制器时，加入完整 BA 前馈使误差减少 7.47 mm，其中相对指数平滑（EMA）的额外改善为 0.51 mm。</p>
+<p>早期实验使用完整 BA，三组保持相同的位置增益。误差取全程水平距离的均方根（RMSE），越小越好。</p>
+<div class="baseline" role="img" aria-label="无前馈误差 25.53 毫米，EMA 18.57，BA 18.06。">
+<div><span>仅位置反馈</span><i style="--w:91.2%"></i><b>25.53 mm</b></div>
+<div><span>加入 EMA</span><i style="--w:66.3%"></i><b>18.57 mm</b></div>
+<div><span>加入 BA</span><i style="--w:64.5%"></i><b>18.06 mm</b></div></div>
+<p class="caption">早期交叉对照 · 12 个配对初态，微震浮点输入，每秒反转，Kₚ = 1.4，开启前馈时 Kᵥ = 4.2。比较时实际平滑度不同。差值由未舍入数据计算。</p>
+<p class="take">只和关闭前馈的系统比，会把整条速度支路的收益都归给 BA。</p>
+<div class="watchLinks"><a href="#movies" data-video="1">▶　01　速度前馈</a></div><div class="part">2.3　从合成信号到机器人闭环</div>
+<h3>换成工程版 BA，机械臂还跟得一样准吗？</h3><p class="answer " data-q="换成工程版 BA，机械臂还跟得一样准吗？">在 96 条评价视频和 48 对固定参数仿真轨迹中，工程版复现了完整 BA 的方向输出与跟踪精度，差异仅见于浮点数尾数。</p>
+<figure class="panel verify"><div class="figlabel">图 4　同一初态下的水平跟踪误差 · 单位 mm</div>
+<div class="tabs" id="traceTabs" aria-label="选择与工程版 BA 比较的模块"><button aria-pressed="true">对照完整 BA</button><button aria-pressed="false">对照 EMA</button><button aria-pressed="false">对照 Kalman</button></div>
+<div class="traceLayout"><div><svg viewBox="0 0 610 220" role="img" aria-label="工程版 BA 与选定模块在四秒内的水平误差轨迹，纵轴为毫米，竖虚线标记目标反转">
+<path d="M36 30H596 M36 80H596 M36 130H596 M36 180H596" stroke="#dae3e0" fill="none"/>
+<path d="M120 10V180 M260 10V180 M400 10V180 M540 10V180" stroke="#a6bcb1" stroke-dasharray="4 4"/>
+<g class="axis"><text x="3" y="35">30</text><text x="3" y="85">20</text><text x="3" y="135">10</text><text x="13" y="185">0</text><text x="31" y="207">0</text><text x="171" y="207">1</text><text x="311" y="207">2</text><text x="451" y="207">3</text><text x="568" y="207">4 s</text></g>
+<polyline fill="none" stroke="#007568" stroke-width="4.5" stroke-linejoin="round" points="36.00,110.34 43.00,121.64 50.00,120.20 57.00,119.76 64.00,122.66 71.00,123.90 78.00,119.53 85.00,117.02 92.00,120.33 99.00,124.06 106.00,125.17 113.00,148.86 120.00,135.68 127.00,82.05 134.00,56.07 141.00,55.31 148.00,60.69 155.00,72.81 162.00,88.73 169.00,104.21 176.00,112.52 183.00,108.89 190.00,96.82 197.00,93.46 204.00,94.88 211.00,92.94 218.00,91.75 225.00,93.03 232.00,94.11 239.00,99.10 246.00,114.01 253.00,151.92 260.00,107.33 267.00,49.16 274.00,22.99 281.00,33.49 288.00,61.83 295.00,87.12 302.00,97.25 309.00,105.18 316.00,116.53 323.00,126.66 330.00,128.68 337.00,127.21 344.00,125.60 351.00,122.38 358.00,126.09 365.00,125.13 372.00,113.43 379.00,99.33 386.00,85.70 393.00,109.39 400.00,154.32 407.00,100.36 414.00,69.51 421.00,63.23 428.00,66.18 435.00,74.64 442.00,85.49 449.00,96.98 456.00,100.81 463.00,95.65 470.00,85.08 477.00,79.50 484.00,86.67 491.00,89.56 498.00,89.30 505.00,99.21 512.00,110.66 519.00,120.00 526.00,129.36 533.00,164.45 540.00,111.04 547.00,61.38 554.00,40.09 561.00,38.55 568.00,47.57 575.00,63.48 582.00,78.86 589.00,95.58 596.00,112.69"/>
+<polyline id="overlay" fill="none" stroke="#c45a25" stroke-width="2.7" stroke-linejoin="round" stroke-dasharray="6 5" points="36.00,110.34 43.00,121.64 50.00,120.20 57.00,119.76 64.00,122.66 71.00,123.90 78.00,119.53 85.00,117.02 92.00,120.33 99.00,124.06 106.00,125.17 113.00,148.86 120.00,135.68 127.00,82.05 134.00,56.07 141.00,55.31 148.00,60.69 155.00,72.81 162.00,88.73 169.00,104.21 176.00,112.52 183.00,108.89 190.00,96.82 197.00,93.46 204.00,94.88 211.00,92.94 218.00,91.75 225.00,93.03 232.00,94.11 239.00,99.10 246.00,114.01 253.00,151.92 260.00,107.33 267.00,49.16 274.00,22.99 281.00,33.49 288.00,61.83 295.00,87.12 302.00,97.25 309.00,105.18 316.00,116.53 323.00,126.66 330.00,128.68 337.00,127.21 344.00,125.60 351.00,122.38 358.00,126.09 365.00,125.13 372.00,113.43 379.00,99.33 386.00,85.70 393.00,109.39 400.00,154.32 407.00,100.36 414.00,69.51 421.00,63.23 428.00,66.18 435.00,74.64 442.00,85.49 449.00,96.98 456.00,100.81 463.00,95.65 470.00,85.08 477.00,79.50 484.00,86.67 491.00,89.56 498.00,89.30 505.00,99.21 512.00,110.66 519.00,120.00 526.00,129.36 533.00,164.45 540.00,111.04 547.00,61.38 554.00,40.09 561.00,38.55 568.00,47.57 575.00,63.48 582.00,78.86 589.00,95.58 596.00,112.69"/></svg>
+<div class="legend light"><span>工程版 BA</span><span id="otherLabel">完整 BA</span></div></div>
+<div class="traceRead" aria-live="polite"><small>该回合全程 RMSE</small><span>工程版 BA<b>17.367 mm</b></span><span><i id="otherName">完整 BA</i><b id="otherRmse">17.367 mm</b></span><p id="otherText">两条曲线重合，虚线覆盖在实线上。</p></div></div>
+<figcaption>与封面相同的初态 1，固定增益，每秒折返，竖虚线标记反转。曲线截取评分段的前 4 秒，数字按完整 161 帧评分。切换对照可检查差异，这一回合只作示例，组均结果见第三章。</figcaption></figure>
+<div class="watchLinks"><a href="#movies" data-video="2">▶　02　回路简化</a></div><div class="stats"><div><strong>31,296</strong><span>有效视频帧</span><small>96 条评价视频，最大方向输出差异低于 10⁻¹⁴ 像素/帧。</small></div><div><strong>48 <small>对</small></strong><span>闭环轨迹复验</span><small>两种时间常数、两种运动，回合 RMSE 最大差异低于 10⁻⁹ mm。</small></div><div><strong>38 <small>倍</small></strong><span>本机方向处理加速</span><small>16 通道单帧中位时间由 331.63 降至 8.73 μs。</small></div></div>
+<p class="take"><strong>可以简化的是二维运动读出。</strong>要研究各方向神经元如何发放脉冲，或输入突然消失后整流如何影响输出，仍需保留更多通道信息。</p>
+<details><summary>简化版快多少，什么时候会失准？</summary><div><p class="answer " data-q="简化版快多少，什么时候会失准？">本机方向处理约快 38 倍，但连续丢失输入时，完整回路的整流会使两者出现微小差异。</p>
+<p>预计算与原网络每帧 20 次中点积分一致的矩阵后，只需在每帧递推一次。这个结果限于当前余弦连接及其方向投影。</p>
+<p>从折返起把方向证据清零 8 帧，完整回路的整流开始产生差异。随后 12 帧平均位移 RMSE 为 0.38716 和 0.38726 像素/帧，收益很小。这是对输入的干预，未模拟相机重新发现被遮挡目标。</p>
+<div class="scroll"><table class="num"><thead><tr><th scope="col">模块</th><th scope="col">动态状态数</th><th scope="col">每帧中位耗时 μs</th><th scope="col">四分位区间 μs</th></tr></thead><tbody><tr><th scope="row">EMA</th><td>2</td><td>2.83</td><td>2.78 – 3.84</td></tr><tr><th scope="row">位置 α-β</th><td>4</td><td>3.50</td><td>2.92 – 4.19</td></tr><tr><th scope="row">位置 Kalman</th><td>7</td><td>3.74</td><td>3.18 – 4.45</td></tr><tr><th scope="row">α-β</th><td>4</td><td>4.68</td><td>4.52 – 5.05</td></tr><tr><th scope="row">Kalman</th><td>7</td><td>4.79</td><td>4.64 – 5.07</td></tr><tr><th scope="row">二阶低通</th><td>4</td><td>8.64</td><td>6.94 – 9.47</td></tr><tr><th scope="row">工程版 BA</th><td>4</td><td>8.73</td><td>8.56 – 9.12</td></tr><tr><th scope="row">One Euro</th><td>6</td><td>15.58</td><td>14.53 – 18.66</td></tr><tr class="ba"><th scope="row">BA</th><td>32</td><td>331.63</td><td>324.81 – 406.29</td></tr><tr><th scope="row">BA · 分解连接</th><td>32</td><td>510.98</td><td>487.91 – 556.57</td></tr></tbody></table></div>
+<p>Apple arm64，Python 3.12、NumPy，9 批各 200 帧，仅计方向处理或位置估计。完整 BA 在 8、16、32、64、128 通道时分别约为 364、332、427、471、564 μs。16 通道的 512 个连接权重由少量结构参数生成。完整 BA 也只占 50 ms 采样间隔的约 0.66%，本实验没有测整机能耗。</p></div></details>
+<details><summary>低精度读出能从信号放大获益吗？</summary><div><p class="answer " data-q="低精度读出能从信号放大获益吗？">弱信号在四位量化前先放大可以减少读出误差，EMA 和二阶低通也有相近收益。</p>
+<p>把方向证据缩至 25%，放大后通过固定量程的四位量化器，再恢复标度。比较稳定段的位移估计误差，单位为像素/帧。</p>
+<div class="scroll"><table class="num"><thead><tr><th>模型</th><th>单位增益</th><th>约 3.03 倍增益</th></tr></thead><tbody><tr class="ba"><th>BA</th><td>0.361</td><td>0.223</td></tr><tr><th>EMA</th><td>0.361</td><td>0.224</td></tr><tr><th>二阶低通</th><td>0.361</td><td>0.223</td></tr></tbody></table></div>
+<p>在每通道两个神经元的有限计数模拟中，BA 误差也从 1.426 降至 0.551，EMA 从 1.389 降至 0.519。先放大可以减轻读出损失，普通滤波器也能利用这个办法。缩放的是输入证据，未改变相机曝光，未匹配能耗。</p>
+</div></details>
+<p class="caption">这里的加速只计本机方向处理耗时。固定参数的 48 对轨迹由 2 种时间常数 × 2 类轨迹 × 12 个初态组成。另有 12 对匹配平滑度的轨迹单独记录，均可在附录下载。</p></section><section id="when" class="chapter wrap"><div class="sectionTitle"><span>03</span><div><small>适用性研究 · 找出控制系统中最需要改善的环节</small><h2>什么任务、什么控制器值得试 BA？</h2><p class="answer chapterAnswer" data-q="什么任务、什么控制器值得试 BA？">优先考虑换向后马上要跟准的连续跟踪任务，尤其是能逐帧使用速度前馈、现有平滑器又让手转向偏晚的控制器。</p></div></div>
+<div class="decision whyBA" id="decision">
+<article><b>任务</b><div><h4>什么时候值得抢这半秒？</h4><p class="answer" data-q="什么时候值得抢这半秒？">当目标常常折返，而且换向后的偏差直接计入任务得分时，转向更及时才有机会改善最终表现。</p>
+<p>已验证的例子是机械臂跟随往返运动的汤罐，整段轨迹都要跟准。限时拦截只在指定窗口计分。<a href="#intercept">触盘实验</a>显示，少几毫米偏差能否多命中一次，还取决于当时离盘边有多远。</p></div></article>
+<article><b>控制器</b><div><h4>什么样的控制器能用上 BA？</h4><p class="answer" data-q="什么样的控制器能用上 BA？">能把最新位移估计直接加到下一步动作的视觉伺服控制器，最有机会利用 BA 短暂的换向优势。</p>
+<p>在本项目里，位置反馈纠偏，速度前馈每 50 ms 更新一次。如果速度信号半秒才读一次，或只用来触发重规划，早期差异可能来不及影响手的位置。</p></div></article>
+<article><b>现有方法</b><div><h4>为什么不直接把所有滤波器换成 BA？</h4><p class="answer" data-q="为什么不直接把所有滤波器换成 BA？">BA 能缓解某些平滑器保留旧方向过久的问题，但本次预测型估计器在换向段和其余时间都更准。</p>
+<p>已有 EMA 或 One Euro，可试用工程版 BA。若能自由选型，先验证同光流 Kalman 和 α-β。它们每帧根据运动模型预测，再用观测修正。实验比较了完整方案，未单独隔离预测步骤的因果作用。</p></div></article></div>
+<p class="take"><strong>判断顺序</strong>　先查跟踪误差是不是集中在换向后，再查控制器多久用一次速度，最后在相同平滑度要求下比较现有方法。仅凭目标移动很快或经常掉头，选不出 BA。</p><div class="watchLinks"><a href="#movies" data-video="3">▶　03　BA 与 EMA</a><a href="#movies" data-video="4">▶　04　BA 与 Kalman</a><a href="#movies" data-video="5">▶　05　2 Hz 与 20 Hz</a></div><div class="part">3.1　任务在哪段时间最需要精度？</div><h3>为什么同样是跟踪，任务评分会改变选择？</h3><p class="answer" data-q="为什么同样是跟踪，任务评分会改变选择？">匹配平滑度后，BA 在反转后半秒比 EMA 更准，其余时间却更差，所以两段的相对重要性会改变排名。</p>
+<p>Panda 机械臂开爪跟随目标，保持 10 cm 水平偏移。将每个回合按反转后 10 帧和其余时间分开，在每秒折返、20 Hz 前馈、组均 jerk 接近 21.5 m/s³ 的条件下比较 12 个配对初态。jerk 衡量末端加速度的变化剧烈程度。</p><figure class="panel"><div class="figlabel">图 5　换成 BA，手的跟踪误差减少了多少？</div><p class="answer " data-q="换成 BA，手的跟踪误差减少了多少？">匹配平滑度后，相比 EMA，BA 在反转后半秒少了 1.29 mm 误差，其余时间却多了 0.84 mm。</p>
+<div class="phase"><span>被替换的模块</span><span>反转后半秒</span><span>其余时间</span><b>EMA</b><div class="segment win"><div><i style="width:32.2368%"></i></div><b>+1.29</b></div><div class="segment lose"><div><i style="width:20.9847%"></i></div><b>-0.84</b></div><b>One Euro</b><div class="segment win"><div><i style="width:17.1509%"></i></div><b>+0.69</b></div><div class="segment lose"><div><i style="width:16.6889%"></i></div><b>-0.67</b></div><b>二阶低通</b><div class="segment win"><div><i style="width:8.3157%"></i></div><b>+0.33</b></div><div class="segment win"><div><i style="width:48.9319%"></i></div><b>+1.96</b></div><b>α-β</b><div class="segment lose"><div><i style="width:5.9341%"></i></div><b>-0.24</b></div><div class="segment lose"><div><i style="width:18.7505%"></i></div><b>-0.75</b></div><b>Kalman</b><div class="segment lose"><div><i style="width:17.1098%"></i></div><b>-0.68</b></div><div class="segment lose"><div><i style="width:46.0836%"></i></div><b>-1.84</b></div></div>
+<div class="legend light"><span>向右 · BA 更准</span><span>向左 · BA 更差</span></div>
+<figcaption>最新每秒折返、匹配平滑度组。横向刻度从 −2 到 +2 mm，中央为零。分别对每个初态的 81 个换向帧和 80 个其余帧计算 RMSE，再对各初态的配对差取平均。分段 RMSE 不能直接相加。可用附录中匹配后逐回合表的 turn、other 列分别开平方复算。</figcaption></figure>
+<p>与 EMA、One Euro 比，BA 赢在换向段。与本轮二阶低通比，BA 两段都赢，较大的改善出现在其余时间。与 Kalman、α-β 比，BA 两段都落后。这五组分段结果在全部 12 个初态上方向一致。</p>
+<figure class="panel weightBox" id="weightBox"><div class="figlabel">交互分析　/　同样的动作，只改变任务评分</div><h4>如果只给换向后的准确性加分，谁会受益？</h4><p class="answer" data-q="如果只给换向后的准确性加分，谁会受益？">相对 EMA 和 One Euro，换向越重要，BA 越有利，但即使只评换向段，BA 也没有超过 Kalman 和 α-β。</p>
+<div class="tabs" id="weightTabs"><button aria-pressed="true">匹配平滑度</button><button aria-pressed="false">固定控制增益</button></div>
+<div class="weightTitle"><label for="weight">反转后半秒的评分权重</label><output id="weightNum" for="weight">50%</output></div>
+<input type="range" id="weight" min="0" max="100" value="50" step="1">
+<div class="labels"><button data-weight="0">只看其余时间</button><button data-weight="50">两段各半</button><button data-weight="100">只看换向</button></div>
+<div class="weightRows" id="weightRows"></div>
+<div class="legend light"><span>向右 · BA 误差更小</span><span>向左 · 对照误差更小</span></div>
+<p class="comment" id="weightText" aria-live="polite"></p>
+<figcaption>对照减工程版 BA 的加权均方误差，单位 mm²。先按初态计算两段的均方误差差值，再按滑块权重加权并取 12 个初态的平均值。全程逐帧等权对应 81/161 ≈ 50.3%。仅重新评分已记录轨迹，机械臂动作不变。</figcaption></figure>
+<details><summary>图中的分界点能作为选型标准吗？</summary><div><p class="answer" data-q="图中的分界点能作为选型标准吗？">分界点只描述这批轨迹在不同评分规则下的排名，不能直接当成反转频率阈值或新任务的保证。</p>
+<p>令 w 为换向段评分权重，差值为对照的均方误差减 BA 的均方误差。相同平滑度下，EMA 的组均差为 w × 52.92 − (1 − w) × 18.09 mm²，约在 25.5% 持平，单初态交点约为 23%–30%。One Euro 的组均交点约为 34.3%，单初态约为 27%–41%。</p>
+<p>只把控制增益固定到 Kₚ = 1.4、Kᵥ = 4.2，BA 相对 EMA 在两段的平均误差都更低，同时动作更剧烈。可见交点依赖标定和约束。重评分属于事后分析，原实验没有按交点设计新工况。</p></div></details>
+<div class="part">3.2　控制器有没有及时用上新方向？</div><h3>控制频率越高，就越该用 BA 吗？</h3><p class="answer" data-q="控制频率越高，就越该用 BA 吗？">本次微震脉冲实验支持更频繁地读取速度能保留 BA 相对二阶低通的收益，代价是手的动作更剧烈。</p>
+<p>这组早期实验使用完整 BA。相机、位置反馈和高层动作始终保持 20 Hz，只改变速度前馈多久读取一次新值。2 Hz 时一次读取隔 500 ms，正好覆盖整个换向窗口。20 Hz 时这段时间可更新 10 次。</p><div class="pair evidence"><article><small>读取频率　/　对照为同增益二阶低通</small><h4>更频繁地读取速度有用吗？</h4><p class="answer " data-q="更频繁地读取速度有用吗？">微震脉冲条件下，前馈读取从 2 Hz 增至 20 Hz 后，BA 相对二阶低通的全程误差优势增加了 0.74 mm。</p>
+<div class="shift"><span>2 Hz<b>−0.03</b></span><em>→</em><span>20 Hz<b>+0.71</b></span></div>
+<p>微震、有限脉冲读出下，仅改变前馈读取频率。反转后半秒 BA 分别少 1.01 和 1.98 mm 误差。优势增量的配对 95% 区间为 [0.39, 1.16] mm。同时 BA 的 jerk 从 18.39 升至 26.27 m/s³。干净浮点条件下相对优势的变化不明确。</p></article>
+<article><small>折返密度　/　公共控制参数</small><h4>能按折返频率设定切换阈值吗？</h4><p class="answer " data-q="能按折返频率设定切换阈值吗？">相对不同对手的误差差距变化方向不同，且目标行程也随折返密度改变，无法给出通用阈值。</p>
+<div class="shift"><span>稀疏 → 密集<small>对 EMA</small><b>+0.40 → +0.66</b></span><span>稀疏 → 密集<small>对 FNA</small><b>−0.88 → −1.35</b></span></div>
+<p>公共控制参数下，从稀疏折返改为密集折返，BA 相对 EMA 多领先 0.26 mm，相对 FNA 多落后 0.47 mm。</p></article></div>
+<p class="caption">两图数字均为对照减 BA 的全程 RMSE，单位 mm。正值表示 BA 更准。前者 10 个配对初态，视觉、位置反馈和高层动作始终为 20 Hz。后者 12 个配对初态，BA 为原版 60 ms。</p>
+<div class="watchLinks"><a href="#movies" data-video="5">▶　05　2 Hz 与 20 Hz</a><a href="#movies" data-video="10">▶　10　低频读取</a><a href="#movies" data-video="11">▶　11　高频读取</a></div><h3>反转越频繁，BA 越占优吗？</h3><p class="answer " data-q="反转越频繁，BA 越占优吗？">在所测非周期轨迹上，折返更密时 BA 扩大了对 EMA 的领先，也扩大了对 FNA 的落后。</p>
+<details><summary>能否根据“反转后半秒占多大比例”预测新轨迹的差距？</summary><div><p class="answer " data-q="能否根据“反转后半秒占多大比例”预测新轨迹的差距？">按换向时长加权能更准地估计误差差距，但没有提高判断谁领先的准确率。</p>
+<p>将反转后 10 帧算作换向段，其余算作常规段。记 p 为换向段帧占比，Δ 为对照减 BA 的均方误差。按帧分解的是 MSE，开根号后的 RMSE 不能直接这样相加。</p>
+<pre>Δ全程 = p × Δ换向段 + (1 − p) × Δ常规段</pre>
+<p>在同一条轨迹上，这是恒等式。用旧轨迹的分段差值和新轨迹的计划占比去预测，才是可检验的假设。事前锁定预测后，运行两套控制参数、三类非周期轨迹、四种模型、12 个初态，共 288 回合。</p>
+<p>与直接沿用旧差距相比，18 项组均比较的平均绝对预测误差从 8.61 降到 3.73 mm²。对谁领先的判断，两种方法都是 18/18。预设要求两项均改善，<b>未通过</b>。初态与原实验有重合，结果只支持估计差距大小的新轨迹检验。</p></div></details>
+<div class="watchLinks"><a href="#movies" data-video="7">▶　07　BA 与强前馈</a><a href="#movies" data-video="6">▶　06　变速与 Kalman</a><a href="#movies" data-video="12">▶　12　变速与 EMA</a></div><div class="part">3.3　有相同动作约束时，换谁最划算？</div><h3>为什么既要固定控制参数，又要匹配动作平滑度？</h3><p class="answer " data-q="为什么既要固定控制参数，又要匹配动作平滑度？">固定参数检验直接换模块的效果，匹配平滑度则检验在相近动作约束下谁跟得更准。</p>
+<div class="pair"><article><h4>现有控制器能直接换模块吗？</h4><p class="answer cardAnswer" data-q="现有控制器能直接换模块吗？">固定增益、每秒折返时，用 BA 替换 EMA 能把误差降低 0.77 mm，代价是动作更剧烈。</p></article><article><h4>允许重新调参，谁能在相同约束下跟得更准？</h4><p class="answer cardAnswer" data-q="允许重新调参，谁能在相同约束下跟得更准？">保持位置增益不变、调节前馈增益以匹配平滑度后，Kalman 在同光流组中跟踪误差最低。</p></article></div>
+<div class="panel" id="comparison"><div class="figlabel">表 1　同光流输入 · 12 个配对初态 · 按跟踪误差升序</div>
+<div class="tabs" id="compareTabs"><button aria-pressed="true">固定参数 · 每秒反转</button><button aria-pressed="false">匹配平滑度 · 每秒反转</button><button aria-pressed="false">固定参数 · 变速折返</button></div>
+<p id="condition" class="caption">目标以 0.14 m/s 往返，Kₚ = 1.4，Kᵥ = 4.2。视觉和前馈均每秒更新 20 次。</p>
+<div id="compare"><div class="scroll"><table class="rank num"><thead><tr><th scope="col">模型</th><th scope="col">跟踪误差 mm</th><th scope="col">相对 BA 差值</th><th scope="col">jerk</th><th scope="col">Kᵥ</th></tr></thead><tbody><tr><th scope="row">Kalman</th><td><div class="bar KF"><i style="width:81.3808%"></i><b>16.276</b></div></td><td><span class="minus">-1.502</span></td><td>18.41</td><td>4.200</td></tr><tr><th scope="row">α-β</th><td><div class="bar AB"><i style="width:85.7331%"></i><b>17.147</b></div></td><td><span class="minus">-0.631</span></td><td>18.81</td><td>4.200</td></tr><tr><th scope="row">二阶低通</th><td><div class="bar IIR2"><i style="width:88.3500%"></i><b>17.670</b></div></td><td><span class="minus">-0.108</span></td><td>20.59</td><td>4.200</td></tr><tr class="ba"><th scope="row">完整 BA</th><td><div class="bar BA"><i style="width:88.8899%"></i><b>17.778</b></div></td><td>—</td><td>19.10</td><td>4.200</td></tr><tr><th scope="row">工程版 BA</th><td><div class="bar Linear"><i style="width:88.8899%"></i><b>17.778</b></div></td><td>—</td><td>19.10</td><td>4.200</td></tr><tr><th scope="row">One Euro</th><td><div class="bar Euro"><i style="width:91.3558%"></i><b>18.271</b></div></td><td><span class="plus">+0.493</span></td><td>18.05</td><td>4.200</td></tr><tr><th scope="row">EMA</th><td><div class="bar EMA"><i style="width:92.7402%"></i><b>18.548</b></div></td><td><span class="plus">+0.770</span></td><td>17.90</td><td>4.200</td></tr></tbody></table></div></div>
+<figcaption><span class="desktopLegend">条长表示水平 RMSE，起点为零。</span>差值 = 该模型误差 − BA 误差，正值表示换用 BA 更准。jerk 是末端加速度变化率的均方根，单位 m/s³，越低越平滑。完整 BA 与工程版 BA 的时间常数均为 72 ms。</figcaption>
+<p id="verdict" class="comment" aria-live="polite">BA 比 EMA 准 0.77 mm，比 One Euro 准 0.49 mm，动作也更剧烈。Kalman 比 BA 准 1.50 mm，配对 95% 区间为 [1.47, 1.54] mm，动作更平稳。</p>
+<details><summary>如果已有可靠的位置观测，直接估计速度会怎样？</summary><div><p class="answer " data-q="如果已有可靠的位置观测，直接估计速度会怎样？">位置估计器在固定参数下能取得更小的误差，但动作更剧烈，比较时还要考虑输入信息的差别。</p><div id="pos"><div class="scroll"><table class="rank num"><thead><tr><th scope="col">模型</th><th scope="col">跟踪误差 mm</th><th scope="col">相对 BA 差值</th><th scope="col">jerk</th><th scope="col">Kᵥ</th></tr></thead><tbody><tr><th scope="row">位置 α-β</th><td><div class="bar ABpos"><i style="width:68.2732%"></i><b>13.655</b></div></td><td><span class="minus">-4.123</span></td><td>25.58</td><td>4.200</td></tr><tr><th scope="row">位置 Kalman</th><td><div class="bar KFpos"><i style="width:71.4337%"></i><b>14.287</b></div></td><td><span class="minus">-3.491</span></td><td>24.21</td><td>4.200</td></tr></tbody></table></div></div><p>这两行随上方条件切换。位置组使用带噪目标位置，按开发轨迹的位移误差选参。它与光流组的观测和选参目标均不同。固定增益、每秒反转时，位置 α-β 的误差只有 13.65 mm，但 jerk 达 25.58 m/s³，超过早期 25 的上限。</p></div></details></div>
+<p class="take">匹配动作平滑度后，12 个初态上都出现了相同的精度排序，<strong>Kalman 优于 BA，BA 优于 EMA</strong>。</p>
+<p>完整 BA 与工程版 BA 使用相同时间参数，误差一致到数值精度。与 EMA 比，工程版 BA 少 0.54 mm，配对 95% 区间约 [0.51, 0.56] mm。与 Kalman 比则多 1.03 mm，区间约 [0.93, 1.13] mm。若任务容差远大于这点差异，需要另测它是否影响任务完成率。</p><details><summary>旧版的 28 次领先，为什么不能直接用来推荐 BA？</summary><div><p class="answer " data-q="旧版的 28 次领先，为什么不能直接用来推荐 BA？">旧版各用各的控制增益，共享增益后强前馈（FNA）在六套参数下都更准，其中四套超过平滑度上限。</p>
+<p>早期版本在每秒反转、前馈 20 Hz、组均 jerk 上限 25 m/s³ 下，为各模型分别选了控制参数。BA 组合在 28 个初态上都排第一。该工况来自探索性补测，4 个初态存在位置拒绝异常，剔除后其余 24 个初态排名不变。从原 28 个初态中抽取 12 个重新交叉运行 408 回合，原配的 60 回合复现误差低于 10⁻⁶ mm。</p>
+<p><b>先读带框的原配单元格，再沿同一列读。</b>每格为平均跟踪 RMSE（mm）。星号表示该组合的组均 jerk 超出 25 m/s³。橙色标出列内最低误差。</p>
+<div class="scroll"><table class="num matrix"><thead><tr><th scope="col">感知模型</th><th scope="col">BA 参数</th><th scope="col">EMA 参数</th><th scope="col">FNA 参数</th><th scope="col">IIR2 参数</th><th scope="col">SNA 参数</th><th scope="col">公共参数</th></tr></thead><tbody><tr class="ba"><th scope="row">BA</th><td><span class="own">16.77</span></td><td><span class="">16.40</span></td><td><span class="">18.85</span></td><td><span class="">16.99</span></td><td><span class="">15.69 *</span></td><td><span class="">18.06</span></td></tr><tr><th scope="row">EMA</th><td><span class="">17.38</span></td><td><span class="own">16.95</span></td><td><span class="">19.29</span></td><td><span class="">17.53</span></td><td><span class="">16.10</span></td><td><span class="">18.57</span></td></tr><tr><th scope="row">FNA</th><td><span class="low">15.46 *</span></td><td><span class="low">15.12 *</span></td><td><span class="own">18.10</span></td><td><span class="low">15.86 *</span></td><td><span class="low">14.22 *</span></td><td><span class="low">17.12</span></td></tr><tr><th scope="row">IIR2</th><td><span class="">18.13</span></td><td><span class="">17.76</span></td><td><span class="">19.54</span></td><td><span class="own">18.12</span></td><td><span class="">17.38</span></td><td><span class="">18.95</span></td></tr><tr><th scope="row">SNA</th><td><span class="">19.44</span></td><td><span class="">18.91</span></td><td><span class="">20.59</span></td><td><span class="">19.31</span></td><td><span class="own">18.11</span></td><td><span class="">20.16</span></td></tr></tbody></table></div>
+<p>原配下 BA 为 16.77 mm，FNA 为 18.10 mm。共享任一列参数后，FNA 都更准，其中四列超过平滑度上限。在都合规的公共参数列，BA 为 18.06 mm，FNA 为 17.12 mm，两者 jerk 分别为 19.89 和 23.23 m/s³。六列复用相同初态。移除位置更新拒绝过多的两个初态后，方向不变。</p>
+<p>因此旧结果支持一套具体的模型与控制器组合。换用共享增益后，旧版“BA 在反转窗口外胜过 FNA”的解释也没有复现。最新工程对照未重跑 FNA，不能把不同轮次拼成一张总排名。</p></div></details>
+<details><summary>两轮都匹配平滑度，为什么 EMA 和 BA 的排名互换了？</summary><div><p class="answer " data-q="两轮都匹配平滑度，为什么 EMA 和 BA 的排名互换了？">两轮同时改变了时间参数、位置增益和标定方法，现有数据无法把排名翻转归因于某一项。</p>
+<div class="scroll"><table class="num"><thead><tr><th>每秒反转 · 组均目标 21.5</th><th>BA</th><th>EMA</th><th>FNA</th><th>Kalman</th></tr></thead><tbody><tr><th>早期 · Kₚ = 1.44</th><td>16.156</td><td>16.057</td><td>17.017</td><td>—</td></tr><tr><th>最新 · Kₚ = 1.40</th><td>16.161</td><td>16.697</td><td>—</td><td>15.130</td></tr></tbody></table></div>
+<p>表内为水平 RMSE（mm）。早期 48 回合沿用原方向参数，四组均达标。最新 108 回合按共同稳定段误差上限重选时间参数，BA 从 60 ms 变成 72 ms，标定样本与插值设置也有调整。两轮同时改变了几项条件，无法把排名翻转归给其中一项。两轮都提示，应先确定任务容差，再判断亚毫米差距值不值得换模块。</p></div></details>
+<div class="part">补充解释　/　将视觉判断和闭环表现分开</div><h4>为什么更早看出反转，手却未必跟得更准？</h4><p class="answer " data-q="为什么更早看出反转，手却未必跟得更准？">即使固定控制器，反转检测也只衡量何时判对方向，跟踪精度还取决于每帧估计的位移大小。</p><p>视觉回放中，BA 平均比 Kalman 早约 2 ms 确认反转。固定同一控制器后，Kalman 的手部跟踪误差却更小。闭环中相机看到的图像还可能随动作改变。现有比较没有单独证明预测步骤造成了领先。</p>
+<h3>调好普通滤波器后，BA 还能更快确认反转吗？</h3><p class="answer " data-q="调好普通滤波器后，BA 还能更快确认反转吗？">严格限制稳定段误差时，BA 比 EMA 早约 8 ms 确认反转，放宽限制后 EMA 反而早约 3 ms。</p><p>在开发集给各方法设定共同的稳定段误差上限，选出能最快确认换向的参数，再用 12 个评价初态测试。切换误差上限，可以看到模型排名怎样改变。</p>
+<div class="panel"><div class="figlabel">表 2　共同光流输入 · 稳定段误差上限</div>
+<div class="tabs" id="visTabs"><button aria-pressed="true">0.1660 像素/帧</button><button aria-pressed="false">0.1897 像素/帧</button></div>
+<div id="vision"><div class="scroll"><table class="num"><thead><tr><th scope="col">光流处理模块</th><th scope="col">确认延迟 ms</th><th scope="col">稳定段误差 px/帧</th><th scope="col">稳定段误向率</th></tr></thead><tbody><tr><th scope="row">α-β</th><td>109.55</td><td>0.16455</td><td>1.84%</td></tr><tr><th scope="row">二阶低通</th><td>111.81</td><td>0.16488</td><td>0.84%</td></tr><tr class="ba"><th scope="row">完整 BA</th><td>113.02</td><td>0.16496</td><td>0.92%</td></tr><tr><th scope="row">工程版 BA</th><td>113.02</td><td>0.16496</td><td>0.92%</td></tr><tr><th scope="row">Kalman</th><td>115.10</td><td>0.16411</td><td>1.11%</td></tr><tr><th scope="row">One Euro</th><td>119.79</td><td>0.16525</td><td>1.10%</td></tr><tr><th scope="row">EMA</th><td>121.35</td><td>0.16473</td><td>1.03%</td></tr></tbody></table></div></div><p id="visionNote" class="comment" aria-live="polite">α-β 比 BA 早 3.47 ms 确认反转，稳定段误向率却高出 0.92 个百分点。BA 与二阶低通的平均延迟差异不明确。</p>
+<figcaption>连续两帧方向正确才确认反转。单次事件的时间分辨率为 50 ms，汇总均值可相差数毫秒。零输出也计作方向未判对。</figcaption></div>
+<details><summary>为什么要比较这几类方法？</summary><div><p class="answer " data-q="为什么要比较这几类方法？">用固定平滑、自适应平滑和状态预测作对照，可以检验 BA 相对不同工程方案的增益。</p>
+<dl class="defs"><dt>EMA 与 IIR2</dt><dd>EMA 用固定权重平滑新旧估计。二阶低通 IIR2 可以分别调整固有频率和阻尼。</dd><dt>One Euro</dt><dd>根据输入变化速度调节平滑强度。这里用二维位移变化率的模长设定共同截止频率。<a href="#ref4">[4]</a></dd><dt>α-β 与 Kalman</dt><dd>先按运动状态预测，再用实际观测与预测的差修正。α-β 用固定增益，Kalman 根据协方差更新增益。<a href="#ref5">[5]</a></dd><dt>SNA 与 FNA</dt><dd>慢循环与强前馈是机制对照。在本实现的归一化浮点方向读出下，若将有效衰减速度配平，它们可与 EMA 实现同样的方向输出。有限脉冲读出不保证这种等价。</dd></dl></div></details>
+<div class="part">3.4　回到最初的抓取问题</div>
+<h3>手少冲出 0.65 mm，最后多抓住了几次？</h3><p class="answer " data-q="手少冲出 0.65 mm，最后多抓住了几次？">两组都成功了 9 次（各试 20 次），首次闭合时也没有测到 BA 的明确对位优势。</p>
+<p>早期先用 BA 检出的反转触发抓取策略重新规划。两档速度合计，BA 触发和固定预取各完成 23/40。再让速度信号直接修正动作，观察干净高速条件下 BA 与二阶低通的 20 对抓取试验。</p>
+<figure class="panel"><div class="figlabel">图 6　以目标反转为零点 · 沿时间看误差发生在哪里</div>
+<div class="timeline"><article><small>起始 3 帧</small><h4>3.79 对 4.81 mm</h4><p>录像回放中，BA 估计单帧位移的误差更低。</p></article><article><small>150–450 ms</small><h4>1.68 对 1.66 mm</h4><p>相同指标，双方差距已很小。</p></article><article><small>约 1 秒</small><h4>975 对 950 ms</h4><p>首次闭合指令的中位时刻。此时水平对位距离差为 −0.17 mm，区间跨零。</p></article><article><small>任务结束</small><h4>9/20 对 9/20</h4><p>双方共同成功 5 次，各有 4 次独自成功。</p></article></div>
+<figcaption>每组先列 BA，再列二阶低通。前两段为视觉回放，最后两段为闭环指标，节点间距不代表时长。闭环中沿旧方向的过冲平均减少 0.645 mm，配对 95% 区间 [0.133, 1.194] mm。闭合时水平距离差区间 [−0.69, 0.34] mm。</figcaption></figure>
+<p class="take">抓取要求夹爪在闭合附近对准目标。已有证据显示改善出现得早，闭合时没有测到明确的对位优势。相同的成功次数也不足以判定两种方法等效。</p>
+<div class="watchLinks"><a href="#movies" data-video="8">▶　08　抓取初态 11</a><a href="#movies" data-video="9">▶　09　抓取初态 14</a></div><h3>能把这条结论推广到所有抓取任务吗？</h3><p class="answer" data-q="能把这条结论推广到所有抓取任务吗？">目前只知道这套策略下的过冲改善没有提高成功次数，若闭合更靠近反转时刻，仍需另做实验。</p>
+<p>如果早期纠偏等不到夹爪闭合就消失了，能否把任务改成换向后立即得分？我们为此在同一台机械臂上增加了限时触碰实验。</p>
+<div class="part" id="intercept" style="scroll-margin-top:100px">3.5　把任务改成换向后限时触碰</div>
+<h3>把得分时刻提前，BA 能多命中几次？</h3>
+<p class="answer" data-q="把得分时刻提前，BA 能多命中几次？">固定控制增益时，工程版 BA 在 180 次拦截中命中 94 次，超过 EMA 的 82 次，低于 Kalman 的 109 次和 α-β 的 100 次。</p>
+<p>换向后只给一次下探机会。机械臂根据汤罐的图像追踪同一载台上的触盘，球形探头要从上方触到盘面。四种方法沿用原光流前端和滤波参数，位置和速度增益固定为 1.4 和 4.2，每秒更新 20 次。控制器按统一时钟下探，不接收目标位置真值。</p>
+<figure class="panel">
+<div class="figlabel">图 7　移动触盘 · 同一初态下的四种运动估计</div>
+<video id="touchFilm" style="width:100%;display:block;border-radius:12px;aspect-ratio:16/9;background:#0c222b" controls playsinline muted preload="metadata" aria-label="短时拦截四模型物理接触同步慢放" src="短时拦截_同初态四模型.mp4"></video>
+<figcaption>选取初态 6 的四个下探时刻，以十分之一速度重放。最后一段 BA 正面接触 4 ms，未达到 6 ms 要求。每段结束定格。探头和触盘在控制相机中透明，在演示画面中着色。16 条回放逐步核对三维坐标，每一条都与原记录一致。</figcaption>
+</figure>
+<div class="panel"><div class="figlabel">表 3　每个时间窗的 36 次尝试中，有几次正面命中？</div>
+<p class="answer" data-q="每个时间窗的 36 次尝试中，有几次正面命中？">前三个窗口 BA、Kalman、α-β 逐次同成同败，最后一个窗口三者分别命中 24、35、29 次。</p>
+<div class="scroll"><table class="num"><thead><tr><th scope="col">命中次数</th><th scope="col">100–200</th><th scope="col">150–250</th><th scope="col">300–400</th><th scope="col">450–550</th><th scope="col">600–700</th><th scope="col">五窗等权</th></tr></thead><tbody><tr><th scope="row">工程版 BA</th><td><span style="display:block;padding:.25em .1em;background:rgba(9,145,126,0.292)">35</span></td><td><span style="display:block;padding:.25em .1em;background:rgba(9,145,126,0.033)">4</span></td><td><span style="display:block;padding:.25em .1em;background:rgba(9,145,126,0.000)">0</span></td><td><span style="display:block;padding:.25em .1em;background:rgba(9,145,126,0.258)">31</span></td><td><span style="display:block;padding:.25em .1em;background:rgba(9,145,126,0.200)">24</span></td><td><b>94/180</b> · 52.2%</td></tr><tr><th scope="row">Kalman</th><td><span style="display:block;padding:.25em .1em;background:rgba(9,145,126,0.292)">35</span></td><td><span style="display:block;padding:.25em .1em;background:rgba(9,145,126,0.033)">4</span></td><td><span style="display:block;padding:.25em .1em;background:rgba(9,145,126,0.000)">0</span></td><td><span style="display:block;padding:.25em .1em;background:rgba(9,145,126,0.292)">35</span></td><td><span style="display:block;padding:.25em .1em;background:rgba(9,145,126,0.292)">35</span></td><td><b>109/180</b> · 60.6%</td></tr><tr><th scope="row">α-β</th><td><span style="display:block;padding:.25em .1em;background:rgba(9,145,126,0.292)">35</span></td><td><span style="display:block;padding:.25em .1em;background:rgba(9,145,126,0.033)">4</span></td><td><span style="display:block;padding:.25em .1em;background:rgba(9,145,126,0.000)">0</span></td><td><span style="display:block;padding:.25em .1em;background:rgba(9,145,126,0.267)">32</span></td><td><span style="display:block;padding:.25em .1em;background:rgba(9,145,126,0.242)">29</span></td><td><b>100/180</b> · 55.6%</td></tr><tr><th scope="row">EMA</th><td><span style="display:block;padding:.25em .1em;background:rgba(9,145,126,0.292)">35</span></td><td><span style="display:block;padding:.25em .1em;background:rgba(9,145,126,0.025)">3</span></td><td><span style="display:block;padding:.25em .1em;background:rgba(9,145,126,0.000)">0</span></td><td><span style="display:block;padding:.25em .1em;background:rgba(9,145,126,0.192)">23</span></td><td><span style="display:block;padding:.25em .1em;background:rgba(9,145,126,0.175)">21</span></td><td><b>82/180</b> · 45.6%</td></tr></tbody></table></div>
+<p class="caption">各列是相对换向指令的计分窗，单位 ms。载台实际折返点约晚 20 ms。各列独立启动下探，计分窗可以重叠。同一初态反复测量，180 次尝试对应 36 个初态。颜色越深，命中越多。</p></div>
+<p class="take"><strong>关键是能否越过命中边界。</strong>最早一窗开始时，BA 与 Kalman 的水平偏差中位数是 8.1 和 8.7 mm，两者都容易命中。到 300 ms 时，两者偏差都超过 24 mm，正面接触很难。到 600 ms 时，两者分别偏离 19.0 和 15.1 mm，恰好分处 18 mm 盘缘两侧，最终相差 11 次命中。水平距离只用来解释，实际成败由物理接触判定。</p>
+<details open><summary>差异是哪些回合造成的？</summary><div>
+<p class="answer" data-q="差异是哪些回合造成的？">BA 命中的 94 次，Kalman 与 α-β 都命中，BA 错过时两者又分别多命中 15 次和 6 次。</p>
+<div class="scroll"><table class="num"><thead><tr><th scope="col">对照</th><th scope="col">仅 BA 命中</th><th scope="col">仅对照命中</th><th scope="col">净差 / 百分点</th><th scope="col">配对 95% 区间</th><th scope="col">校正 p</th></tr></thead><tbody><tr><th scope="row">Kalman</th><td>0</td><td>15</td><td>-8.3</td><td>[-12.2, -5.0]</td><td>＜0.001</td></tr><tr><th scope="row">α-β</th><td>0</td><td>6</td><td>-3.3</td><td>[-6.1, -1.1]</td><td>0.031</td></tr><tr><th scope="row">EMA</th><td>12</td><td>0</td><td>+6.7</td><td>[+3.9, +10.0]</td><td>探索</td></tr></tbody></table></div><p class="caption">每个初态的五次尝试等权。净差为 BA 命中率减去对照命中率。按初态整体配对重采样 50,000 次，区间逐项计算。两项主要比较在初态内整体交换方法标签，做双侧精确检验并用 Holm 法校正。EMA 仅作参考。</p></div></details>
+<details><summary>换掉触盘尺寸，最早几个时间窗的结果会变吗？</summary><div>
+<p class="answer" data-q="换掉触盘尺寸，最早几个时间窗的结果会变吗？">最早一窗缩至半径 12 mm 后，BA 命中 31 次，其他三种各 29 次，这项早期发现随后在第 3.6 节扩大样本复验。</p>
+<p>看到早期窗口的命中率接近全中或全失后，追加 1,296 个物理仿真回合。只改变圆盘半径，重新计算接触，固定原控制增益。下表每格为 36 次的命中数，18 mm 行复用主实验。新增半径属于探索性分析。</p><div class="scroll"><table class="num"><thead><tr><th scope="col">半径</th><th scope="col">计分窗 / ms</th><th scope="col">工程版 BA</th><th scope="col">Kalman</th><th scope="col">α-β</th><th scope="col">EMA</th></tr></thead><tbody><tr><th scope="row">12 mm</th><td>100–200</td><td>31</td><td>29</td><td>29</td><td>29</td></tr><tr><th scope="row">12 mm</th><td>150–250</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><th scope="row">12 mm</th><td>300–400</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><th scope="row">18 mm</th><td>100–200</td><td>35</td><td>35</td><td>35</td><td>35</td></tr><tr><th scope="row">18 mm</th><td>150–250</td><td>4</td><td>4</td><td>4</td><td>3</td></tr><tr><th scope="row">18 mm</th><td>300–400</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><th scope="row">22 mm</th><td>100–200</td><td>35</td><td>35</td><td>35</td><td>35</td></tr><tr><th scope="row">22 mm</th><td>150–250</td><td>32</td><td>32</td><td>32</td><td>32</td></tr><tr><th scope="row">22 mm</th><td>300–400</td><td>17</td><td>25</td><td>19</td><td>4</td></tr><tr><th scope="row">25 mm</th><td>100–200</td><td>35</td><td>35</td><td>35</td><td>35</td></tr><tr><th scope="row">25 mm</th><td>150–250</td><td>35</td><td>35</td><td>35</td><td>35</td></tr><tr><th scope="row">25 mm</th><td>300–400</td><td>33</td><td>35</td><td>33</td><td>27</td></tr></tbody></table></div><p>12 mm 盘面的两次额外命中来自初态 7 和 24，与两个预测基线分别做双侧配对检验，未校正 p 均为 0.50。将半径改为 22 mm，在 300–400 ms 窗口，BA 命中 17 次，明显多于 EMA 的 4 次，仍低于 Kalman 的 25 次和 α-β 的 19 次。</p></div></details>
+<details><summary>换一套增益或命中标准，结论还成立吗？</summary><div>
+<p class="answer" data-q="换一套增益或命中标准，结论还成立吗？">把有效接触延长至 10 ms、把擦边也算命中或沿用跟踪增益，BA 的总命中数仍低于 Kalman 和 α-β。</p>
+<div class="scroll"><table class="num"><thead><tr><th scope="col">条件</th><th scope="col">工程版 BA</th><th scope="col">Kalman</th><th scope="col">α-β</th><th scope="col">EMA</th></tr></thead><tbody><tr><th scope="row">主分析 · 固定增益</th><td>94/180</td><td>109/180</td><td>100/180</td><td>82/180</td></tr><tr><th scope="row">连续接触 10 ms</th><td>90/180</td><td>106/180</td><td>96/180</td><td>76/180</td></tr><tr><th scope="row">包括侧碰的任意接触</th><td>139/180</td><td>149/180</td><td>142/180</td><td>120/180</td></tr><tr><th scope="row">迁移跟踪增益</th><td>106/180</td><td>121/180</td><td>109/180</td><td>101/180</td></tr></tbody></table></div><p>第一至三行对同一批回合采用不同计分标准。最后一行重新执行闭环，将原跟踪任务中为匹配平滑度选定的各模型增益迁过来，未在触盘任务中重新匹配。所有结果只适用于这组具体算法和参数。</p></div></details>
+<details><summary>怎样区分有效拦截、擦边和错过？</summary><div>
+<p class="answer" data-q="怎样区分有效拦截、擦边和错过？">探头必须在指定的 100 ms 内从上方连续正面接触至少 6 ms，侧碰和提前命中均记失败。</p>
+<p>Panda 探头半径 5 mm，主实验触盘半径 18 mm。两者在同一个 MuJoCo 场景中通过指定碰撞对发生接触。每个 2 ms 物理步读取接触法向力，要求至少 0.5 N、法向竖直分量绝对值至少 0.8、球心高于盘心，连续三步才算命中。该任务测量限时触碰，抓持、接住或挡停物体需要单独验证。</p>
+<p>载台以 0.14 m/s 往返，每秒折返一次。罐与触盘在水平方向名义相隔 10 cm，罐可滑移。以第 50 帧的换向指令为零点，分别在 0、50、200、350、500 ms 后下探，从下探后第 100 ms 开始计分，到第 200 ms 截止。相机单轴微震标准差 0.25 像素，同一初态共享噪声序列。每种方法从换向前状态独立分支，后续继续闭环控制。</p>
+<p>沿用工程版 BA（72 ms）。Kalman 和 α-β 都估计光流位移及其变化，未比较所有预测控制方案。36 个初态取 0–39 中除工程开发初态 10–13 以外的全部编号。初态 31 在换向前已有约 196 mm 的水平偏差，四种方法在该初态全部失败，结果照计。主实验及增益迁移各 720 回合，加上半径扫描共 2,736 回合，全部来自同一场景。</p>
+</div></details>
+<style>#fine{scroll-margin-top:104px}
+.fineGrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(250px,1fr);gap:22px;margin:16px 0 12px;align-items:center}
+.mesh{display:grid;grid-template-columns:3.8em repeat(5,1fr);gap:4px;font-size:14px;align-items:center;text-align:center;line-height:1.45}
+.mesh button{background:var(--cell);border-radius:5px;min-height:38px;font-weight:650;font-variant-numeric:tabular-nums;font-size:14px;color:var(--fg)}
+.mesh button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--navy),inset 0 0 0 3px white}
+.mesh button:hover{outline:2px solid var(--navy)}
+.mesh .label{font-size:.92em;color:var(--grey);font-weight:600}
+.mesh .key{font-weight:800;color:var(--green)}
+.fineRead{background:#102e33;color:white;padding:20px 24px 23px;border-radius:14px;font-size:15px;line-height:1.65}
+.fineRead .minor{font-size:14px;color:#bfd8d3}
+.fineRead .rateRow{display:flex;align-items:baseline;justify-content:space-between;gap:5px;margin-top:16px}
+.fineRead .gap{color:#76e1c2;font-weight:700;font-size:24px;margin:17px 0 6px}
+.fineRead .bar{height:6px;background:#335054;border-radius:4px;overflow:hidden;margin-top:4px}
+.fineRead .bar i{display:block;height:100%;background:#b4c9d0;border-radius:4px}
+.fineRead .bar i.primary{background:#76e1c2}
+.fineMeta{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.fineMeta .tabs{margin:0}
+.fineMeta .reset{font-size:14px;color:var(--green);text-decoration:underline;text-underline-offset:4px}
+.fineLegend{color:var(--grey);font-size:14px;line-height:1.7}
+.fineLegend b{display:inline-block;width:.9em;height:.85em;border-radius:3px;margin:0 .25em}
+.fineGrid + .caption{line-height:1.7}
+@media(max-width:820px){.fineGrid{grid-template-columns:1fr}.fineRead{padding:16px 18px}.mesh{font-size:13px;grid-template-columns:3.2em repeat(5,minmax(0,1fr));gap:3px}.mesh button{font-size:13px}}
+@media(max-width:420px){.mesh{font-size:12px;grid-template-columns:2.9em repeat(5,minmax(0,1fr));gap:2px}.mesh button{font-size:11.5px;letter-spacing:-.2px}.fineGrid{gap:14px}}
+@media print{.mesh button{-webkit-print-color-adjust:exact;print-color-adjust:exact}.fineRead{background:white;color:#122f33;border:1px solid #d6dfd9}.fineRead .minor,.fineRead .gap{color:var(--ink)}}
+</style><div class="part" id="fine">3.6　小容差复验 · 把两次额外命中放大看</div>
+<h3>12 mm 触盘上，BA 能稳定多命中吗？</h3>
+<p class="answer" data-q="12 mm 触盘上，BA 能稳定多命中吗？">按上轮指令计时，BA 命中 192/210，平均显著领先两种预测方法，但五批噪声里有一批与 Kalman 持平，未达到预设的逐批领先标准。</p>
+<p>上轮在换向指令后 100–200 ms，BA 命中 31/36，两种预测方法各 29/36。这次保留原控制器和滤波参数，用 42 个初态各配 5 条新的相机微震序列，三个模型在每组条件下各试 210 次。上轮结果只用于确定要检验的问题。</p>
+<div class="panel">
+<div class="figlabel">表 4　同一块 12 mm 触盘，两个计时起点</div>
+<div class="scroll"><table class="num"><thead><tr><th scope="col">条件</th><th scope="col">工程版 BA</th><th scope="col">Kalman</th><th scope="col">α-β</th></tr></thead><tbody><tr><th scope="row">指令后 100–200 ms</th><td>192/210 · 91.4%</td><td>182/210 · 86.7%</td><td>180/210 · 85.7%</td></tr><tr><th scope="row">实际折返后 100–200 ms</th><td>20/210 · 9.5%</td><td>16/210 · 7.6%</td><td>15/210 · 7.1%</td></tr></tbody></table></div>
+<p class="caption">沿用上轮时间基准时，计分窗从换向指令后第 100 ms 开始，实测载台在指令后 20 ms 到达折返点。第二行将第三次折返提前 20 ms，让计分窗恰好落在实际折返后 100–200 ms。两行对应不同的物理试验。</p>
+</div>
+<p>原条件下，BA 比 Kalman 多命中 10 次，比 α-β 多 12 次，两项主检验的校正 p 值均为 0.002。两种对照命中的回合 BA 都命中。若从实际折返点计时，三者在 12 mm 盘面上只命中 20、16、15 次，差异证据不足。计分相对实际折返晚了 20 ms，探头和盘面已经错开得更多。</p>
+<figure class="panel" id="fineBox">
+<div class="figlabel">图 8　换个时间或半径，BA 能多命中多少？</div>
+<p class="answer" data-q="换个时间或半径，BA 能多命中多少？">45 个条件中有 11 个在全图校正后同时胜过两个对照，其中 10 个在五批噪声里都领先。</p>
+<div class="fineMeta"><div class="tabs" id="fineTabs"><button aria-pressed="true">BA − Kalman</button><button aria-pressed="false">BA − α-β</button></div><button id="fineReset" class="reset">回到 12 mm · 100 ms</button></div>
+<div class="fineGrid"><div><div class="fineLegend" style="text-align:center;margin-bottom:10px">计分窗起点（ms） · 每窗 100 ms</div>
+<div class="mesh" id="fineMesh"></div>
+<div class="fineLegend" style="margin-top:12px"><b style="background:#006b60"></b>BA 多命中　<b style="background:#e6edeb"></b>持平　<b style="background:#a53e11"></b>对照多命中</div></div>
+<div class="fineRead" aria-live="polite" id="fineRead"></div></div>
+<figcaption>每格为 BA 命中率减对照命中率，单位为百分点。点击格子查看配对数。纵轴是盘面半径，横轴沿用上次换向指令的时间基准。色阶在 ±13 个百分点处封顶。全图 p 值针对 45 格 × 2 个对照统一校正，原条件的主检验仅校正事先指定的两项比较。</figcaption>
+<script type="application/json" id="fineValues">{"80_8": {"ba": 195, "KF": {"n": 185, "d": 4.761904762, "w": 10, "l": 0, "lo": 1.904761905, "hi": 7.619047619, "p": 0.25390625}, "AB": {"n": 188, "d": 3.333333333, "w": 7, "l": 0, "lo": 0.9523809524, "hi": 6.19047619, "p": 1.0}}, "80_9": {"ba": 202, "KF": {"n": 199, "d": 1.428571429, "w": 3, "l": 0, "lo": 0.0, "hi": 3.333333333, "p": 1.0}, "AB": {"n": 197, "d": 2.380952381, "w": 5, "l": 0, "lo": 0.4761904762, "hi": 4.285714286, "p": 1.0}}, "80_10": {"ba": 207, "KF": {"n": 204, "d": 1.428571429, "w": 3, "l": 0, "lo": 0.0, "hi": 3.333333333, "p": 1.0}, "AB": {"n": 205, "d": 0.9523809524, "w": 2, "l": 0, "lo": 0.0, "hi": 2.380952381, "p": 1.0}}, "80_11": {"ba": 208, "KF": {"n": 208, "d": 0.0, "w": 0, "l": 0, "lo": 0.0, "hi": 0.0, "p": 1.0}, "AB": {"n": 208, "d": 0.0, "w": 0, "l": 0, "lo": 0.0, "hi": 0.0, "p": 1.0}}, "80_12": {"ba": 208, "KF": {"n": 208, "d": 0.0, "w": 0, "l": 0, "lo": 0.0, "hi": 0.0, "p": 1.0}, "AB": {"n": 208, "d": 0.0, "w": 0, "l": 0, "lo": 0.0, "hi": 0.0, "p": 1.0}}, "80_13": {"ba": 208, "KF": {"n": 208, "d": 0.0, "w": 0, "l": 0, "lo": 0.0, "hi": 0.0, "p": 1.0}, "AB": {"n": 208, "d": 0.0, "w": 0, "l": 0, "lo": 0.0, "hi": 0.0, "p": 1.0}}, "80_14": {"ba": 208, "KF": {"n": 208, "d": 0.0, "w": 0, "l": 0, "lo": 0.0, "hi": 0.0, "p": 1.0}, "AB": {"n": 208, "d": 0.0, "w": 0, "l": 0, "lo": 0.0, "hi": 0.0, "p": 1.0}}, "80_15": {"ba": 208, "KF": {"n": 208, "d": 0.0, "w": 0, "l": 0, "lo": 0.0, "hi": 0.0, "p": 1.0}, "AB": {"n": 208, "d": 0.0, "w": 0, "l": 0, "lo": 0.0, "hi": 0.0, "p": 1.0}}, "80_16": {"ba": 208, "KF": {"n": 208, "d": 0.0, "w": 0, "l": 0, "lo": 0.0, "hi": 0.0, "p": 1.0}, "AB": {"n": 208, "d": 0.0, "w": 0, "l": 0, "lo": 0.0, "hi": 0.0, "p": 1.0}}, "90_8": {"ba": 138, "KF": {"n": 110, "d": 13.33333333, "w": 28, "l": 0, "lo": 9.047619048, "hi": 18.0952381, "p": 4.053115845e-05}, "AB": {"n": 98, "d": 19.04761905, "w": 40, "l": 0, "lo": 14.28571429, "hi": 24.28571429, "p": 3.352761269e-07}}, "90_9": {"ba": 170, "KF": {"n": 157, "d": 6.19047619, "w": 13, "l": 0, "lo": 3.333333333, "hi": 9.523809524, "p": 0.0341796875}, "AB": {"n": 148, "d": 10.47619048, "w": 22, "l": 0, "lo": 6.666666667, "hi": 14.76190476, "p": 0.0005722045898}}, "90_10": {"ba": 191, "KF": {"n": 183, "d": 3.80952381, "w": 8, "l": 0, "lo": 1.428571429, "hi": 6.19047619, "p": 0.484375}, "AB": {"n": 183, "d": 3.80952381, "w": 8, "l": 0, "lo": 1.428571429, "hi": 6.19047619, "p": 0.484375}}, "90_11": {"ba": 202, "KF": {"n": 200, "d": 0.9523809524, "w": 2, "l": 0, "lo": 0.0, "hi": 2.380952381, "p": 1.0}, "AB": {"n": 196, "d": 2.857142857, "w": 6, "l": 0, "lo": 0.9523809524, "hi": 5.238095238, "p": 1.0}}, "90_12": {"ba": 208, "KF": {"n": 205, "d": 1.428571429, "w": 3, "l": 0, "lo": 0.0, "hi": 3.333333333, "p": 1.0}, "AB": {"n": 204, "d": 1.904761905, "w": 4, "l": 0, "lo": 0.4761904762, "hi": 3.80952381, "p": 1.0}}, "90_13": {"ba": 208, "KF": {"n": 208, "d": 0.0, "w": 0, "l": 0, "lo": 0.0, "hi": 0.0, "p": 1.0}, "AB": {"n": 208, "d": 0.0, "w": 0, "l": 0, "lo": 0.0, "hi": 0.0, "p": 1.0}}, "90_14": {"ba": 208, "KF": {"n": 208, "d": 0.0, "w": 0, "l": 0, "lo": 0.0, "hi": 0.0, "p": 1.0}, "AB": {"n": 208, "d": 0.0, "w": 0, "l": 0, "lo": 0.0, "hi": 0.0, "p": 1.0}}, "90_15": {"ba": 208, "KF": {"n": 208, "d": 0.0, "w": 0, "l": 0, "lo": 0.0, "hi": 0.0, "p": 1.0}, "AB": {"n": 208, "d": 0.0, "w": 0, "l": 0, "lo": 0.0, "hi": 0.0, "p": 1.0}}, "90_16": {"ba": 208, "KF": {"n": 208, "d": 0.0, "w": 0, "l": 0, "lo": 0.0, "hi": 0.0, "p": 1.0}, "AB": {"n": 208, "d": 0.0, "w": 0, "l": 0, "lo": 0.0, "hi": 0.0, "p": 1.0}}, "100_8": {"ba": 26, "KF": {"n": 20, "d": 2.857142857, "w": 6, "l": 0, "lo": 0.9523809524, "hi": 5.238095238, "p": 1.0}, "AB": {"n": 17, "d": 4.285714286, "w": 9, "l": 0, "lo": 1.904761905, "hi": 6.666666667, "p": 0.25390625}}, "100_9": {"ba": 79, "KF": {"n": 54, "d": 11.9047619, "w": 25, "l": 0, "lo": 8.095238095, "hi": 15.71428571, "p": 4.053115845e-05}, "AB": {"n": 37, "d": 20.0, "w": 42, "l": 0, "lo": 15.23809524, "hi": 25.23809524, "p": 3.352761269e-07}}, "100_10": {"ba": 125, "KF": {"n": 101, "d": 11.42857143, "w": 24, "l": 0, "lo": 7.619047619, "hi": 15.71428571, "p": 0.0001487731934}, "AB": {"n": 95, "d": 14.28571429, "w": 30, "l": 0, "lo": 9.523809524, "hi": 19.52380952, "p": 4.053115845e-05}}, "100_11": {"ba": 172, "KF": {"n": 154, "d": 8.571428571, "w": 18, "l": 0, "lo": 4.761904762, "hi": 12.38095238, "p": 0.00439453125}, "AB": {"n": 144, "d": 13.33333333, "w": 28, "l": 0, "lo": 8.571428571, "hi": 18.0952381, "p": 7.629394531e-05}}, "100_12": {"ba": 192, "KF": {"n": 182, "d": 4.761904762, "w": 10, "l": 0, "lo": 2.380952381, "hi": 7.619047619, "p": 0.12890625}, "AB": {"n": 180, "d": 5.714285714, "w": 12, "l": 0, "lo": 2.857142857, "hi": 9.047619048, "p": 0.06640625}}, "100_13": {"ba": 205, "KF": {"n": 198, "d": 3.333333333, "w": 7, "l": 0, "lo": 1.428571429, "hi": 5.714285714, "p": 0.90625}, "AB": {"n": 196, "d": 4.285714286, "w": 9, "l": 0, "lo": 1.904761905, "hi": 6.666666667, "p": 0.25390625}}, "100_14": {"ba": 208, "KF": {"n": 206, "d": 0.9523809524, "w": 2, "l": 0, "lo": 0.0, "hi": 2.380952381, "p": 1.0}, "AB": {"n": 206, "d": 0.9523809524, "w": 2, "l": 0, "lo": 0.0, "hi": 2.380952381, "p": 1.0}}, "100_15": {"ba": 208, "KF": {"n": 208, "d": 0.0, "w": 0, "l": 0, "lo": 0.0, "hi": 0.0, "p": 1.0}, "AB": {"n": 208, "d": 0.0, "w": 0, "l": 0, "lo": 0.0, "hi": 0.0, "p": 1.0}}, "100_16": {"ba": 208, "KF": {"n": 208, "d": 0.0, "w": 0, "l": 0, "lo": 0.0, "hi": 0.0, "p": 1.0}, "AB": {"n": 208, "d": 0.0, "w": 0, "l": 0, "lo": 0.0, "hi": 0.0, "p": 1.0}}, "110_8": {"ba": 2, "KF": {"n": 1, "d": 0.4761904762, "w": 1, "l": 0, "lo": 0.0, "hi": 1.428571429, "p": 1.0}, "AB": {"n": 1, "d": 0.4761904762, "w": 1, "l": 0, "lo": 0.0, "hi": 1.428571429, "p": 1.0}}, "110_9": {"ba": 13, "KF": {"n": 7, "d": 2.857142857, "w": 6, "l": 0, "lo": 0.9523809524, "hi": 5.238095238, "p": 1.0}, "AB": {"n": 6, "d": 3.333333333, "w": 7, "l": 0, "lo": 1.428571429, "hi": 5.714285714, "p": 0.90625}}, "110_10": {"ba": 23, "KF": {"n": 19, "d": 1.904761905, "w": 4, "l": 0, "lo": 0.4761904762, "hi": 3.80952381, "p": 1.0}, "AB": {"n": 16, "d": 3.333333333, "w": 7, "l": 0, "lo": 1.428571429, "hi": 5.714285714, "p": 0.90625}}, "110_11": {"ba": 77, "KF": {"n": 48, "d": 13.80952381, "w": 29, "l": 0, "lo": 10.0, "hi": 17.61904762, "p": 5.185604095e-06}, "AB": {"n": 33, "d": 20.95238095, "w": 44, "l": 0, "lo": 15.71428571, "hi": 26.66666667, "p": 3.352761269e-07}}, "110_12": {"ba": 123, "KF": {"n": 101, "d": 10.47619048, "w": 22, "l": 0, "lo": 6.666666667, "hi": 14.76190476, "p": 0.0005722045898}, "AB": {"n": 92, "d": 14.76190476, "w": 31, "l": 0, "lo": 10.0, "hi": 20.0, "p": 4.053115845e-05}}, "110_13": {"ba": 169, "KF": {"n": 153, "d": 7.619047619, "w": 16, "l": 0, "lo": 3.80952381, "hi": 11.9047619, "p": 0.0341796875}, "AB": {"n": 144, "d": 11.9047619, "w": 25, "l": 0, "lo": 7.619047619, "hi": 16.66666667, "p": 0.0001487731934}}, "110_14": {"ba": 193, "KF": {"n": 186, "d": 3.333333333, "w": 7, "l": 0, "lo": 1.428571429, "hi": 5.714285714, "p": 0.90625}, "AB": {"n": 182, "d": 5.238095238, "w": 11, "l": 0, "lo": 2.857142857, "hi": 8.095238095, "p": 0.06640625}}, "110_15": {"ba": 203, "KF": {"n": 197, "d": 2.857142857, "w": 6, "l": 0, "lo": 0.9523809524, "hi": 5.238095238, "p": 1.0}, "AB": {"n": 196, "d": 3.333333333, "w": 7, "l": 0, "lo": 1.428571429, "hi": 5.714285714, "p": 0.90625}}, "110_16": {"ba": 207, "KF": {"n": 207, "d": 0.0, "w": 0, "l": 0, "lo": 0.0, "hi": 0.0, "p": 1.0}, "AB": {"n": 207, "d": 0.0, "w": 0, "l": 0, "lo": 0.0, "hi": 0.0, "p": 1.0}}, "120_8": {"ba": 0, "KF": {"n": 0, "d": 0.0, "w": 0, "l": 0, "lo": 0.0, "hi": 0.0, "p": 1.0}, "AB": {"n": 0, "d": 0.0, "w": 0, "l": 0, "lo": 0.0, "hi": 0.0, "p": 1.0}}, "120_9": {"ba": 0, "KF": {"n": 0, "d": 0.0, "w": 0, "l": 0, "lo": 0.0, "hi": 0.0, "p": 1.0}, "AB": {"n": 0, "d": 0.0, "w": 0, "l": 0, "lo": 0.0, "hi": 0.0, "p": 1.0}}, "120_10": {"ba": 1, "KF": {"n": 1, "d": 0.0, "w": 0, "l": 0, "lo": 0.0, "hi": 0.0, "p": 1.0}, "AB": {"n": 0, "d": 0.4761904762, "w": 1, "l": 0, "lo": 0.0, "hi": 1.428571429, "p": 1.0}}, "120_11": {"ba": 12, "KF": {"n": 4, "d": 3.80952381, "w": 8, "l": 0, "lo": 1.428571429, "hi": 6.666666667, "p": 0.90625}, "AB": {"n": 3, "d": 4.285714286, "w": 9, "l": 0, "lo": 1.904761905, "hi": 7.142857143, "p": 0.484375}}, "120_12": {"ba": 20, "KF": {"n": 16, "d": 1.904761905, "w": 4, "l": 0, "lo": 0.4761904762, "hi": 3.80952381, "p": 1.0}, "AB": {"n": 15, "d": 2.380952381, "w": 5, "l": 0, "lo": 0.4761904762, "hi": 4.285714286, "p": 1.0}}, "120_13": {"ba": 60, "KF": {"n": 36, "d": 11.42857143, "w": 24, "l": 0, "lo": 7.142857143, "hi": 16.19047619, "p": 0.0005722045898}, "AB": {"n": 29, "d": 14.76190476, "w": 31, "l": 0, "lo": 10.0, "hi": 20.0, "p": 7.629394531e-05}}, "120_14": {"ba": 113, "KF": {"n": 88, "d": 11.9047619, "w": 25, "l": 0, "lo": 7.619047619, "hi": 16.19047619, "p": 0.0002899169922}, "AB": {"n": 79, "d": 16.19047619, "w": 34, "l": 0, "lo": 10.95238095, "hi": 21.42857143, "p": 2.05039978e-05}}, "120_15": {"ba": 164, "KF": {"n": 146, "d": 8.571428571, "w": 18, "l": 0, "lo": 4.761904762, "hi": 12.85714286, "p": 0.008666992188}, "AB": {"n": 137, "d": 12.85714286, "w": 27, "l": 0, "lo": 8.571428571, "hi": 18.0952381, "p": 4.053115845e-05}}, "120_16": {"ba": 187, "KF": {"n": 179, "d": 3.80952381, "w": 8, "l": 0, "lo": 1.428571429, "hi": 6.666666667, "p": 0.90625}, "AB": {"n": 179, "d": 3.80952381, "w": 8, "l": 0, "lo": 1.428571429, "hi": 6.19047619, "p": 0.484375}}}</script>
+</figure>
+
+<p class="take"><strong>触碰时刻越晚，能看出差异的盘面越大。</strong> 从实际折返点计时，70–170 ms 对应半径 8 mm，80–180 ms 对应半径 9–11 mm，90–190 ms 对应 11–13 mm，100–200 ms 对应 13–15 mm。这四组都通过全图校正且五批均领先。以最后一窗的 14 mm 为例，BA 命中 113/210，Kalman 为 88/210，α-β 为 79/210。这里说的是相对优势，绝对命中率仍只有 53.8%。这些范围来自扫描，尚未在新场景独立复验。</p>
+<figure class="panel">
+<div class="figlabel">慢放　/　同一初态，盘面半径只差 1 mm</div>
+<video id="fineVideo" style="width:100%;display:block;border-radius:12px;aspect-ratio:16/9;background:#0c222b" controls playsinline muted preload="metadata" aria-label="小容差实验三模型独立动作回放" src="小容差拦截_三组慢放.mp4"></video>
+<figcaption>初态 7，第一条新噪声。第一段用原条件，另外三段固定在实际折返后 100–200 ms。半径依次为 11、12、13 mm，结果从都未命中，到仅 BA 达标，再到都命中。特意选取这一例说明临界情况，推断依据是全部配对试验。</figcaption>
+</figure>
+<details><summary>优势来自更早识别反转吗？</summary><div>
+<p class="answer" data-q="优势来自更早识别反转吗？">更早识别反转的解释缺少支持，轨迹显示 BA 在折返时本来就略靠后，触盘返回时反而更靠近探头。</p>
+<div class="scroll"><table class="num"><thead><tr><th scope="col">相对触盘中心</th><th scope="col">工程版 BA</th><th scope="col">Kalman</th><th scope="col">α-β</th></tr></thead><tbody><tr><th scope="row">折返时的轴向偏差</th><td>-14.53 mm</td><td>-13.68 mm</td><td>-13.49 mm</td></tr><tr><th scope="row">开窗时的轴向偏差</th><td>6.87 mm</td><td>7.22 mm</td><td>7.80 mm</td></tr><tr><th scope="row">开窗时的水平距离</th><td>8.22 mm</td><td>8.70 mm</td><td>8.95 mm</td></tr></tbody></table></div>
+<p>表中为原主条件 210 次尝试的中位数，正方向沿折返前的运动方向。实际折返时，BA 探头比 Kalman 多落后约 0.85 mm，到计分开始，两者都越过盘心，但 BA 的轴向偏差较小。下探后第 50 ms，三种方法各有 208/210 次的速度前馈仍指向原方向。数据支持位置与接触时刻共同影响命中的解释，未单独干预反转识别速度。</p>
+</div></details>
+<details><summary>把时间或接触要求收紧，结果是否改变？</summary><div>
+<p class="answer" data-q="把时间或接触要求收紧，结果是否改变？">把连续接触延长到 10 ms，BA 仍多命中 14 次和 19 次，原条件下的所有有效命中都发生在开窗后的前 40 ms 内。</p>
+<div class="scroll"><table class="num"><thead><tr><th scope="col">条件</th><th scope="col">工程版 BA</th><th scope="col">Kalman</th><th scope="col">α-β</th></tr></thead><tbody><tr><th scope="row">前 20 ms</th><td>155/210</td><td>136/210</td><td>148/210</td></tr><tr><th scope="row">前 40 ms</th><td>192/210</td><td>182/210</td><td>180/210</td></tr><tr><th scope="row">前 60 ms</th><td>192/210</td><td>182/210</td><td>180/210</td></tr><tr><th scope="row">完整 100 ms</th><td>192/210</td><td>182/210</td><td>180/210</td></tr><tr><th scope="row">连续接触 10 ms</th><td>173/210</td><td>159/210</td><td>154/210</td></tr></tbody></table></div>
+<p>前三行仅缩短原时间窗的截止时间，再看需要连续保持 10 ms 的严格标准。各行复用相同物理记录，计分时不把擦边当作正面命中。</p>
+</div></details>
+<details><summary>怎样判断优势是否稳定？</summary><div>
+<p class="answer" data-q="怎样判断优势是否稳定？">主条件需同时胜过两种基线，邻近条件的平均优势要有统计支持，五批噪声下的差异也要同向。</p>
+<div class="scroll"><table class="num"><thead><tr><th scope="col">范围</th><th scope="col">对照</th><th scope="col">净差</th><th scope="col">配对 95% 区间</th><th scope="col">主检验校正 p</th></tr></thead><tbody><tr><th scope="row">主条件</th><td>Kalman</td><td>+4.8</td><td>[+2.4, +7.6]</td><td>0.002</td></tr><tr><th scope="row">主条件</th><td>α-β</td><td>+5.7</td><td>[+2.9, +9.0]</td><td>0.002</td></tr><tr><th scope="row">邻近九格</th><td>Kalman</td><td>+5.7</td><td>[+4.8, +6.6]</td><td>—</td></tr><tr><th scope="row">邻近九格</th><td>α-β</td><td>+8.4</td><td>[+7.4, +9.5]</td><td>—</td></tr><tr><th scope="row">全部 45 格</th><td>Kalman</td><td>+3.6</td><td>[+3.3, +3.9]</td><td>—</td></tr><tr><th scope="row">全部 45 格</th><td>α-β</td><td>+5.0</td><td>[+4.7, +5.4]</td><td>—</td></tr></tbody></table></div>
+<p>净差是 BA 减对照，单位为百分点。主条件固定在指令后 100–200 ms、半径 12 mm。邻近九格取 90、100、110 ms 起点与 11、12、13 mm 半径的全部组合，含主条件，每格等权。区间按初态整组配对重采样 50,000 次，逐项报告。主检验在各初态内整体交换标签，双侧精确检验，两项 Holm 校正。另对全图 90 项比较做 Holm 校正。</p>
+<p>原条件下，五批噪声中 BA 相对 Kalman 依次多命中 0、2、2、3、3 次，相对 α-β 多 1、2、3、2、4 次。邻近九格等权平均，BA 比两者高 5.66 和 8.41 个百分点。仅看新增六个初态，三者命中 28、25、24 次，各 30 次，两个配对检验的 p 值均为 0.25。初态 31 有两条噪声下换向前水平误差超过 80 mm，结果保留。</p>
+<p>沿用每秒折返、0.14 m/s、20 Hz 视觉和控制、位置增益 1.4 与前馈增益 4.2。只将第三次折返相对原轨迹提前或推迟至多 20 ms，折返点沿运动轴相应移动至多 2.8 mm。探头半径 5 mm，触盘半径 8–16 mm。每次接触前从共同轨迹分支，重新进行接触求解和闭环控制。正面法向力至少 0.5 N、法向竖直分量绝对值至少 0.8、探头球心高于盘心，连续 6 ms 才算成功。</p>
+<p>42 个初态中有 36 个在上轮出现过，6 个是新增的，噪声序列全部更换。28,350 次尝试共享初态和轨迹，统计单位只有 42 个。独立从头重跑了视频所示的 12 条轨迹，动作与接触数据逐步一致。仅验证同场景下的定时触碰，未验证抓取、主动决定时机或跨机器人泛化。</p>
+</div></details>
+<script>(()=>{
+const get=id=>document.getElementById(id), numbers=JSON.parse(get('fineValues').textContent);
+let active=0,key='100_12';
+const names=['Kalman','α-β'],keys=['KF','AB'];
+const signed=x=>(x>0?'+':x<0?'−':'')+Math.abs(x).toFixed(1);
+const pval=p=>p<.001?'＜0.001':'= '+p.toFixed(3);
+const mesh=get('fineMesh');
+function choose(k){
+ key=k;
+ const [t,r]=k.split('_').map(Number),a=numbers[k],row=a[keys[active]],s=names[active];
+ mesh.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.key===k)));
+ const bar=(label,n,primary=false)=>'<div class="rateRow"><span>'+label+'</span><b>'+n+'/210　'+(100*n/210).toFixed(1)+'%</b></div><div class="bar"><i class="'+(primary?'primary':'')+'" style="width:'+(100*n/210)+'%"></i></div>';
+ get('fineRead').innerHTML='<b>半径 '+r+' mm　·　'+t+'–'+(t+100)+' ms</b><div class="minor">相对实际折返 '+(t-20)+'–'+(t+80)+' ms</div>'+
+ bar('工程版 BA',a.ba,true)+bar('Kalman',a.KF.n)+bar('α-β',a.AB.n)+
+ '<div class="gap">'+signed(row.d)+' 个百分点</div><div>对比 '+s+'，仅 BA 命中 '+row.w+' 次，仅 '+s+' 命中 '+row.l+' 次。</div>'+
+ '<div class="minor">配对 95% 区间 ['+signed(row.lo)+', '+signed(row.hi)+']<br>全图校正 p '+pval(row.p)+(k==='100_12'?' · 主检验 p = 0.002':'')+'</div>';
+}
+function fill(){
+ mesh.innerHTML='<span class="label">mm</span>'+[80,90,100,110,120].map(t=>'<span class="label '+(t===100?'key':'')+'">'+t+'</span>').join('');
+ for(let r=8;r<=16;r++){
+  const label=document.createElement('span');label.className='label'+(r===12?' key':'');label.textContent=r;mesh.append(label);
+  for(let t=80;t<=120;t+=10){
+   const k=t+'_'+r, row=numbers[k][keys[active]],b=document.createElement('button');
+   b.dataset.key=k;b.textContent=row.d===0?'0':signed(row.d);
+   b.setAttribute('aria-label',r+' 毫米，'+t+' 毫秒开始，比 '+names[active]+' 相差 '+signed(row.d)+' 个百分点');
+   let u=Math.min(1,Math.abs(row.d)/13),to=row.d>=0?[0,107,96]:[165,62,17];
+   b.style.setProperty('--cell','rgb('+[237,242,239].map((v,i)=>Math.round(v*(1-u)+u*to[i])).join(',')+')');
+   b.style.setProperty('--fg',u>.63?'#fff':'#102e33');
+   b.onclick=()=>choose(k);mesh.append(b);
+  }
+ }
+ choose(key);
+}
+get('fineTabs').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{
+ active=i;get('fineTabs').querySelectorAll('button').forEach((x,j)=>x.setAttribute('aria-pressed',String(j===i)));fill();
+});
+get('fineReset').onclick=()=>choose('100_12');fill();
+})();
+</script>
+<style>#cause{scroll-margin-top:110px}
+#causalBox .acTools{display:flex;flex-wrap:wrap;gap:9px 18px;justify-content:space-between;align-items:center;margin:18px 0 20px}
+#causalBox select{max-width:100%;background:#f4f7f3;color:var(--ink);border:1px solid var(--line);border-radius:7px;font-size:14px;padding:10px 8px;font-family:inherit}
+#causalBox .tabs{margin:0}
+.acLayout{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:26px}
+.acMap{display:grid;grid-template-columns:minmax(60px,.9fr) 1.4fr 1.4fr;gap:5px;font-size:14px;text-align:center;color:#426762;line-height:1.4;align-items:center}
+.acMap div{padding:5px 0}
+.acMap .square{font-size:14px;border-radius:8px;display:flex;flex-direction:column;justify-content:center;gap:5px;height:103px;background:#e7f1ed;color:#0a4d45}
+.acMap .square b{font-size:24px;font-variant-numeric:tabular-nums}
+.acMap .square.cold{background:#eef0ed;color:#3d5153}
+.acMap .square.dark{background:#086a5f;color:white}
+.acMap .square span{font-variant-numeric:tabular-nums}
+.acNote{font-size:14px;color:var(--grey);text-align:center;margin-top:13px}
+.acPanel{border-radius:12px;background:#102e33;padding:20px;color:#fff;font-size:14px;line-height:1.6}
+.acPanel .acLine{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.acPanel .acLine strong{color:#76e1c2;font-size:21px}
+.acPanel .acRow{position:relative;margin:5px 0 13px;height:7px;background:#3b5657;border-radius:5px}
+.acRow i{position:absolute;top:0;bottom:0;border-radius:5px;background:#76e1c2}
+.acRow:after{content:"";position:absolute;background:#bfcfcd;left:30%;width:1px;top:-2px;bottom:-2px}
+#acText{color:#c4d9d6;margin-top:10px}
+.acFoot{display:flex;justify-content:space-between;color:#bdd1cc;font-size:12px}
+@media(max-width:790px){.acLayout{grid-template-columns:1fr;gap:15px}.acMap .square b{font-size:20px}.acMap .square{height:85px}.acMap{font-size:13px}.acPanel{padding:16px}#causalBox select{font-size:13px}}
+@media print{.acPanel,.acMap{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style><div id="cause" class="part">3.7　因果消融 · 拆开换向前的滞后与换向后的响应</div>
+<h3>给 Kalman 和 α-β 加一点滞后，能追上 BA 吗？</h3>
+<p class="answer" data-q="给 Kalman 和 α-β 加一点滞后，能追上 BA 吗？">在半径 12 mm 的早期拦截中，只在下探前延迟位置反馈，Kalman 就追平了 BA，α-β 只少命中 3 次，持续延迟则让两者都超过了原版 BA。</p>
+<p>上一轮发现，触盘返回时，原本落后的手正好更接近盘心。要检验这个解释，我们保留机械臂、目标轨迹和滤波参数，分别改变换向前的位置、换向后的估计器，以及反馈延迟何时解除。</p>
+<div class="panel">
+<div class="figlabel">表 5　12 mm 触盘 · 哪种改动能多命中？</div>
+<div class="scroll"><table class="num"><thead><tr><th scope="col">位置干预</th><th scope="col">BA · 减少滞后</th><th scope="col">Kalman · 增加滞后</th><th scope="col">α-β · 增加滞后</th></tr></thead><tbody><tr><th scope="row">原版</th><td>187/210 · 89.0%</td><td>176/210 · 83.8%</td><td>173/210 · 82.4%</td></tr><tr><th scope="row">下探时解除</th><td>179/210 · 85.2%</td><td>187/210 · 89.0%</td><td>184/210 · 87.6%</td></tr><tr><th scope="row">保留至结束</th><td>161/210 · 76.7%</td><td>196/210 · 93.3%</td><td>195/210 · 92.9%</td></tr></tbody></table></div>
+<p class="caption">每格为 210 次中的命中数。对应上轮换向指令后 100–200 ms，即载台实际折返后 80–180 ms。沿用 42 个初态，各用 5 条全新微震序列，三种模型均重新运行。BA 指四状态工程版。</p>
+</div>
+<p>下探前 500 ms 开始，用相邻两帧旧观测插值，给 Kalman 和 α-β 的位置反馈分别增加约 7.5 和 8.0 ms 的延迟，速度前馈保持原样。参数由上一轮数据估算。这一轮下探时，两者沿原运动方向平均领先 BA 的距离从 1.03、1.11 mm 缩至 0.09、0.10 mm，平均位置接近，单次仍有差别。反过来，用过去的位移向前外推 7.75 ms，减少 BA 的滞后，命中数从 187 降到 179，持续外推则降到 161。</p>
+<p class="take"><strong>触盘会折返，换向前落后约 1 mm，可能让探头在触碰时更接近盘心。</strong> 两种延迟方案在下探前完全相同，保留延迟却比解除延迟又多命中 9 次和 11 次，说明下探后的运动也有影响。持续延迟的两种方法均超过原版 BA，六项主比较经 Holm 校正后，两项 p 值均为 0.031。这个任务的收益可以用简单的位置反馈调整复现。</p>
+<figure class="panel" id="causalBox">
+<div class="figlabel">图 9　交叉切换 · 同一时刻把控制权交给另一个估计器</div>
+<p class="answer" data-q="保留相同的运动历史，临近反转再换估计器有多大影响？">主条件下，在实际折返后的第一次控制更新时将 BA 换成 Kalman 或 α-β，命中数只从 187 降至 185 或 186。</p>
+<div class="acTools">
+<div id="acTabs" class="tabs"><button aria-pressed="true">Kalman</button><button aria-pressed="false">α-β</button></div>
+<select aria-label="触盘半径与实际计分窗" id="acCondition">
+<option value="100_12">12 mm · 实际折返后 80–180 ms</option><option value="100_10">10 mm · 实际折返后 80–180 ms</option><option value="120_14">14 mm · 实际折返后 100–200 ms</option><option value="120_12">12 mm · 实际折返后 100–200 ms</option>
+</select>
+<select aria-label="切换时刻" id="acCut"><option value="early">下探指令发出时</option><option value="late" selected>实际折返后首次更新</option></select>
+</div>
+<div class="acLayout"><div><div class="acMap" id="acMap"></div><div id="acInfo" class="acNote"></div></div>
+<div class="acPanel" aria-live="polite"><div style="margin-bottom:15px">BA 的命中率差怎样分解？（百分点）</div><div id="acBars"></div><div class="acFoot"><span>← 对照领先</span><span>BA 领先 →</span></div><div id="acText"></div></div></div>
+<figcaption>行表示切换前的估计器，列表示切换后的估计器。三种滤波器全程处理同一分支的视觉观测，切换时都已有历史状态。前段差异取两列内上下差的平均，后段差异取两行内左右差的平均，两项相加为总差。前段包含位置、速度和视觉历史等全部影响。把切换时刻提前到下探指令发出时，即实际折返前 20 ms，改用 Kalman 或 α-β 后分别命中 183 和 180 次，说明切换时刻也会影响结果。</figcaption>
+<script type="application/json" id="acDataset">{"100_10": {"K": {"early": [128, 125, 114, 107, 7.619047619, 2.380952381], "late": [128, 130, 104, 107, 11.19047619, -1.19047619]}, "A": {"early": [128, 111, 112, 98, 6.904761905, 7.380952381], "late": [128, 127, 95, 98, 14.76190476, -0.4761904762]}}, "100_12": {"K": {"early": [187, 183, 181, 176, 3.095238095, 2.142857143], "late": [187, 185, 180, 176, 3.80952381, 1.428571429]}, "A": {"early": [187, 180, 181, 173, 3.095238095, 3.571428571], "late": [187, 186, 175, 173, 5.952380952, 0.7142857143]}}, "120_12": {"K": {"early": [31, 28, 23, 23, 3.095238095, 0.7142857143]}, "A": {"early": [31, 27, 23, 20, 3.571428571, 1.666666667]}}, "120_14": {"K": {"early": [114, 112, 102, 97, 6.428571429, 1.666666667]}, "A": {"early": [114, 101, 99, 89, 6.428571429, 5.476190476]}}}</script>
+</figure>
+<details open><summary>位置差本身能解释多少？</summary><div>
+<p class="answer" data-q="位置差本身能解释多少？">只移动不可见的触盘，让下探时的轴向间距逐次对齐 BA，Kalman 从 176 次升至 193 次，α-β 从 173 次升至 194 次。</p>
+<p>保持原来的机械臂运动和视觉估计，只沿轨道平移不可见的接触盘，使下探指令发出时探头与盘心的轴向间距逐次等于 BA。再由 MuJoCo 重新求解接触。这个诊断使用仿真真值，机械臂的速度、横向位置与滤波状态仍可不同。</p>
+<div class="scroll"><table class="num"><thead><tr><th scope="col">相对 BA · mm</th><th scope="col">下探时轴向差</th><th scope="col">折返时轴向差</th><th scope="col">开窗时距离差</th><th scope="col">命中数</th></tr></thead><tbody><tr class="ba"><th scope="row">BA</th><td>0.00</td><td>0.00</td><td>0.00</td><td>187</td></tr><tr><th scope="row">Kalman</th><td>+1.03</td><td>+0.87</td><td>+0.48</td><td>176</td></tr><tr><th scope="row">Kalman · 解除</th><td>+0.09</td><td>-0.02</td><td>+0.15</td><td>187</td></tr><tr><th scope="row">Kalman · 保留</th><td>+0.09</td><td>-0.05</td><td>-0.36</td><td>196</td></tr><tr><th scope="row">Kalman · 只移盘</th><td>0.00</td><td>-0.16</td><td>-0.33</td><td>193</td></tr><tr><th scope="row">α-β</th><td>+1.11</td><td>+1.05</td><td>+0.71</td><td>173</td></tr><tr><th scope="row">α-β · 解除</th><td>+0.10</td><td>+0.11</td><td>+0.33</td><td>184</td></tr><tr><th scope="row">α-β · 保留</th><td>+0.10</td><td>+0.07</td><td>-0.23</td><td>195</td></tr><tr><th scope="row">α-β · 只移盘</th><td>0.00</td><td>-0.06</td><td>-0.20</td><td>194</td></tr></tbody></table></div>
+<p class="caption">表中的轴向差沿折返前运动方向为正。与 BA 的差越接近零，位置越接近。计分起点的水平距离同时包含轴向与横向误差。</p></div></details>
+<figure class="panel"><div class="figlabel">同步慢放　/　保持相同的初态和噪声，改变延迟</div>
+<video id="causeVideo" style="display:block;width:100%;border-radius:12px;aspect-ratio:16/9;background:#102e33" controls muted playsinline preload="metadata" aria-label="延迟消融对照" src="滞后消融_拦截对照.mp4"></video>
+<figcaption>第一、三段特意选择加延迟后多命中的例子，第二段换一条噪声展示都命中的情形。根据存档动作重放，单独渲染触具，逐个物理步核对位置、接触方向和法向力。慢放速度为原速的 1/20。</figcaption></figure>
+<details open><summary>如果不知道目标何时换向，能否一直加延迟？</summary><div>
+<p class="answer" data-q="如果不知道目标何时换向，能否一直加延迟？">全程只延迟位置反馈能提高命中率，代价是下探前跟踪误差分别增加 0.83 和 1.00 mm，只延迟速度前馈则让两种方法都少命中。</p>
+<div class="scroll"><table class="num"><thead><tr><th scope="col">全程设置</th><th scope="col">12 mm 命中数</th><th scope="col">10 mm 命中数</th><th scope="col">下探前跟踪误差</th></tr></thead><tbody><tr class="ba"><th scope="row">BA</th><td>76</td><td>54</td><td>18.63 mm</td></tr><tr><th scope="row">Kalman</th><td>71</td><td>49</td><td>15.72 mm</td></tr><tr><th scope="row">Kalman · 仅位置</th><td>80</td><td>61</td><td>16.56 mm</td></tr><tr><th scope="row">Kalman · 仅速度</th><td>66</td><td>44</td><td>15.68 mm</td></tr><tr><th scope="row">Kalman · 两者</th><td>76</td><td>57</td><td>16.51 mm</td></tr><tr><th scope="row">α-β</th><td>70</td><td>44</td><td>17.36 mm</td></tr><tr><th scope="row">α-β · 仅位置</th><td>78</td><td>59</td><td>18.35 mm</td></tr><tr><th scope="row">α-β · 仅速度</th><td>66</td><td>42</td><td>17.34 mm</td></tr><tr><th scope="row">α-β · 两者</th><td>78</td><td>57</td><td>18.33 mm</td></tr></tbody></table></div>
+<p>补充比较取每个初态的前两批新噪声，每格 84 次。从第 30 帧启用速度前馈起，固定增加同样的分数帧延迟，不需要根据换向时钟切换延迟。下探时刻仍由外部时钟指定。跟踪误差取下探前 10 帧相对汤罐参考点的水平 RMSE，再按回合平均。</p></div></details>
+<details><summary>换一个触盘半径或计分时刻，结论还成立吗？</summary><div>
+<p class="answer" data-q="换一个触盘半径或计分时刻，结论还成立吗？">在测试的四组半径和计分窗中，持续延迟位置反馈的 Kalman 和 α-β 命中数都超过了原版 BA。</p>
+<div class="scroll"><table class="num"><thead><tr><th scope="col">计分窗与半径</th><th scope="col">BA</th><th scope="col">Kalman</th><th scope="col">加持续延迟</th><th scope="col">α-β</th><th scope="col">加持续延迟</th></tr></thead><tbody><tr><th scope="row">80–180 ms · 12 mm</th><td>187</td><td>176</td><td>196</td><td>173</td><td>195</td></tr><tr><th scope="row">80–180 ms · 10 mm</th><td>128</td><td>107</td><td>152</td><td>98</td><td>146</td></tr><tr><th scope="row">100–200 ms · 12 mm</th><td>31</td><td>23</td><td>54</td><td>20</td><td>51</td></tr><tr><th scope="row">100–200 ms · 14 mm</th><td>114</td><td>97</td><td>141</td><td>89</td><td>140</td></tr></tbody></table></div>
+<p class="caption">时刻相对载台实际折返点。各列使用相同的 210 组初态和微震。为使计分窗相对实际折返推迟 20 ms，实验让载台提前 20 ms 换向，折返点也随之移动 2.8 mm。持续延迟从下探前 500 ms 开始，持续到判定结束。</p>
+</div></details>
+<details><summary>能否把相近的命中率称为等效？</summary><div>
+<p class="answer" data-q="能否把相近的命中率称为等效？">只在下探前加延迟时，BA 与 Kalman 的命中率差符合预设的 ±3 个百分点标准，与 α-β 的差值区间仍超出该范围。</p>
+<div class="scroll"><table class="num"><thead><tr><th scope="col">对照</th><th scope="col">仅 BA 成功</th><th scope="col">仅对照成功</th><th scope="col">净差</th><th scope="col">95% 区间</th><th scope="col">校正 p</th></tr></thead><tbody><tr><th scope="row">Kalman</th><td>11</td><td>0</td><td>+5.24</td><td>[+2.38, +8.57]</td><td>0.010</td></tr><tr><th scope="row">Kalman · 解除</th><td>4</td><td>4</td><td>+0.00</td><td>[-2.38, +2.38]</td><td>1.000</td></tr><tr><th scope="row">Kalman · 保留</th><td>0</td><td>9</td><td>-4.29</td><td>[-7.14, -1.90]</td><td>0.031</td></tr><tr><th scope="row">α-β</th><td>14</td><td>0</td><td>+6.67</td><td>[+3.33, +10.48]</td><td>0.003</td></tr><tr><th scope="row">α-β · 解除</th><td>4</td><td>1</td><td>+1.43</td><td>[-0.48, +4.29]</td><td>1.000</td></tr><tr><th scope="row">α-β · 保留</th><td>0</td><td>8</td><td>-3.81</td><td>[-6.19, -1.43]</td><td>0.031</td></tr></tbody></table></div>
+<p>差值按 BA 减对照计算，单位为百分点。按初态整组配对重采样 50,000 次，给出逐项 95% 区间。原方案把 ±3 个百分点作为本次研究自定的相近范围，区间完全落入该范围才作相近解释。主条件的六项双侧检验按初态整体交换标签，用 Holm 法校正。其余比较用作机制诊断。</p>
+<p>任务沿用 MuJoCo 3.2.3 的 Panda 机械臂，载台速度 0.14 m/s，视觉和控制均为 20 Hz，固定增益 1.4 与 4.2。探头从上方正面接触，法向力至少 0.5 N，法向竖直分量绝对值至少 0.8，连续保持至少 6 ms。主实验 14,280 次尝试，补充 1,008 次。按初态配对，全部保留失败回合。这些结果只适用于这套控制器、轨迹与参数。</p>
+</div></details>
+<script>(()=>{
+ const el=id=>document.getElementById(id), data=JSON.parse(el('acDataset').textContent);
+ let name='K';
+ const format=v=>Math.abs(v)<.00001?'0.0':(v>0?'+':'−')+Math.abs(v).toFixed(1);
+ function draw(){
+   const selected=el('acCondition').value, cut=el('acCut').value;
+   const group=data[selected], k=name, label=k==='K'?'Kalman':'α-β', series=group[k];
+   el('acCut').options[1].disabled=!(series.late);
+   if(!series.late)el('acCut').value='early';
+   const s=series[el('acCut').value],t=selected.split('_')[0];
+   const tile=(n,c)=>'<div class="square '+c+'"><b>'+n+' 次</b><span>'+(n/2.1).toFixed(1)+'%</span></div>';
+   el('acMap').innerHTML='<div>前 ↓ 后 →</div><div>BA</div><div>'+label+'</div><div>BA</div>'+tile(s[0],'dark')+tile(s[1],'')+'<div>'+label+'</div>'+tile(s[2],'')+tile(s[3],'cold');
+   el('acInfo').textContent='每格 210 次 · 第 '+(el('acCut').value==='early'?'50':'51')+' 帧切换输出';
+   const bar=(text,x)=>'<div class="acLine"><span>'+text+'</span><strong>'+format(x)+'</strong></div><div class="acRow"><i style="left:'+(30+Math.min(x*3,0))+'%;width:'+Math.abs(x*3)+'%;background:'+(x>=0?'#76e1c2':'#ffbf80')+'"></i></div>';
+   el('acBars').innerHTML=bar('换之前的历史',s[4])+bar('换之后的估计器',s[5]);
+   el('acText').textContent='全程 BA 比全程 '+label+' 多命中 '+(s[0]-s[3])+' 次。保留 BA 的前段，后段换成 '+label+'，命中数从 '+s[0]+' 变为 '+s[1]+'。';
+ }
+ el('acTabs').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{name=i?'A':'K';el('acTabs').querySelectorAll('button').forEach((x,j)=>x.setAttribute('aria-pressed',String(i===j)));draw()});
+ el('acCut').onchange=draw;el('acCondition').onchange=draw;draw();
+})();
+</script>
+<div class="part">3.8　把结果用在新的系统里</div><h3>工程上先做哪一个判断？</h3><p class="answer" data-q="工程上先做哪一个判断？">若换向时的延迟确实限制任务，且速度能及时进入动作，就在相近平滑度下试 BA，否则先改善造成主要误差的环节。</p>
+<div class="decision"><article><b>值得试</b><div><h4>持续跟踪反复折返的目标，现用 EMA 或 One Euro</h4><p>先对齐平滑度，再看换向后误差减少多少，能否抵消其余时段的损失。本轮全程误差分别减少 0.54 和 0.21 mm。</p></div></article>
+<article><b>先查时序</b><div><h4>速度更新慢，或任务只在闭合、落点等单一时刻评分</h4><p>核对相机更新时间、速度进入动作的时刻和任务评分时刻。若改善到那时已消失，优先解决时序或末端对位问题。</p></div></article>
+<article><b>优先保留</b><div><h4>已经有调好的 Kalman 或 α-β 运动估计</h4><p>在同光流、相近平滑度下，二者在两个时段都更准。半径 18 mm 的拦截试验也支持保留预测方法。限时触碰时，先测换向前的相对位置，再按<a href="#cause">消融实验</a>分别调整位置反馈和速度前馈，同时检查持续跟踪的代价。</p></div></article></div></section>
+<section id="movies" class="chapter wrap"><div class="sectionTitle"><span>▶</span><div><small>演示室 · 12 组 MuJoCo 仿真对照</small><h2>答辩时最值得放哪几段？</h2><p class="answer" data-q="答辩时最值得放哪几段？">先看 03 和 04 对比平滑与预测，再看 05 理解控制器时序，最后用第三章图 7 展示限时拦截。</p>
+</div></div>
+<div class="watchLinks"><a href="#intercept">▶　四模型同步慢放 · 限时拦截</a><a href="#fineVideo">▶　三模型同步慢放 · 小容差</a><a href="#causeVideo">▶　位置反馈延迟对照</a></div><div class="cinema"><div class="player"><div id="videoHeading"></div><video id="showcase" controls playsinline muted preload="auto" aria-label="MuJoCo 成对演示视频"></video>
+<div class="transport"><button id="clipPlay">播放</button><input type="range" min="0" step="1" value="0" max="160" id="clipScrub" aria-label="逐帧浏览仿真回放"><output id="clipClock">0.00 s</output><button id="expandClip">全屏</button></div>
+<div class="frameTools"><button id="prevFrame">−1 帧</button><button id="nextFrame">+1 帧</button><button id="jumpTurn">首次反转</button><button id="jumpClose" hidden>首次闭合</button></div>
+<div class="vidTools"><button id="prevVid">← 上一段</button><button id="slow" aria-pressed="false">半速播放</button><button id="nextVid">下一段 →</button><a id="saveVid" download>保存 MP4 ↓</a></div>
+<p id="videoDesc" aria-live="polite"></p></div><div class="playlist" id="playlist" aria-label="选择演示视频"></div></div>
+<p class="caption">白圈标记目标中心，白色十字标记夹爪应跟随的参考点，彩色圆点表示末端位置。跟踪任务要求保持 10 cm 水平偏移。抓取片段改为直接显示夹爪与目标的水平距离，先结束的一侧定格至另一侧结束。</p>
+<details><summary>这些视频是怎样制作的？</summary><div><p class="answer" data-q="这些视频是怎样制作的？">使用 19 条已归档的动作序列在原 MuJoCo 环境重放，逐帧核对末端和目标的三维坐标，再把同初态的两次运行对齐。</p>
+<p>录像用独立观察视角重新渲染，原控制器使用的低分辨率输入和噪声没有重新加入展示画面。画面上叠加的真值标记只供解释。演示没有重新调用策略或增加统计样本。片段 03 与 04 匹配的是组均平滑度，单回合 jerk 可以不同。视频 08、09 特意各选一例双方独自成功的试验，不凭这两例推断成功率。</p>
+<p>跟踪视频从原评分起点开始，当前时间按评分段起点归零。抓取视频从策略运行首帧开始，首次闭合指令以夹爪动作首次转正为准。下载后的 MP4 带有完整标题、指标和时间轴，可以单独插入课件。</p></div></details></section><section id="summary" class="closing"><div class="wrap"><div class="eye">总结　/　三项研究贡献</div><h2>从神经机制到工程选择，<br>我们验证了什么？</h2><p class="answer " data-q="从神经机制到工程选择，我们验证了什么？">BA 的二维响应可以低成本地用于机器人跟踪，实际收益要在同等动作约束下用任务指标检验。</p><ol><li><div><h3>机制迁移 · 把 BA 用在哪里？</h3><p class="answer contrib" data-q="机制迁移 · 把 BA 用在哪里？">在速度前馈支路接入 BA，并用关闭前馈和替换 EMA 的对照，分清速度信息本身与方向处理各自的收益。</p>
+</div></li><li><div><h3>工程实现 · 简化后保留了什么？</h3><p class="answer contrib" data-q="工程实现 · 简化后保留了什么？">沿用已有二阶递推，在 48 对闭环轨迹中验证四状态实现保留了跟踪精度，本机方向处理约快 38 倍。</p>
+</div></li><li><div><h3>适用边界 · 什么条件能把纠偏转成任务收益？</h3><p class="answer contrib" data-q="适用边界 · 什么条件能把纠偏转成任务收益？">限时拦截看的是触碰时的相对位置，目标折返前稍微落后反而有利，给预测方法增加位置延迟就能复现 BA 的命中优势。</p>
+</div></li></ol><button data-notes class="start">查看五分钟讲稿 ↗</button></div></section><section id="methods" class="chapter wrap"><div class="sectionTitle"><span>＋</span><div><small>附录 · 数据与方法</small><h2>如何核对这些结果？</h2><p class="answer chapterAnswer" data-q="如何核对这些结果？">可下载逐回合表，按初态配对复核跟踪、抓取和限时拦截结果。</p></div></div>
+<details open><summary>三种闭环设置下，谁的跟踪误差最低？</summary><div><p class="answer " data-q="三种闭环设置下，谁的跟踪误差最低？">在固定参数的匀速与变速折返、匹配平滑度的匀速折返中，同光流组都是 Kalman 误差最低。</p>
+<p>每格为水平 RMSE（mm） / 末端 jerk（m/s³）。每行前两列的目标轨迹相同，前馈增益可能不同。破折号代表该条件没有测试。主分析使用视觉开发集选择的 72 ms，另列原 60 ms 作为参数敏感性检查。</p>
+<div class="scroll"><table class="num"><thead><tr><th scope="col">模块</th><th scope="col">固定 · 每秒反转</th><th scope="col">匹配 · 每秒反转</th><th scope="col">固定 · 变速折返</th></tr></thead><tbody><tr class="ba"><th scope="row">完整 BA</th><td>17.778 / 19.10</td><td>16.161 / 21.27</td><td>15.680 / 17.79</td></tr><tr><th scope="row">工程版 BA</th><td>17.778 / 19.10</td><td>16.161 / 21.27</td><td>15.680 / 17.79</td></tr><tr><th scope="row">Kalman</th><td>16.276 / 18.41</td><td>15.130 / 21.17</td><td>14.806 / 17.13</td></tr><tr><th scope="row">α-β</th><td>17.147 / 18.81</td><td>15.761 / 21.28</td><td>15.027 / 17.65</td></tr><tr><th scope="row">One Euro</th><td>18.271 / 18.05</td><td>16.369 / 21.21</td><td>16.016 / 16.86</td></tr><tr><th scope="row">EMA</th><td>18.548 / 17.90</td><td>16.697 / 21.19</td><td>16.257 / 16.70</td></tr><tr><th scope="row">二阶低通</th><td>17.670 / 20.59</td><td>17.075 / 21.28</td><td>15.613 / 19.15</td></tr><tr><th scope="row">完整 BA · 60 ms</th><td>17.216 / 19.88</td><td>—</td><td>15.203 / 18.62</td></tr><tr><th scope="row">工程版 BA · 60 ms</th><td>17.216 / 19.88</td><td>—</td><td>15.203 / 18.62</td></tr><tr><th scope="row">位置 α-β</th><td>13.655 / 25.58</td><td>15.760 / 21.14</td><td>12.311 / 23.42</td></tr><tr><th scope="row">位置 Kalman</th><td>14.287 / 24.21</td><td>15.698 / 21.18</td><td>12.932 / 22.07</td></tr></tbody></table></div>
+<p>旧版 60 ms 的 BA 在两类固定参数轨迹中都比 72 ms 更准，仍落后于光流 Kalman。按视觉确认延迟优化参数，不保证得到最小的机械臂跟踪误差。</p>
+</div></details>
+<details><summary>这些结果能推广到其他机器人吗？</summary><div><p class="answer " data-q="这些结果能推广到其他机器人吗？">当前结果来自同一仿真场景的配对比较，尚未在真机或其他平台上验证。</p>
+<h4>视觉层</h4><p>开发初态 0–3，评价初态 20–31。每初态两档速度、干净、像素噪声、微震、混合四种条件，开发 32 条、评价 96 条。BA 对 16 方向活动递推后投影，对照使用来自相同证据的二维投影。各模型网格包含 99 至 396 组候选，各自满足共同上限时优先最小化延迟。</p>
+<p>评价视频含 288 次反转，按真实位移投影变号标注。连续两帧方向正确，取第二帧时刻，10 帧未确认记 500 ms。稳定段排除开头 15 帧、每次反转前 2 帧到后 9 帧。主上限 0.1660158、次上限 0.1897323 像素/帧。只用主上限对应的参数进入主闭环评测。</p>
+<h4>机器人跟踪 · 588 回合</h4><p>MuJoCo 3.2.3，LIBERO 同一场景，Panda 机械臂，128 × 128 图像，单轴微震标准差 0.25 像素。位置反馈延迟一帧，超过 30 mm 的位置跳变被拒绝。每回合 200 个高层控制步，步长 50 ms，从第 40 帧至第 200 帧评分。jerk 从末端三维位置的三阶时间差分计算。</p>
+<ul><li><b>开发 216 回合。</b>8 个初态 × 9 个模块 × 3 档前馈增益（2.1、4.2、7.5）。初态 10 首帧误定位约 185 mm，评价前修订匹配标定，移除该初态的全部模型，以其余 7 个初态插值。保留原记录。位置组此前使用 8 条开发轨迹选参。</li>
+<li><b>固定参数 264 回合。</b>11 个模块 × 2 类轨迹 × 12 初态。Kₚ = 1.4、Kᵥ = 4.2。初态编号为 1、2、4、6、14、17、18、20、21、22、23、26。每回合重新渲染图像并执行动作。</li>
+<li><b>匹配平滑度 108 回合。</b>9 个模块 × 12 初态。Kₚ 保持 1.4，仅用开发数据插值 Kᵥ。组均 jerk 目标 21.5 m/s³，容差 ±2%，实际 21.14–21.28。各回合、各帧的平滑度仍有差异。动作限幅的触发比例也不同，Kalman 约 9.84%，BA 约 2.81%。</li></ul>
+<p>两组评价均未触发意外接触、出画、位置拒绝率大于 5%、视觉位置误差第 95 百分位超过 30 mm 或抬升超过 40 mm 的标记。早期实验与这 588 回合分开统计，多轮间复用了部分初态和任务，不能把所有回合当成独立样本。</p>
+<h4>统计解释</h4><p>先按初态汇总条件，再对同初态的差做配对比较。最新视觉和跟踪实验按初态有放回重采样 20,000 次，报告均值差的逐项 95% 分位区间，未做多重比较校正。表内展示四舍五入值，差值由未舍入值计算。所有结论限于所测输入、实现与参数范围，未验证真机、其他平台或能耗。</p>
+</div></details>
+<details><summary>怎样下载实验数据？</summary><div><p class="answer " data-q="怎样下载实验数据？">下方 35 份 CSV 均已嵌入报告，点击文件名即可离线保存。</p><p>T 表示固定控制参数，M 表示匹配平滑度，BA 是完整回路，Linear 是工程版 BA，AB 为 α-β，KF 为 Kalman，Euro 为 One Euro，pos 后缀表示位置输入。跟踪区间表中的 diff 以对照减 BA 计算，subset 选 all 可复核主表。拦截表中的 BA 指四状态实现，diff_pp 为 BA 减对照，delay 是下探启动延迟，−1 代表五窗汇总。小容差表的 start_ms 为名义计分窗起点，actual_start_ms 从载台实际折返算起。消融表中 B、K、A 分别指工程版 BA、Kalman 和 α-β，双字母依次表示切换前、后估计器。D 在下探时解除，H 始终保留到结束，X 仅平移盘面。P 与 V 表示位置和速度。</p>
+<div class="files"><a download="BA_视觉选参.csv" href="../AC/engineering/locks.csv">视觉选参 <small>CSV ↓</small></a><a download="BA_感知评价.csv" href="../AC/engineering/summary.csv">感知评价 <small>CSV ↓</small></a><a download="BA_感知配对区间.csv" href="../AC/engineering/vision_ci.csv">感知配对区间 <small>CSV ↓</small></a><a download="BA_回路等价检查.csv" href="../AC/engineering/equivalence.csv">回路等价检查 <small>CSV ↓</small></a><a download="BA_固定参数等价检查.csv" href="../AC/engineering/T_equivalence.csv">固定参数等价检查 <small>CSV ↓</small></a><a download="BA_匹配后等价检查.csv" href="../AC/engineering/M_equivalence.csv">匹配后等价检查 <small>CSV ↓</small></a><a download="BA_输入中断.csv" href="../AC/engineering/loss.csv">输入中断 <small>CSV ↓</small></a><a download="BA_低精度读出.csv" href="../AC/engineering/weak.csv">低精度读出 <small>CSV ↓</small></a><a download="BA_计算开销.csv" href="../AC/engineering/runtime.csv">计算开销 <small>CSV ↓</small></a><a download="BA_固定参数逐回合.csv" href="../AC/engineering/T_raw.csv">固定参数逐回合 <small>CSV ↓</small></a><a download="BA_固定参数区间.csv" href="../AC/engineering/T_ci.csv">固定参数区间 <small>CSV ↓</small></a><a download="BA_匹配后逐回合.csv" href="../AC/engineering/M_raw.csv">匹配后逐回合 <small>CSV ↓</small></a><a download="BA_匹配后区间.csv" href="../AC/engineering/M_ci.csv">匹配后区间 <small>CSV ↓</small></a><a download="BA_早期交叉对照.csv" href="../AC/supplement/B_raw.csv">早期交叉对照 <small>CSV ↓</small></a><a download="BA_跨轨迹预测.csv" href="../AC/supplement/C_test.csv">跨轨迹预测 <small>CSV ↓</small></a><a download="BA_抓取对齐.csv" href="../AC/E/transfer.csv">抓取对齐 <small>CSV ↓</small></a><a download="BA_抓取回放.csv" href="../AC/E/replay_summary.csv">抓取回放 <small>CSV ↓</small></a><a download="BA_速度读取频率.csv" href="../AC/physics/interactions.csv">速度读取频率 <small>CSV ↓</small></a><a download="BA_拦截逐回合.csv" href="../AC/intercept/episodes.csv">拦截逐回合 <small>CSV ↓</small></a><a download="BA_拦截配对差.csv" href="../AC/intercept/comparisons.csv">拦截配对差 <small>CSV ↓</small></a><a download="BA_触盘半径扫描.csv" href="../AC/intercept/tolerance.csv">触盘半径扫描 <small>CSV ↓</small></a><a download="BA_首次接触核验.csv" href="../AC/intercept/audit.csv">首次接触核验 <small>CSV ↓</small></a><a download="BA_小容差主检验.csv" href="../AC/fine/comparisons.csv">小容差主检验 <small>CSV ↓</small></a><a download="BA_小容差命中率.csv" href="../AC/fine/rates.csv">小容差命中率 <small>CSV ↓</small></a><a download="BA_小容差配对差.csv" href="../AC/fine/grid.csv">小容差配对差 <small>CSV ↓</small></a><a download="BA_小容差逐次触碰.csv" href="../AC/fine/episodes.csv">小容差逐次触碰 <small>CSV ↓</small></a><a download="BA_小容差运动分解.csv" href="../AC/fine/trajectory.csv">小容差运动分解 <small>CSV ↓</small></a><a download="BA_逐批胜负.csv" href="../AC/fine/consistency.csv">逐批胜负 <small>CSV ↓</small></a><a download="BA_延迟消融命中率.csv" href="../AC/causal/rates.csv">延迟消融命中率 <small>CSV ↓</small></a><a download="BA_延迟消融配对差.csv" href="../AC/causal/comparisons.csv">延迟消融配对差 <small>CSV ↓</small></a><a download="BA_阶段交叉分解.csv" href="../AC/causal/decomposition.csv">阶段交叉分解 <small>CSV ↓</small></a><a download="BA_消融位置核对.csv" href="../AC/causal/kinematics.csv">消融位置核对 <small>CSV ↓</small></a><a download="BA_消融逐次记录.csv" href="../AC/causal/episodes.csv">消融逐次记录 <small>CSV ↓</small></a><a download="BA_全程延迟对照.csv" href="../AC/causal/constant_comparisons.csv">全程延迟对照 <small>CSV ↓</small></a><a download="BA_全程延迟逐次记录.csv" href="../AC/causal/constant_episodes.csv">全程延迟逐次记录 <small>CSV ↓</small></a></div>
+<p class="caption">所附为选定的数值结果与逐回合指标，不含全部仿真原始帧、权重和运行环境。论文与仓库链接需联网访问。</p></div></details>
+<h3 class="refsTitle">文献与实现依据</h3>
+<ol class="refs">
+<li id="ref1"><a href="https://pubmed.ncbi.nlm.nih.gov/19249282/" target="_blank" rel="noopener">Murphy &amp; Miller，2009 · 平衡放大的理论模型 ↗</a></li>
+<li id="ref2"><a href="https://www.sciencedirect.com/science/article/pii/S0896627323008802" target="_blank" rel="noopener">Pattadkal 等，2024 · 灵长类视觉运动皮层中的平衡放大 ↗</a></li>
+<li id="ref3"><a href="https://www.sciencedirect.com/science/article/pii/S1474667017488033" target="_blank" rel="noopener">Controller Design for High-Performance Visual Servoing，1993 ↗</a></li>
+<li id="ref4"><a href="https://github.com/casiez/OneEuroFilter/blob/main/README.md" target="_blank" rel="noopener">Casiez 等 · One Euro Filter 原作者实现与调参说明 ↗</a></li>
+<li id="ref5"><a href="https://web.stanford.edu/class/cs231a/lectures_2025/Lecture14_OptimalEstimationCont%27.pdf" target="_blank" rel="noopener">Stanford CS231A · Optimal Estimation，动态状态估计 ↗</a></li>
+<li id="ref6"><a href="https://github.com/PayneLeee/Balanced-Amplification-Research/blob/1f720da7e8b7172464e347bee8ad9092e26b2710/02_核心代码与复现/exp01_theory_phase_and_bode/run_bode_pole_zero_analysis.py#L32-L95" target="_blank" rel="noopener">项目原版 · 第一方向谐波的状态方程与离散化 ↗</a></li>
+<li id="ref7"><a href="https://github.com/PayneLeee/Balanced-Amplification-Research/blob/course/report-revision/paper/paper.txt#L110" target="_blank" rel="noopener">课程修订分支 · 合成输入上的等价性验证 ↗</a></li>
+<li id="ref8"><a href="https://github.com/PayneLeee/Balanced-Amplification-Research/blob/course/report-revision/analysis/equivalence.py#L28-L52" target="_blank" rel="noopener">课程修订分支 · 二阶差分系数与数值校验 ↗</a></li>
+</ol>
+</section></main>
+<footer><div class="wrap"><span>神经与认知计算　/　平衡放大与视觉运动控制</span><a href="#top">回到顶部 ↑</a></div></footer>
+
+<dialog id="quick" aria-labelledby="quickTitle"><div class="dialoghead"><h2 id="quickTitle">一句话问答</h2><button id="quickClose">关闭 ×</button></div><div id="quickList"></div></dialog>
+<dialog id="notes" aria-labelledby="notesTitle"><div class="dialoghead"><h2 id="notesTitle">五分钟汇报讲稿</h2><button id="closeNotes" aria-label="关闭讲稿">关闭 ×</button></div>
+<div class="script">
+<h4>0:00–0:40　机械臂为什么会错过转向？</h4>
+<p class="cue">目标突然掉头和相机轻微抖动，第一帧看起来可能很像。</p>
+<p>看封面这段仿真记录。虚线是目标参考点，实线是手的位置。目标已经掉头，手还会沿旧方向走一小段。让手一看见变化就转向，又可能把相机抖动当成折返。要解决这个矛盾，我们想知道能不能借用视觉皮层处理方向变化的方式。</p>
+<h4>0:40–1:20　视觉皮层提供了什么思路？</h4>
+<p class="cue">平衡放大能让某些活动短暂增强，同时让旧方向的影响较快消退。</p>
+<p>请看图一。给兴奋和抑制群体施加同样大小的扰动，两者一升一降时，活动幅度短暂增大到两倍多。同时上升时，同一时刻只剩原来的三分之一。这个特性让我们想到，如果新方向能及时影响动作，手可能少走一些冤枉路。不过噪声也可能被放大，所以还得让机械臂实际试一试。</p>
+<h4>1:20–2:15　怎么把神经回路做成控制模块？</h4>
+<p class="cue">工程版 BA 用四个状态估计目标位移，再把结果送入速度前馈。</p>
+<p>图二里，上面这条路径先更新十六个方向的兴奋和抑制活动，再读出水平与垂直运动。下面这条路径先合成两个方向，每个方向只更新两个量。项目先前已经推导了二阶递推，并用合成信号验证过。我们进一步把它接入机械臂。手已经落后的距离由位置反馈来补，目标下一步怎么走则用这条速度前馈支路提前跟上。</p>
+<h4>2:15–3:00　简化之后，手还能跟得一样准吗？</h4>
+<p class="cue">固定控制参数的 48 对仿真轨迹中，两种 BA 实现的跟踪误差一致到数值精度。</p>
+<p>请看图四。虚线是完整 BA，实线是工程版，两个独立运行的回合画在一起几乎只看到一条线。本机测得方向处理从每帧约三百三十二微秒降到九微秒。这里测的只是方向处理。把运动输入连续切断八帧后，两种实现开始出现很小的差异，因此我们把结论限定在这项任务的二维浮点输出上。</p>
+<h4>3:00–4:05　哪种任务和控制器最值得试 BA？</h4>
+<p class="cue">优先试在要求换向后立刻跟准、又能逐帧用速度修正动作的跟踪系统中。</p>
+<p>请看视频零三。左边是工程版 BA，右边是指数平滑。下方有底色的区域是每次折返后半秒。把十二个初态放在一起看，平滑度接近时，BA 在这段时间平均少了一点二九毫米误差，在其他时间却多了零点八四毫米。任务越重视刚换向的这段时间，换 BA 就越有价值。再把右边换成卡尔曼，两个时段它都比 BA 更准。因此，目标经常掉头本身还不能决定用什么模型。</p>
+<h4>4:05–5:00　控制器和任务能用上这半秒吗？</h4>
+<p class="cue">速度要来得及改变动作，动作改善也要赶上任务评分。</p>
+<p>图像和机械臂都每秒更新二十次，但我们让控制器每秒只读两次速度。在微震和脉冲读出下，BA 对二阶低通的全程优势几乎消失。改成每帧读取，BA 平均少了零点七一毫米误差，手也动得更剧烈。抓取实验中，BA 让手少冲出约零点六五毫米，夹爪却要接近一秒后才收到闭合指令。最后两组都是二十次完成九次。于是我们把得分时间提前，让机械臂去碰一个移动圆盘。最早一档，三种方法都命中三十五次。再看六百毫秒那一档，BA 命中二十四次，卡尔曼三十五次，α-β 二十九次。把盘面缩到十二毫米，最早的窗口里 BA 反超了。为什么？盘子掉头回来，原先落后一点的手恰好离盘心更近。我们给卡尔曼的位置反馈加了七点五毫秒延迟，开始下探就撤掉，结果两者都命中一百八十七次。一直保留延迟，卡尔曼又多命中九次。选控制器时，先看触碰那一刻手应该在哪里。</p>
+</div></dialog>
+<script type="application/json" id="dataset">{"target": [-3.02, 3.98, 10.98, 17.98, 24.98, 31.98, 38.98, 45.98, 52.98, 59.98, 66.98, 67.95, 58.77, 52.17, 45.18, 38.18, 31.18, 24.18, 17.18, 10.18, 3.18, -3.82, -10.82, -17.82, -24.82, -31.82, -38.82, -45.82, -52.82, -59.82, -66.82, -67.95, -58.73, -52.0, -45.01, -38.01, -31.01, -24.01, -17.01, -10.01, -3.01, 3.99, 10.99, 17.99, 24.98, 31.98, 38.98, 45.98, 52.98, 59.98, 66.98, 67.95, 58.77, 52.17, 45.18, 38.18, 31.18, 24.18, 17.18, 10.18, 3.18, -3.82, -10.82, -17.82, -24.82, -31.82, -38.82, -45.82, -52.82, -59.82, -66.82, -67.95, -58.73, -52.0, -45.01, -38.01, -31.01, -24.01, -17.01, -10.01, -3.01], "arm": [-16.95, -7.68, -0.84, 6.04, 13.57, 20.88, 27.17, 34.0, 41.43, 48.88, 56.03, 61.77, 67.59, 71.76, 69.96, 63.07, 54.91, 45.54, 35.32, 25.12, 16.32, 9.83, 5.0, -1.08, -8.07, -14.53, -21.24, -28.68, -36.58, -45.45, -55.29, -64.99, -72.92, -78.17, -76.41, -67.32, -54.58, -42.12, -32.67, -23.94, -15.06, -6.51, 0.75, 7.43, 14.11, 20.48, 28.32, 35.02, 39.81, 44.54, 49.1, 54.6, 61.81, 67.43, 66.88, 61.4, 53.8, 45.06, 36.0, 26.78, 18.96, 12.88, 7.98, 1.98, -6.46, -13.99, -20.82, -29.66, -39.11, -48.26, -57.15, -65.34, -72.52, -75.61, -72.77, -66.08, -57.38, -47.27, -37.24, -26.89, -16.47], "dist": [13.93, 11.67, 11.96, 12.05, 11.47, 11.22, 12.09, 12.6, 11.93, 11.19, 10.97, 6.23, 8.86, 19.59, 24.79, 24.94, 23.86, 21.44, 18.25, 15.16, 13.5, 14.22, 16.64, 17.31, 17.02, 17.41, 17.65, 17.39, 17.18, 16.18, 13.2, 5.62, 14.53, 26.17, 31.4, 29.3, 23.63, 18.58, 16.55, 14.96, 12.69, 10.67, 10.26, 10.56, 10.88, 11.52, 10.78, 10.97, 13.31, 16.13, 18.86, 14.12, 5.14, 15.93, 22.1, 23.35, 22.76, 21.07, 18.9, 16.6, 15.84, 16.87, 18.98, 20.1, 18.67, 18.09, 18.14, 16.16, 13.87, 12.0, 10.13, 3.11, 13.79, 23.72, 27.98, 28.29, 26.49, 23.3, 20.23, 16.88, 13.46], "events": [12, 32, 52, 72], "pairTrace": [["36.00,110.34 43.00,121.64 50.00,120.20 57.00,119.76 64.00,122.66 71.00,123.90 78.00,119.53 85.00,117.02 92.00,120.33 99.00,124.06 106.00,125.17 113.00,148.86 120.00,135.68 127.00,82.05 134.00,56.07 141.00,55.31 148.00,60.69 155.00,72.81 162.00,88.73 169.00,104.21 176.00,112.52 183.00,108.89 190.00,96.82 197.00,93.46 204.00,94.88 211.00,92.94 218.00,91.75 225.00,93.03 232.00,94.11 239.00,99.10 246.00,114.01 253.00,151.92 260.00,107.33 267.00,49.16 274.00,22.99 281.00,33.49 288.00,61.83 295.00,87.12 302.00,97.25 309.00,105.18 316.00,116.53 323.00,126.66 330.00,128.68 337.00,127.21 344.00,125.60 351.00,122.38 358.00,126.09 365.00,125.13 372.00,113.43 379.00,99.33 386.00,85.70 393.00,109.39 400.00,154.32 407.00,100.36 414.00,69.51 421.00,63.23 428.00,66.18 435.00,74.64 442.00,85.49 449.00,96.98 456.00,100.81 463.00,95.65 470.00,85.08 477.00,79.50 484.00,86.67 491.00,89.56 498.00,89.30 505.00,99.21 512.00,110.66 519.00,120.00 526.00,129.36 533.00,164.45 540.00,111.04 547.00,61.38 554.00,40.09 561.00,38.55 568.00,47.57 575.00,63.48 582.00,78.86 589.00,95.58 596.00,112.69", "17.367 mm"], ["36.00,97.25 43.00,110.01 50.00,112.04 57.00,114.87 64.00,120.45 71.00,123.56 78.00,120.54 85.00,118.56 92.00,121.28 99.00,124.39 106.00,125.15 113.00,148.82 120.00,135.59 127.00,81.83 134.00,54.43 141.00,50.58 148.00,52.91 155.00,63.06 162.00,78.19 169.00,94.26 176.00,103.53 183.00,101.94 190.00,92.29 197.00,91.14 204.00,93.79 211.00,93.06 218.00,92.40 225.00,92.59 232.00,93.39 239.00,99.40 246.00,113.77 253.00,150.28 260.00,110.10 267.00,53.14 274.00,25.15 281.00,32.43 288.00,56.18 295.00,77.20 302.00,86.54 309.00,95.93 316.00,108.83 323.00,120.20 330.00,123.59 337.00,123.00 344.00,122.54 351.00,121.10 358.00,125.22 365.00,124.19 372.00,113.26 379.00,100.17 386.00,87.32 393.00,110.57 400.00,153.79 407.00,99.71 414.00,67.48 421.00,57.99 428.00,58.35 435.00,65.89 442.00,76.56 449.00,88.67 456.00,93.48 463.00,89.38 470.00,80.08 477.00,77.10 484.00,85.30 491.00,87.45 498.00,87.71 505.00,97.83 512.00,109.95 519.00,120.05 526.00,128.87 533.00,163.31 540.00,113.37 547.00,63.63 554.00,39.76 561.00,33.19 568.00,37.98 575.00,51.43 582.00,67.01 589.00,85.13 596.00,103.48", "18.098 mm"], ["36.00,125.28 43.00,140.75 50.00,142.80 57.00,144.30 64.00,147.02 71.00,145.93 78.00,138.11 85.00,131.34 92.00,131.13 99.00,131.97 106.00,130.57 113.00,152.56 120.00,134.02 127.00,81.98 134.00,57.32 141.00,57.60 148.00,64.96 155.00,80.47 162.00,100.30 169.00,119.83 176.00,130.90 183.00,128.99 190.00,117.72 197.00,114.83 204.00,115.10 211.00,111.15 218.00,107.12 225.00,104.01 232.00,101.31 239.00,104.13 246.00,117.29 253.00,151.30 260.00,104.09 267.00,46.76 274.00,20.44 281.00,30.18 288.00,59.92 295.00,89.81 302.00,106.63 309.00,120.91 316.00,137.11 323.00,150.51 330.00,153.71 337.00,151.43 344.00,148.12 351.00,142.99 358.00,143.39 365.00,139.30 372.00,124.75 379.00,107.72 386.00,91.74 393.00,112.76 400.00,151.10 407.00,99.55 414.00,70.40 421.00,65.33 428.00,70.50 435.00,82.49 442.00,97.09 449.00,112.15 456.00,118.52 463.00,114.69 470.00,104.58 477.00,99.12 484.00,104.84 491.00,104.99 498.00,103.36 505.00,111.87 512.00,122.01 519.00,129.68 526.00,136.76 533.00,169.01 540.00,106.52 547.00,57.96 554.00,37.14 561.00,36.04 568.00,47.59 575.00,67.92 582.00,89.08 589.00,111.21 596.00,132.15", "15.823 mm"]], "vision": ["<div class=\"scroll\"><table class=\"num\"><thead><tr><th scope=\"col\">光流处理模块<\/th><th scope=\"col\">确认延迟 ms<\/th><th scope=\"col\">稳定段误差 px/帧<\/th><th scope=\"col\">稳定段误向率<\/th><\/tr><\/thead><tbody><tr><th scope=\"row\">α-β<\/th><td>109.55<\/td><td>0.16455<\/td><td>1.84%<\/td><\/tr><tr><th scope=\"row\">二阶低通<\/th><td>111.81<\/td><td>0.16488<\/td><td>0.84%<\/td><\/tr><tr class=\"ba\"><th scope=\"row\">完整 BA<\/th><td>113.02<\/td><td>0.16496<\/td><td>0.92%<\/td><\/tr><tr><th scope=\"row\">工程版 BA<\/th><td>113.02<\/td><td>0.16496<\/td><td>0.92%<\/td><\/tr><tr><th scope=\"row\">Kalman<\/th><td>115.10<\/td><td>0.16411<\/td><td>1.11%<\/td><\/tr><tr><th scope=\"row\">One Euro<\/th><td>119.79<\/td><td>0.16525<\/td><td>1.10%<\/td><\/tr><tr><th scope=\"row\">EMA<\/th><td>121.35<\/td><td>0.16473<\/td><td>1.03%<\/td><\/tr><\/tbody><\/table><\/div>", "<div class=\"scroll\"><table class=\"num\"><thead><tr><th scope=\"col\">光流处理模块<\/th><th scope=\"col\">确认延迟 ms<\/th><th scope=\"col\">稳定段误差 px/帧<\/th><th scope=\"col\">稳定段误向率<\/th><\/tr><\/thead><tbody><tr><th scope=\"row\">二阶低通<\/th><td>72.92<\/td><td>0.18927<\/td><td>3.72%<\/td><\/tr><tr><th scope=\"row\">EMA<\/th><td>73.78<\/td><td>0.18906<\/td><td>3.76%<\/td><\/tr><tr class=\"ba\"><th scope=\"row\">完整 BA<\/th><td>77.08<\/td><td>0.18722<\/td><td>3.43%<\/td><\/tr><tr><th scope=\"row\">工程版 BA<\/th><td>77.08<\/td><td>0.18722<\/td><td>3.43%<\/td><\/tr><tr><th scope=\"row\">One Euro<\/th><td>77.60<\/td><td>0.18969<\/td><td>3.79%<\/td><\/tr><tr><th scope=\"row\">α-β<\/th><td>81.60<\/td><td>0.18550<\/td><td>3.44%<\/td><\/tr><tr><th scope=\"row\">Kalman<\/th><td>81.94<\/td><td>0.18799<\/td><td>3.28%<\/td><\/tr><\/tbody><\/table><\/div>"], "compare": [["<div class=\"scroll\"><table class=\"rank num\"><thead><tr><th scope=\"col\">模型<\/th><th scope=\"col\">跟踪误差 mm<\/th><th scope=\"col\">相对 BA 差值<\/th><th scope=\"col\">jerk<\/th><th scope=\"col\">Kᵥ<\/th><\/tr><\/thead><tbody><tr><th scope=\"row\">Kalman<\/th><td><div class=\"bar KF\"><i style=\"width:81.3808%\"><\/i><b>16.276<\/b><\/div><\/td><td><span class=\"minus\">-1.502<\/span><\/td><td>18.41<\/td><td>4.200<\/td><\/tr><tr><th scope=\"row\">α-β<\/th><td><div class=\"bar AB\"><i style=\"width:85.7331%\"><\/i><b>17.147<\/b><\/div><\/td><td><span class=\"minus\">-0.631<\/span><\/td><td>18.81<\/td><td>4.200<\/td><\/tr><tr><th scope=\"row\">二阶低通<\/th><td><div class=\"bar IIR2\"><i style=\"width:88.3500%\"><\/i><b>17.670<\/b><\/div><\/td><td><span class=\"minus\">-0.108<\/span><\/td><td>20.59<\/td><td>4.200<\/td><\/tr><tr class=\"ba\"><th scope=\"row\">完整 BA<\/th><td><div class=\"bar BA\"><i style=\"width:88.8899%\"><\/i><b>17.778<\/b><\/div><\/td><td>—<\/td><td>19.10<\/td><td>4.200<\/td><\/tr><tr><th scope=\"row\">工程版 BA<\/th><td><div class=\"bar Linear\"><i style=\"width:88.8899%\"><\/i><b>17.778<\/b><\/div><\/td><td>—<\/td><td>19.10<\/td><td>4.200<\/td><\/tr><tr><th scope=\"row\">One Euro<\/th><td><div class=\"bar Euro\"><i style=\"width:91.3558%\"><\/i><b>18.271<\/b><\/div><\/td><td><span class=\"plus\">+0.493<\/span><\/td><td>18.05<\/td><td>4.200<\/td><\/tr><tr><th scope=\"row\">EMA<\/th><td><div class=\"bar EMA\"><i style=\"width:92.7402%\"><\/i><b>18.548<\/b><\/div><\/td><td><span class=\"plus\">+0.770<\/span><\/td><td>17.90<\/td><td>4.200<\/td><\/tr><\/tbody><\/table><\/div>", "<div class=\"scroll\"><table class=\"rank num\"><thead><tr><th scope=\"col\">模型<\/th><th scope=\"col\">跟踪误差 mm<\/th><th scope=\"col\">相对 BA 差值<\/th><th scope=\"col\">jerk<\/th><th scope=\"col\">Kᵥ<\/th><\/tr><\/thead><tbody><tr><th scope=\"row\">位置 α-β<\/th><td><div class=\"bar ABpos\"><i style=\"width:68.2732%\"><\/i><b>13.655<\/b><\/div><\/td><td><span class=\"minus\">-4.123<\/span><\/td><td>25.58<\/td><td>4.200<\/td><\/tr><tr><th scope=\"row\">位置 Kalman<\/th><td><div class=\"bar KFpos\"><i style=\"width:71.4337%\"><\/i><b>14.287<\/b><\/div><\/td><td><span class=\"minus\">-3.491<\/span><\/td><td>24.21<\/td><td>4.200<\/td><\/tr><\/tbody><\/table><\/div>"], ["<div class=\"scroll\"><table class=\"rank num\"><thead><tr><th scope=\"col\">模型<\/th><th scope=\"col\">跟踪误差 mm<\/th><th scope=\"col\">相对 BA 差值<\/th><th scope=\"col\">jerk<\/th><th scope=\"col\">Kᵥ<\/th><\/tr><\/thead><tbody><tr><th scope=\"row\">Kalman<\/th><td><div class=\"bar KF\"><i style=\"width:75.6486%\"><\/i><b>15.130<\/b><\/div><\/td><td><span class=\"minus\">-1.031<\/span><\/td><td>21.17<\/td><td>6.523<\/td><\/tr><tr><th scope=\"row\">α-β<\/th><td><div class=\"bar AB\"><i style=\"width:78.8026%\"><\/i><b>15.761<\/b><\/div><\/td><td><span class=\"minus\">-0.400<\/span><\/td><td>21.28<\/td><td>5.719<\/td><\/tr><tr><th scope=\"row\">工程版 BA<\/th><td><div class=\"bar Linear\"><i style=\"width:80.8036%\"><\/i><b>16.161<\/b><\/div><\/td><td>—<\/td><td>21.27<\/td><td>5.958<\/td><\/tr><tr class=\"ba\"><th scope=\"row\">完整 BA<\/th><td><div class=\"bar BA\"><i style=\"width:80.8036%\"><\/i><b>16.161<\/b><\/div><\/td><td>—<\/td><td>21.27<\/td><td>5.958<\/td><\/tr><tr><th scope=\"row\">One Euro<\/th><td><div class=\"bar Euro\"><i style=\"width:81.8431%\"><\/i><b>16.369<\/b><\/div><\/td><td><span class=\"plus\">+0.208<\/span><\/td><td>21.21<\/td><td>6.582<\/td><\/tr><tr><th scope=\"row\">EMA<\/th><td><div class=\"bar EMA\"><i style=\"width:83.4873%\"><\/i><b>16.697<\/b><\/div><\/td><td><span class=\"plus\">+0.537<\/span><\/td><td>21.19<\/td><td>6.862<\/td><\/tr><tr><th scope=\"row\">二阶低通<\/th><td><div class=\"bar IIR2\"><i style=\"width:85.3740%\"><\/i><b>17.075<\/b><\/div><\/td><td><span class=\"plus\">+0.914<\/span><\/td><td>21.28<\/td><td>4.705<\/td><\/tr><\/tbody><\/table><\/div>", "<div class=\"scroll\"><table class=\"rank num\"><thead><tr><th scope=\"col\">模型<\/th><th scope=\"col\">跟踪误差 mm<\/th><th scope=\"col\">相对 BA 差值<\/th><th scope=\"col\">jerk<\/th><th scope=\"col\">Kᵥ<\/th><\/tr><\/thead><tbody><tr><th scope=\"row\">位置 Kalman<\/th><td><div class=\"bar KFpos\"><i style=\"width:78.4879%\"><\/i><b>15.698<\/b><\/div><\/td><td><span class=\"minus\">-0.463<\/span><\/td><td>21.18<\/td><td>2.862<\/td><\/tr><tr><th scope=\"row\">位置 α-β<\/th><td><div class=\"bar ABpos\"><i style=\"width:78.8002%\"><\/i><b>15.760<\/b><\/div><\/td><td><span class=\"minus\">-0.401<\/span><\/td><td>21.14<\/td><td>2.679<\/td><\/tr><\/tbody><\/table><\/div>"], ["<div class=\"scroll\"><table class=\"rank num\"><thead><tr><th scope=\"col\">模型<\/th><th scope=\"col\">跟踪误差 mm<\/th><th scope=\"col\">相对 BA 差值<\/th><th scope=\"col\">jerk<\/th><th scope=\"col\">Kᵥ<\/th><\/tr><\/thead><tbody><tr><th scope=\"row\">Kalman<\/th><td><div class=\"bar KF\"><i style=\"width:74.0280%\"><\/i><b>14.806<\/b><\/div><\/td><td><span class=\"minus\">-0.874<\/span><\/td><td>17.13<\/td><td>4.200<\/td><\/tr><tr><th scope=\"row\">α-β<\/th><td><div class=\"bar AB\"><i style=\"width:75.1346%\"><\/i><b>15.027<\/b><\/div><\/td><td><span class=\"minus\">-0.653<\/span><\/td><td>17.65<\/td><td>4.200<\/td><\/tr><tr><th scope=\"row\">二阶低通<\/th><td><div class=\"bar IIR2\"><i style=\"width:78.0647%\"><\/i><b>15.613<\/b><\/div><\/td><td><span class=\"minus\">-0.067<\/span><\/td><td>19.15<\/td><td>4.200<\/td><\/tr><tr><th scope=\"row\">工程版 BA<\/th><td><div class=\"bar Linear\"><i style=\"width:78.4002%\"><\/i><b>15.680<\/b><\/div><\/td><td>—<\/td><td>17.79<\/td><td>4.200<\/td><\/tr><tr class=\"ba\"><th scope=\"row\">完整 BA<\/th><td><div class=\"bar BA\"><i style=\"width:78.4002%\"><\/i><b>15.680<\/b><\/div><\/td><td>—<\/td><td>17.79<\/td><td>4.200<\/td><\/tr><tr><th scope=\"row\">One Euro<\/th><td><div class=\"bar Euro\"><i style=\"width:80.0792%\"><\/i><b>16.016<\/b><\/div><\/td><td><span class=\"plus\">+0.336<\/span><\/td><td>16.86<\/td><td>4.200<\/td><\/tr><tr><th scope=\"row\">EMA<\/th><td><div class=\"bar EMA\"><i style=\"width:81.2846%\"><\/i><b>16.257<\/b><\/div><\/td><td><span class=\"plus\">+0.577<\/span><\/td><td>16.70<\/td><td>4.200<\/td><\/tr><\/tbody><\/table><\/div>", "<div class=\"scroll\"><table class=\"rank num\"><thead><tr><th scope=\"col\">模型<\/th><th scope=\"col\">跟踪误差 mm<\/th><th scope=\"col\">相对 BA 差值<\/th><th scope=\"col\">jerk<\/th><th scope=\"col\">Kᵥ<\/th><\/tr><\/thead><tbody><tr><th scope=\"row\">位置 α-β<\/th><td><div class=\"bar ABpos\"><i style=\"width:61.5554%\"><\/i><b>12.311<\/b><\/div><\/td><td><span class=\"minus\">-3.369<\/span><\/td><td>23.42<\/td><td>4.200<\/td><\/tr><tr><th scope=\"row\">位置 Kalman<\/th><td><div class=\"bar KFpos\"><i style=\"width:64.6576%\"><\/i><b>12.932<\/b><\/div><\/td><td><span class=\"minus\">-2.749<\/span><\/td><td>22.07<\/td><td>4.200<\/td><\/tr><\/tbody><\/table><\/div>"]], "weights": [[["EMA", [[48.8483916873227, -19.712376459685373], [56.250034838091096, -16.803038556218965], [54.171538691521675, -18.46683568022999], [55.27502204744252, -20.20403952584543], [52.51772278948158, -16.03515721307042], [50.296539827253866, -15.695158981160162], [52.15895684191776, -17.882622861429425], [55.398167935486015, -17.795601098767207], [54.42691771132803, -17.287918299655246], [55.86082679572809, -18.31680990866623], [50.79842632051691, -21.885120219032757], [49.025174292923566, -17.05156392515073]]], ["One Euro", [[22.54233064415081, -15.318882784155335], [33.88533666272008, -12.442228817456439], [24.67361767063153, -14.483941146047002], [29.178364403215483, -16.42423643786148], [31.00934218239962, -12.315711125133262], [30.120015817274407, -13.149177444075406], [28.442228035467906, -14.868793728557549], [28.938982315166527, -14.189030992503419], [30.724546767906702, -14.476978341568028], [28.85208112836216, -15.515555215645705], [24.628234201509883, -17.28742683847878], [20.156068887380627, -13.618380762687167]]], ["二阶低通", [[12.523537293858624, 49.76682791888496], [14.92187180155014, 48.33908011808825], [19.74765903272572, 48.91921431460581], [10.951649120285879, 50.91927619143047], [12.288826572382959, 45.956021514358014], [13.529327804282332, 43.891786111861904], [17.50392332713153, 48.05661556396086], [15.344220691667545, 47.2290251099966], [6.979003854614234, 43.54655878966847], [12.921950884794171, 48.25022031678246], [16.665051481575063, 53.25128682349924], [6.346899451777119, 43.51645187840779]]], ["α-β", [[-10.5704882347585, -17.503870338004575], [-8.112750482777642, -15.846320997008092], [-7.414693460296462, -16.789807894754233], [-8.257741683698498, -18.136816012112078], [-10.377878838319987, -15.363152238072402], [-10.229979251225245, -14.664954424167476], [-10.001606639283807, -16.144044899726964], [-8.51792534091345, -15.444831479649437], [-10.177187019727285, -15.094100019932043], [-7.732585051245337, -15.603488336528926], [-8.821497456826762, -18.3104432677097], [-12.120277297198527, -15.784610234220764]]], ["Kalman", [[-28.296023194112138, -42.735817073498055], [-36.83932712751795, -39.850738586072026], [-32.05926356846027, -41.18157520526775], [-18.49195559979512, -44.24127159147818], [-26.85221027281051, -32.945372422470015], [-27.070663737526218, -31.343883005843097], [-30.834103446669758, -38.28242728282562], [-31.87413977437768, -33.60111143434048], [-12.239473888205112, -30.87275700858615], [-26.67339898076051, -36.23416385922519], [-31.239820790410988, -49.32982344787665], [-17.19227965114476, -33.08055963558061]]]], [["EMA", [[48.17231595086167, 3.37071439286683], [54.66217907740776, 4.8135876693574176], [54.32215985706199, 4.018951641152], [52.57035074846897, 3.576162287428076], [53.13820825564727, 4.179290329472991], [50.96712812038197, 3.561009363061828], [53.53015867016916, 3.4973617727611384], [53.49647996637435, 3.450517107878369], [51.30579814724143, 1.824202327831614], [53.180097593919754, 3.7777556627056583], [50.2501263396789, 3.738810287215756], [50.135701830090056, 2.1239806192100446]]], ["One Euro", [[29.189915115640872, 2.1716364534643446], [37.625779064717676, 3.8060874790174637], [31.69331460739619, 2.5506341249339926], [33.12170343917876, 1.4435381677000692], [36.93762168492219, 3.025334318900491], [35.86375777672032, 1.7066236166376711], [35.03420913847356, 1.684539020533066], [33.89231389258913, 2.3354673567611712], [34.43727707667006, -0.32412660014614403], [33.33801367924042, 1.4410545602382], [30.47029242248624, 2.1957208714241574], [29.515275054928225, 1.0621013666512908]]], ["二阶低通", [[-7.109443862677892, 1.0159357503148385], [-9.29043738509364, 0.8137501917867098], [-9.237442513407586, 0.8562796938468864], [-8.835668583934591, 1.0518130952436309], [-8.538362850432065, 0.8225088619907694], [-8.389102015083722, 0.9506981593005435], [-8.584832301115, 1.1698803858873816], [-8.94875764533191, 0.9216420200610003], [-8.498618993713706, 1.2168993649632114], [-9.26798448394345, 0.647927510276844], [-8.164082467725848, 1.090966206821804], [-8.039571188519346, 1.1891535271215616]]], ["α-β", [[-14.35656563131198, -31.246946992395863], [-13.826883467760638, -29.966375238054752], [-13.624537216624276, -30.66886923494124], [-13.187903738550801, -32.33349261016011], [-14.297336067259835, -29.7229171109077], [-14.202435215311255, -28.45251456783319], [-15.427944717912283, -30.29342936986717], [-14.285397240400698, -29.63103578434692], [-13.796409183703815, -28.700140471758232], [-13.112743643884755, -29.77227938459984], [-14.245490198121104, -32.081298305959365], [-14.010724618700863, -29.072088723056282]]], ["Kalman", [[-46.34213956721857, -56.241140232747796], [-50.71299381389002, -56.298325034611665], [-49.08542867332079, -55.703962730895626], [-44.34120935631563, -58.74799156042559], [-49.938262802672796, -53.93886596206042], [-47.47289002873998, -51.855393603154965], [-51.860619706966816, -55.88095863682574], [-47.68772369262996, -52.8810582282091], [-43.39111599698822, -51.3627978813069], [-47.78572066963039, -53.76295111813883], [-46.743806648846885, -58.859260347474134], [-45.424192622563965, -51.298821374376615]]]]], "movies": [{"title": "速度前馈让机械臂少落后多少？", "subtitle": "初态 19  /  每秒折返  /  相同位置增益", "guide": "比较整条速度前馈支路的作用，不能把全部改善归给 BA。", "file": "01_速度前馈.mp4", "frames": 161, "pair": [{"key": "B-19-P1.4-NoFF", "delta": [0.0, 0.0], "n": 161, "rmse": 25.398787247407288, "jerk": 17.96679121337959}, {"key": "B-19-common-BA", "delta": [0.0, 0.0], "n": 161, "rmse": 17.586768244270182, "jerk": 20.356335004043036}], "size": 775278, "turnFrame": 12}, {"title": "把 32 个状态减到 4 个，手的轨迹变了吗？", "subtitle": "初态 1  /  每秒折返  /  固定增益", "guide": "独立运行的两种实现几乎重合，图中显示的是同一时刻的水平误差。", "file": "02_回路简化.mp4", "frames": 161, "pair": [{"key": "T-1-regular-BA", "delta": [0.0, 0.0], "n": 161, "rmse": 17.36748010431264, "jerk": 17.62485377857851}, {"key": "T-1-regular-Linear", "delta": [0.0, 0.0], "n": 161, "rmse": 17.367480104312616, "jerk": 17.624853778578547}], "size": 786743, "turnFrame": 12}, {"title": "换向时的领先，能抵消平时的落后吗？", "subtitle": "初态 1  /  每秒折返  /  匹配组均平滑度", "guide": "关注每次反转后的半秒，再对比其余时段。先看整段曲线，再看单帧。", "file": "03_工程版BA与EMA.mp4", "frames": 161, "pair": [{"key": "M-1-regular-Linear", "delta": [0.0, 0.0], "n": 161, "rmse": 15.729919623565749, "jerk": 19.54796517064998}, {"key": "M-1-regular-EMA", "delta": [0.0, 0.0], "n": 161, "rmse": 16.192939838641585, "jerk": 19.718651269207463}], "size": 806220, "turnFrame": 12}, {"title": "换成带预测的估计器，结果会怎样？", "subtitle": "初态 1  /  每秒折返  /  匹配组均平滑度", "guide": "同一组运动条件。比较整段误差，并检查反转后的误差是否也减小。", "file": "04_工程版BA与Kalman.mp4", "frames": 161, "pair": [{"key": "M-1-regular-Linear", "delta": [0.0, 0.0], "n": 161, "rmse": 15.729919623565749, "jerk": 19.54796517064998}, {"key": "M-1-regular-KF", "delta": [0.0, 0.0], "n": 161, "rmse": 14.558821906679283, "jerk": 19.725349743115377}], "size": 815468, "turnFrame": 12}, {"title": "控制器多久读取一次新速度？", "subtitle": "初态 15  /  微震与脉冲读出  /  固定增益", "guide": "两侧相机和动作都保持 20 Hz。仅改变速度读取频率，读取间隔内保持上一次的值。", "file": "05_前馈读取频率.mp4", "frames": 181, "pair": [{"key": "C2_Q4_BA_15", "delta": [0.0, 0.0], "n": 181, "rmse": 21.986615926375766, "jerk": 18.976124178195374}, {"key": "C20_Q4_BA_15", "delta": [0.0, 0.0], "n": 181, "rmse": 16.51289518066463, "jerk": 27.093499927645578}], "size": 853162, "turnFrame": 5}, {"title": "速度和折返点都改变，手能跟上吗？", "subtitle": "初态 1  /  非周期变速折返  /  固定增益", "guide": "目标分段变速，依次比较全程跟踪误差和动作平滑度。", "file": "06_变速跟踪.mp4", "frames": 161, "pair": [{"key": "T-1-variable-Linear", "delta": [0.0, 0.0], "n": 161, "rmse": 16.474527345062025, "jerk": 16.73877098775315}, {"key": "T-1-variable-KF", "delta": [0.0, 0.0], "n": 161, "rmse": 15.827637357959546, "jerk": 16.15159474519516}], "size": 774892, "turnFrame": 3}, {"title": "跟得更准，动作也更平稳吗？", "subtitle": "初态 19  /  每秒折返  /  固定增益", "guide": "这组实验保持控制参数相同，实际动作平滑度随方向模块改变。", "file": "07_强前馈对照.mp4", "frames": 161, "pair": [{"key": "B-19-common-BA", "delta": [0.0, 0.0], "n": 161, "rmse": 17.586768244270182, "jerk": 20.356335004043036}, {"key": "B-19-common-FNA", "delta": [0.0, 0.0], "n": 161, "rmse": 16.687280930495234, "jerk": 23.50347459109485}], "size": 766944, "turnFrame": 12}, {"title": "同一次折返，抓取结果如何分化？", "subtitle": "初态 11  /  0.09 m/s  /  连续速度前馈", "guide": "两组各有 4 次独自成功。这里选取 BA 独自成功的一个初态，与下一例成对展示。", "file": "08_抓取初态11.mp4", "frames": 400, "pair": [{"key": "G-11-BA", "delta": [0.0, 0.0], "n": 375, "close": 45, "rev": 25, "success": true}, {"key": "G-11-IIR2", "delta": [0.0, 0.0], "n": 400, "close": 45, "rev": 25, "success": false}], "size": 1259065, "turnFrame": 25}, {"title": "换一个起点，成功的一方也会变吗？", "subtitle": "初态 14  /  0.09 m/s  /  连续速度前馈", "guide": "这是二阶低通独自成功的一个初态。全部 20 对试验中，两组各成功 9 次。", "file": "09_抓取初态14.mp4", "frames": 400, "pair": [{"key": "G-14-BA", "delta": [0.0, 0.0], "n": 400, "close": 41, "rev": 25, "success": false}, {"key": "G-14-IIR2", "delta": [0.0, 0.0], "n": 306, "close": 41, "rev": 25, "success": true}], "size": 1201385, "turnFrame": 25}, {"title": "每秒只读两次速度，谁更准？", "subtitle": "初态 15  /  微震与脉冲读出  /  前馈 2 Hz", "guide": "比较反转后与其余时段。这里是单个初态，组均差异见报告。", "file": "10_低频读取对照.mp4", "frames": 181, "pair": [{"key": "C2_Q4_BA_15", "delta": [0.0, 0.0], "n": 181, "rmse": 21.986615926375766, "jerk": 18.976124178195374}, {"key": "C2_Q4_IIR2_scaled_15", "delta": [0.0, 0.0], "n": 181, "rmse": 21.618698492020055, "jerk": 18.317392270409236}], "size": 860293, "turnFrame": 5}, {"title": "每帧读取新速度，谁更准？", "subtitle": "初态 15  /  微震与脉冲读出  /  前馈 20 Hz", "guide": "与上一例使用相同的初态、目标轨迹和控制增益。", "file": "11_高频读取对照.mp4", "frames": 181, "pair": [{"key": "C20_Q4_BA_15", "delta": [0.0, 0.0], "n": 181, "rmse": 16.51289518066463, "jerk": 27.093499927645578}, {"key": "C20_Q4_IIR2_scaled_15", "delta": [0.0, 0.0], "n": 181, "rmse": 17.055542754549325, "jerk": 26.258793346024408}], "size": 863172, "turnFrame": 5}, {"title": "变速跟踪时，换掉 EMA 有用吗？", "subtitle": "初态 1  /  非周期变速折返  /  固定增益", "guide": "两侧位置和前馈增益都相同，需同时比较精度与动作平滑度。", "file": "12_变速与EMA.mp4", "frames": 161, "pair": [{"key": "T-1-variable-Linear", "delta": [0.0, 0.0], "n": 161, "rmse": 16.474527345062025, "jerk": 16.73877098775315}, {"key": "T-1-variable-EMA", "delta": [0.0, 0.0], "n": 161, "rmse": 17.024234137674533, "jerk": 15.756777958511226}], "size": 768502, "turnFrame": 3}]}</script><script>'use strict';
+const get=id=>document.getElementById(id),data=JSON.parse(get('dataset').textContent);
+function move(){
+  const i=Number(get('time').value);
+  get('pointer').setAttribute('transform','translate('+(42+i*6)+',0)');
+  for(const [k,c] of [['target','tc'],['arm','ac']])get(c).setAttribute('cy',20+174*(90-data[k][i])/180);
+  get('distance').textContent=data.dist[i].toFixed(1)+' mm';
+  get('clock').textContent=(i/20).toFixed(2)+' s';
+  get('time').setAttribute('aria-valuetext',get('clock').textContent);
+}
+let timer=null;
+function stop(){
+  clearInterval(timer);timer=null;get('play').textContent='▶ 播放';get('play').setAttribute('aria-label','播放轨迹');
+}
+get('play').onclick=()=>{
+  if(timer!==null)return stop();
+  if(+get('time').value===80)get('time').value=0;
+  move();get('play').textContent='Ⅱ 暂停';get('play').setAttribute('aria-label','暂停轨迹');
+  timer=setInterval(()=>{get('time').stepUp();move();if(+get('time').value===80)stop()},50);
+};
+get('time').oninput=()=>{stop();move()};move();
+function tabs(id,render){
+  const buttons=[...get(id).querySelectorAll('button')];
+  buttons.forEach((b,i)=>b.onclick=()=>{
+    buttons.forEach((x,j)=>x.setAttribute('aria-pressed',String(i===j)));
+    render(i);
+  });
+}
+const notes=[get('visionNote').textContent,'放宽上限后，EMA 比 BA 早 3.30 ms 确认，稳定段误向率也更高。二阶低通确认最快。两档结果表明，延迟排名随误差要求改变。'];
+tabs('visTabs',i=>{get('vision').innerHTML=data.vision[i];get('visionNote').textContent=notes[i]});
+const condition=[get('condition').textContent,'目标以 0.14 m/s 往返。固定 Kₚ = 1.4，分别标定 Kᵥ，组均 jerk 目标为 21.5 m/s³，容差 ±2%。','每段随机选取 0.09、0.14 或 0.18 m/s，折返点也变化。固定 Kₚ = 1.4，Kᵥ = 4.2。'];
+const verdict=[get('verdict').textContent,'BA 比 EMA、One Euro、二阶低通分别准 0.54、0.21、0.91 mm。α-β 和 Kalman 又比 BA 准 0.40 和 1.03 mm。Kalman 领先的配对 95% 区间为 [0.93, 1.13] mm。','变速折返时，BA 仍优于 EMA 和 One Euro。Kalman 比 BA 准 0.87 mm，配对 95% 区间为 [0.77, 0.97] mm，平均 jerk 也更低。该工况没有做平滑度匹配。'];
+tabs('compareTabs',i=>{
+  get('condition').textContent=condition[i];get('verdict').textContent=verdict[i];
+  get('compare').innerHTML=data.compare[i][0];get('pos').innerHTML=data.compare[i][1];
+});
+document.querySelectorAll('[data-notes]').forEach(b=>b.onclick=()=>{stop();get('showcase').pause();get('notes').showModal();get('notes').scrollTop=0});
+get('closeNotes').onclick=()=>get('notes').close();
+get('notes').onclick=e=>{if(e.target===get('notes'))get('notes').close()};
+const nav=[...document.querySelectorAll('nav a')];
+function scrollState(){
+  const limit=Math.max(1,document.documentElement.scrollHeight-innerHeight);
+  get('progress').style.width=Math.min(100,Math.max(0,100*scrollY/limit))+'%';
+  const active=nav.filter(a=>get(a.hash.slice(1)).getBoundingClientRect().top<=165).pop();
+  nav.forEach(a=>a.classList.toggle('active',a===active));
+}
+addEventListener('scroll',scrollState,{passive:true});addEventListener('resize',scrollState);scrollState();
+get('print').onclick=()=>window.print();
+let collapsed=[];
+addEventListener('beforeprint',()=>{
+  stop();collapsed=[...document.querySelectorAll('details:not([open])')];
+  collapsed.forEach(x=>x.open=true);
+  document.querySelectorAll('.tabs').forEach(group=>group.querySelector('button[aria-pressed=false]')?.blur());
+});
+addEventListener('afterprint',()=>collapsed.forEach(x=>x.open=false));
+const quick=get('quick'),list=get('quickList');
+const groups={why:'01　研究动机',how:'02　工程化实现',when:'03　适用性研究',movies:'视频　仿真对照',summary:'总结　研究贡献',methods:'附录　数据与边界'};
+let lastGroup=null;
+document.querySelectorAll('main [data-q]').forEach((p,i)=>{
+  const section=p.closest('section'),group=section?section.id:'top';
+  if(group!==lastGroup && group!=='top'){
+    const title=document.createElement('h3');
+    title.textContent=groups[group];list.append(title);
+  }
+  const row=document.createElement('a'),q=document.createElement('strong'),a=document.createElement('span');
+  if(lastGroup!==group)row.className='summaryRow';
+  lastGroup=group;
+  q.textContent=p.dataset.q;a.textContent=p.textContent;
+  p.id='answer-'+i;row.href='#'+p.id;row.append(q,a);list.append(row);
+  row.onclick=e=>{
+    e.preventDefault();quick.close();
+    const detail=p.closest('details');
+    if(detail)detail.open=true;
+    const target=detail||p.previousElementSibling||p;
+    target.scrollIntoView({block:'start'});
+    target.setAttribute('tabindex','-1');target.focus({preventScroll:true});
+  };
+});
+function openQuick(){
+  stop();document.querySelectorAll('video').forEach(v=>v.pause());
+  if(!quick.open)quick.showModal();
+  quick.scrollTop=0;
+}
+get('quickButton').onclick=openQuick;
+get('quickClose').onclick=()=>quick.close();
+quick.onclick=e=>{if(e.target===quick)quick.close()};
+function loadQuick(){
+  if(location.hash==='#qa')openQuick();
+}
+addEventListener('hashchange',loadQuick);loadQuick();
+const labels=['完整 BA','EMA','Kalman'];
+const overlays=['两条曲线重合，虚线覆盖在实线上。','该回合工程版 BA 的全程跟踪误差更低。','该回合 Kalman 的全程跟踪误差更低。'];
+tabs('traceTabs',i=>{
+  get('overlay').setAttribute('points',data.pairTrace[i][0]);
+  get('otherName').textContent=get('otherLabel').textContent=labels[i];
+  get('otherRmse').textContent=data.pairTrace[i][1];
+  get('otherText').textContent=overlays[i];
+});
+let weighting=0;
+const wt=get('weight');
+function renderWeight(){
+ const w=Number(wt.value)/100;
+ get('weightNum').textContent=wt.value+'%';
+ const results=data.weights[weighting].map(([m,ds])=>{
+   const v=ds.map(([t,o])=>w*t+(1-w)*o);
+   return [m,v.reduce((s,n)=>s+n,0)/v.length,v.filter(x=>x>0).length];
+ });
+ get('weightRows').innerHTML=results.map(([m,v,n])=>'<div class="weightLine"><b>'+m+'</b><div class="weightRail"><i class="'+(v>=0?'save':'cost')+'" style="width:'+Math.min(50,Math.abs(v)*50/60)+'%"></i></div><strong class="'+(v>=0?'plus':'minus')+'">'+(v>0?'+':'')+v.toFixed(2)+'</strong><small>BA 胜 '+n+'/12</small></div>').join('');
+ const winners=results.filter(r=>r[1]>0).map(r=>r[0]);
+ const first='按当前评分，BA 的平均误差低于'+winners.join('、')+'。';
+ get('weightText').textContent=(winners.length?first:'当前评分下，BA 没有领先任何对照。')+(weighting===0?'与 EMA 的组均交点约为 25.5%，与 One Euro 约为 34.3%。':'这里保持控制增益相同，实际平滑度不同。');
+}
+tabs('weightTabs',i=>{weighting=i;renderWeight()});
+wt.oninput=renderWeight;
+document.querySelectorAll('[data-weight]').forEach(b=>b.onclick=()=>{wt.value=b.dataset.weight;renderWeight()});renderWeight();
+const player=get('showcase'), playlist=get('playlist');
+const brief=['关闭与开启速度前馈','完整 BA 与工程版','平滑度匹配 · EMA','平滑度匹配 · Kalman','前馈 2 Hz 与 20 Hz','变速折返 · Kalman','固定增益 · 强前馈','抓取 · 初态 11','抓取 · 初态 14','2 Hz · 二阶低通','20 Hz · 二阶低通','变速折返 · EMA'];
+const clipFiles={"1": "BA仿真视频/01_速度前馈.mp4", "2": "BA仿真视频/02_回路简化.mp4", "3": "BA仿真视频/03_工程版BA与EMA.mp4", "4": "BA仿真视频/04_工程版BA与Kalman.mp4", "5": "BA仿真视频/05_前馈读取频率.mp4", "6": "BA仿真视频/06_变速跟踪.mp4", "7": "BA仿真视频/07_强前馈对照.mp4", "8": "BA仿真视频/08_抓取初态11.mp4", "9": "BA仿真视频/09_抓取初态14.mp4", "10": "BA仿真视频/10_低频读取对照.mp4", "11": "BA仿真视频/11_高频读取对照.mp4", "12": "BA仿真视频/12_变速与EMA.mp4"};
+let activeVid=0,slowPlay=false;
+function chooseVideo(k){
+ activeVid=k;
+ const info=data.movies[k-1];
+
+ player.pause();
+
+
+ player.src=clipFiles[k];
+ player.defaultPlaybackRate=player.playbackRate=slowPlay ? 0.5 : 1;
+
+ player.setAttribute('aria-label',info.title);
+ get('videoHeading').textContent=String(k).padStart(2,'0')+'　'+info.title;
+ get('videoDesc').textContent=info.guide;
+ get('clipScrub').max=info.frames-1; get('clipScrub').value=0;get('clipClock').textContent='0.00 s';
+ get('jumpClose').hidden=info.pair[0].close===undefined;
+ get('saveVid').href=clipFiles[k];get('saveVid').download=info.file;
+ [...playlist.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(k===i+1)));
+}
+brief.forEach((label,i)=>{
+ const b=document.createElement('button');
+ b.innerHTML='<small>'+String(i+1).padStart(2,'0')+'</small>'+label;
+ b.onclick=()=>{chooseVideo(i+1);if(innerWidth<850)get('videoHeading').scrollIntoView({block:'start'});player.play().catch(()=>{})};
+ playlist.append(b);
+});
+get('prevVid').onclick=()=>chooseVideo((activeVid+10)%12+1);
+get('nextVid').onclick=()=>chooseVideo(activeVid%12+1);
+get('slow').onclick=()=>{slowPlay=!slowPlay;get('slow').setAttribute('aria-pressed',String(slowPlay));get('slow').textContent=slowPlay?'恢复原速':'半速播放';player.defaultPlaybackRate=player.playbackRate=slowPlay ? 0.5 : 1};
+document.querySelectorAll('[data-video]').forEach(a=>a.onclick=e=>{
+  e.preventDefault();chooseVideo(Number(a.dataset.video));
+  get('videoHeading').scrollIntoView({block:'start'});
+  player.play().catch(()=>{});
+});
+document.querySelectorAll('video').forEach(v=>v.addEventListener('play',()=>{stop();document.querySelectorAll('video').forEach(x=>{if(x!==v)x.pause()})}));
+chooseVideo(3);
+const scrub=get('clipScrub');
+player.controls=false;
+function clipTime(){
+ const t=player.currentTime||0;
+ scrub.value=Math.min(+scrub.max,Math.floor(t*20+1e-5));
+ get('clipClock').textContent=t.toFixed(2)+' s';
+}
+function clipSeek(i){
+ const v=Math.min(+scrub.max,Math.max(0,i));
+ player.pause();player.currentTime=v/20;clipTime();
+}
+function clipToggle(){
+ if(player.paused)player.play().catch(()=>{player.controls=true});
+ else player.pause();
+}
+get('clipPlay').onclick=clipToggle;
+player.onclick=()=>{if(!player.controls)clipToggle()};
+scrub.oninput=()=>clipSeek(+scrub.value);
+get('prevFrame').onclick=()=>clipSeek(Math.floor(player.currentTime*20+1e-5)-1);
+get('nextFrame').onclick=()=>clipSeek(Math.floor(player.currentTime*20+1e-5)+1);
+get('jumpTurn').onclick=()=>clipSeek(data.movies[activeVid-1].turnFrame);
+get('jumpClose').onclick=()=>clipSeek(data.movies[activeVid-1].pair[0].close);
+get('expandClip').onclick=async()=>{
+ try{
+ const area=player.closest('.player');
+ if(document.fullscreenElement)await document.exitFullscreen();
+ else if(area.requestFullscreen)await area.requestFullscreen();
+ else if(player.webkitEnterFullscreen)player.webkitEnterFullscreen();
+ else player.controls=true;
+ }catch(e){player.controls=true}
+};
+document.addEventListener('fullscreenchange',()=>{get('expandClip').textContent=document.fullscreenElement?'退出':'全屏'});
+player.addEventListener('timeupdate',clipTime);
+player.addEventListener('seeked',clipTime);
+player.addEventListener('play',()=>get('clipPlay').textContent='暂停');
+player.addEventListener('pause',()=>get('clipPlay').textContent='播放');
+player.addEventListener('ended',()=>get('clipPlay').textContent='重播');
+player.addEventListener('loadedmetadata',()=>{clipTime();if(player.paused)get('clipPlay').textContent='播放'});
+</script>
+</body></html>
