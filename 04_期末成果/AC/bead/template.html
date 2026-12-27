@@ -1,0 +1,92 @@
+<!doctype html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>给移动工件涂胶，平衡放大何时更准？</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;--red:#ae302a;--ink:#1b2024;--sub:#515b63}body{margin:0;color:var(--ink);background:#f7f7f5;font:18px/1.83 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{color:white;background:#0b0d10}main,.wrap{width:min(1070px,91vw);margin:auto}nav,.meta,.control{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}nav{font-size:14px;color:#d1d5d8;padding:21px 0;border-bottom:1px solid #353537}nav a{color:inherit;text-decoration:none}nav a:hover{color:#ff9c90}nav strong{margin-right:auto;color:#fff;font-size:16px}header .wrap{position:relative;overflow:hidden}h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(32px,4vw,55px);letter-spacing:-.035em;line-height:1.3}h2{font-size:clamp(25px,3vw,36px);line-height:1.4;letter-spacing:-.02em;margin-bottom:17px}h3{font-size:22px;line-height:1.45;margin:29px 0 8px}p{max-width:54em;margin:12px 0}b{color:var(--red)}.tag{color:var(--red);letter-spacing:1px;font-weight:700;font-size:15px;margin:0 0 15px}.hero{position:relative;isolation:isolate;min-height:464px;display:flex;flex-direction:column;justify-content:center;padding:52px 0}.hero img{position:absolute;z-index:-1;width:77%;right:-16%;top:50%;transform:translateY(-50%);mask-image:linear-gradient(90deg,transparent 3%,black 24%,black 90%,transparent)}.hero .tag{color:#ff8177}.hero p{max-width:52%;margin-top:20px;color:#d6d7d9;font-size:18px}.hero strong{color:#fff}.hero a{color:#fff;margin-top:12px;font-size:16px;width:max-content;text-underline-offset:6px}
+section{padding:48px 0 45px;border-bottom:1px solid #d6d8d9}section:last-child{border:none}figure{margin:25px 0 18px}video{display:block;width:100%;background:#0b0d10;aspect-ratio:16/9;border-radius:6px}.note,figcaption,footer{color:var(--sub);font-size:15px;line-height:1.7}figcaption{margin-top:8px}footer{padding:22px 0 60px}.scroll{overflow:auto;margin:15px 0 9px}table{border-collapse:collapse;white-space:nowrap;text-align:right;width:100%;background:white;font-size:16px}th,td{border-bottom:1px solid #e3e4e5;padding:11px 18px}tr:last-child td{border:none}td:first-child,th:first-child{text-align:left}th{font-weight:600;color:#fafafa;background:#22262a}td.best,.mainrow tr:first-child td{color:var(--red);font-weight:700;background:#fff3f0}details{margin:16px 0;padding:12px 18px;border:1px solid #d5d6d8;background:white;font-size:16px}summary{cursor:pointer;font-size:17px;font-weight:650}details p{max-width:none}details[open] summary{color:var(--red)}.answer{border-left:4px solid var(--red);padding:9px 0 9px 20px;margin:23px 0 4px;font-weight:550}
+.demo{background:#101316;color:#e5e7e9;border-radius:6px;margin:22px 0 9px;padding:23px 24px}.control{font-size:16px}.control label{display:flex;align-items:center;gap:10px}.demo button{border:1px solid #676d72;background:#1c2125;color:white;font:inherit;border-radius:4px;padding:6px 14px;cursor:pointer}.demo button:hover{background:#53413e}.demo input{width:min(275px,55vw);accent-color:#ff756b}.demo canvas{width:100%;display:block;margin-top:20px}.key{display:flex;gap:38px;align-items:baseline;padding:20px 0 8px;border-top:1px solid #cacdd0;margin-top:22px}.key strong{font-size:clamp(28px,4vw,43px);line-height:1.4;color:var(--red);flex:0 0 184px}.key p{margin:0}.key + .key{margin-top:12px}small{font-size:14px}.break{word-break:break-all}a{color:#a5312b}.muted{color:#686d70}
+@media(max-width:780px){body{font-size:16px}nav strong{width:100%}nav{gap:12px;font-size:13px}.hero{padding:35px 0 18px;min-height:0}.hero img{position:static;transform:none;width:100%;order:5;margin-top:8px;mask-image:linear-gradient(90deg,transparent,black 11%,black 89%,transparent)}.hero p{max-width:100%;font-size:16px}.key{gap:6px;display:block}.key p{margin-top:6px}th,td{padding:10px}table{font-size:14px}.demo{padding:12px}.control{gap:9px}section{padding:32px 0}summary{font-size:16px}.tag{margin-bottom:9px}}
+@media print{header,.demo,figure{break-inside:avoid}details{break-inside:avoid}nav{display:none}body{font-size:12pt;background:white}.hero{min-height:380px}*{print-color-adjust:exact}}
+</style>
+<header><div class="wrap"><nav><strong>神经与认知计算　 /　 平衡放大 BA</strong><a href="#task">涂胶任务</a><a href="#aim">精度与平稳</a><a href="#timing">位置延迟</a><a href="#result">三种方法对比</a><a href="#method">方法</a></nav>
+<div class="hero"><img src="data:image/jpeg;base64,@@wide@@" alt="Panda 机械臂将胶嘴对准可横移夹具上的工件"><div class="tag">机器人动态视觉跟踪　 /　 MuJoCo 仿真</div>
+<h1>给移动工件涂胶，<br>平衡放大何时更准？</h1><p>位置和运动信息同时更新时，二阶低通涂得最准。位置慢一帧时，<strong>BA 能在一组平稳要求下超过两种对照</strong>。换一组要求，EMA 又会领先。</p><a href="#result">看三种方法各自调参后的对照 ↓</a></div></div></header>
+<main><section id="task"><div class="tag">01　 /　 让胶嘴跟住一条移动的线</div>
+<h2>追得太慢会偏，补偿过强也会偏</h2>
+<p>机械臂要在 6 秒内涂完一条 180 毫米长的直线。工件在滑台上左右摆动，机器人事先不知道它什么时候掉头。它一边向前走，一边看工件上的方块标记，修正胶嘴的横向位置。</p>
+<p>控制器每次都要回答两个问题。<strong>胶嘴现在离线多远？工件刚才又移动了多少？</strong>第一项让胶嘴回到线上，第二项帮它跟上工件。平衡放大（BA）、指数平滑（EMA）和二阶低通都只负责估计第二项。补偿力度决定机械臂跟着这份估计多走多少。</p>
+@@v1@@
+<p>我们把目标线两侧各 1.5 毫米设为允许范围。<b>带内占比</b>指胶线中心落在范围内的长度占整条线的比例。<b>急动度</b>衡量加速度变化有多快，越低说明动作越平稳。计算时先固定采样频率，再比较三组。</p>
+<div class="answer">同一套 BA，逐步加强补偿时，带内占比从 54.4% 升到 85.4%，再降到 78.9%。补偿过强时，手动得更急，胶线也更容易出界。</div>
+<p class="note">视频选取五个档位中的弱、中、强三档。五档中倒数第二档的带内占比最高，为 86.9%。白带是几何容差，红线表示胶嘴在工件上走过的路径。仿真没有计算胶水的流动、固化或密封性能。</p></section>
+<section id="aim"><div class="tag">02　 /　 先控制一个条件，再比较另一个</div>
+<h2>同样平稳时，BA 比 EMA 多涂准 15.6 毫米</h2>
+<p>先让位置和运动量同时更新。三种估计器沿用此前的响应速度，只在 16 条开发轨迹上调整补偿力度，使动作平稳度接近。随后的 64 条工件轨迹只用来检验。</p>
+<div class="key"><strong>+8.69 个百分点</strong><p>以每秒 20 次的位置记录衡量平稳度，三组平均急动度均在 0.983–0.985 m/s³ 之间。BA 的带内占比为 85.44%，EMA 为 76.75%。64 条里，BA 有 58 条更高，6 条相同。<strong>二阶低通以 87.54% 排第一。</strong></p></div>
+<div class="key"><strong>低 5.74%</strong><p>反过来固定精度。再换 64 条新轨迹，BA 和 EMA 的平均横向均方根偏差分别为 1.250 和 1.263 毫米。BA 的急动度从 EMA 的 0.982 降至 0.926 m/s³。按每秒 500 次的记录复核，降幅为 5.70%。</p></div>
+<h3>为什么 BA 在这里能超过 EMA？</h3>
+<p>平衡放大的神经回路能短暂增强响应，随后让旧响应消退。我们把同样的时间响应写成数字滤波器，先统一它们对匀速运动的输出尺度，再比较谁更快跟上变化。以每两秒往返一次的运动为例，三种原始滤波器对这类信号的相位延迟分别为 EMA 113 毫秒、BA 88 毫秒、二阶低通 84 毫秒。这个顺序和本组误差排名一致。</p>
+<p class="note">相位延迟只描述该频率下的滤波器。整台机械臂还要受传感器时序和补偿力度影响。BA 与二阶低通每个轴都存两个数，EMA 每个轴只存一个数，因此后两者分别提供同阶与更简单的工程对照。</p>
+<details><summary>查看五档平稳度、其他工况与反向验证</summary>@@B@@
+<p>表中为带内占比。五档数值指开发集的平均急动度目标，单位 m/s³。保留主档补偿设置后，缓慢漂移时三种方法都能完成几何跟踪，间歇纠偏时 EMA 略高于 BA。</p>@@basic@@
+<p>第一批主档中，BA 相对 EMA 的配对差 95% 区间为 +7.29 至 +10.12 个百分点，相对二阶低通为 −2.56 至 −1.66 个百分点。主档中仅使用位置反馈并单独校准平稳度时，带内占比为 59.87%。</p>
+<p>第二批在不同横向偏差目标下验证。开发目标为 1.10 毫米时，测试中 BA 与 EMA 的偏差差值为 −0.013 毫米，95% 区间为 −0.019 至 −0.007 毫米，落在事先设置的 ±0.03 毫米范围内。两者急动度之差为 −0.056 m/s³，95% 区间为 −0.058 至 −0.055。下表仍列带内占比。</p>@@rev@@</details>
+</section>
+<section id="timing"><div class="tag">03　 /　 把原项目的位置延迟放回来</div>
+<h2>位置晚一帧，哪种估计器还能跟上？</h2>
+<p>原项目的跟踪器用上一帧的位置纠偏，同时用当前帧的运动量补偿。相机每秒拍 20 帧，两路信息相差 50 毫秒。我们在程序里重现这个时间差，并分别给三种方法调整补偿力度。</p>
+<p>在同一批 64 条轨迹上，开发阶段的平均急动度上限都设为 0.90 m/s³。先固定滤波器本身，再允许每种方法各试 7 档响应速度。<strong>同一上限允许更平稳的动作。</strong>固定滤波参数时，EMA 的实际急动度低于另外两种方法。</p>
+@@timing@@
+<p class="answer">位置慢一帧时，沿用原滤波参数，BA 排第一。把 EMA 调得更快后，它的带内占比从 61.31% 升到了 81.64%，超过重新调参的 BA。</p>
+@@v2@@
+<details><summary>同一平稳要求下，控制器到底改变了什么？</summary><p>开发时，先排除平均急动度超过上限的设置，再选横向均方根偏差最小的补偿系数。仅位置延迟时，BA、EMA、二阶低通分别用了 1.385、1.395、1.005 的原参数补偿系数。对应的测试急动度分别为 0.865、0.771、0.866 m/s³。较快的二阶低通在这个设置下能使用的补偿力度较小。</p><p>固定滤波器时，BA 比 EMA 多 11.46 个百分点，比二阶低通多 10.69 个百分点。对这两项比较作多重比较校正后，分别得到 97.5% 区间 [10.05, 12.92] 和 [8.92, 12.53]。重新调参后，EMA 新帧权重从 0.29 增至 0.46。下表为各急动度上限对应的带内占比。</p>@@tall@@</details></section>
+<section id="result"><div class="tag">04　 /　 每种方法各试 25 档响应速度</div>
+<h2>把两帧之间的动作也算进去，BA 在一组设置下小幅领先</h2>
+<p>相机每 50 毫秒看一次动作，仿真器每 2 毫秒都记录一次。前者描述相邻画面中的平稳度，后者还会计入指令切换时的快速变化。对同样 64 条新轨迹，我们保留位置晚一帧的设置，按两套平稳要求分别调参。</p>
+@@full@@
+<p class="note">两套要求同时改变了采样频率和允许的动作急缓程度。表格只能横向比较。每秒 20 次和 500 次的开发平均急动度上限分别为 0.90 和 12 m/s³。相机始终每秒 20 帧。</p>
+@@v3@@
+<h3>按 500 Hz 记录衡量平稳度时，三组的实际动作有多接近？</h3>
+<div class="mainrow">@@main@@</div>
+<p class="note">表内为 64 条轨迹的均值，急动度单位为 m/s³。测试集均值约 12.69，高于开发目标 12。这个目标只用于调参。三组测试均值相差不到 0.01。</p>
+<p>沿一条 180 毫米的直线，BA 平均比 EMA 多留在带内 <b>4.30 毫米</b>，比二阶低通多 <b>2.97 毫米</b>。带内占比的差值分别为 +2.39 和 +1.65 个百分点，配对 95% 区间为 [1.81, 3.01] 和 [1.27, 2.05]。</p>
+<div class="demo"><div class="control"><strong>逐条看胶线　 /　 <span id="trial">4049</span></strong><label>切换轨迹 <input id="sel" type="range" min="4000" max="4063" value="4049" step="1"></label><button id="reset">回到视频样本</button></div><canvas id="chart" width="2000" height="740" aria-label="每种方法的胶线横向偏差与带内占比"></canvas><div class="control"><small>纵向放大　 /　 灰带为 ±1.5 毫米，红线表示越界</small><small>横轴为涂胶距离（毫米）</small></div></div>
+<p class="note">这里可以切换全部 64 条试次。相对于 EMA，BA 的带内占比有 48 条更高、16 条持平。相对于二阶低通，有 45 条更高、19 条持平。图每 0.3 毫米绘一点，占比用完整的 0.1 毫米采样计算。</p>
+<details><summary>所有 500 Hz 平稳度上限与更窄容差</summary>@@high@@<p>以上是各试 7 档的完整扫描，有些上限下 EMA 或二阶低通领先。选择居中的 12 m/s³ 档，把搜索加密到 25 档后，若把带宽从 ±1.5 毫米收窄至 ±1.0 毫米，BA、EMA 和二阶低通的带内占比分别为 60.19%、57.07% 和 57.69%。本批在 20 Hz 计算急动度时，500 Hz 调参得到的三组值分别为 1.070、1.023、1.081 m/s³，EMA 更平稳。</p></details>
+<p class="answer">如何选用 BA？当工件反复换向、位置反馈慢一帧，而且你关心两帧之间的动作变化时，值得把 BA 纳入比较。若只按相机画面评价动作，调好的 EMA 在本组数据中更准。位置和运动同步时，优先检查二阶低通。</p>
+</section>
+<section id="method"><div class="tag">05　 /　 实验方法与复核范围</div><h2>怎样把神经回路接到机器人上？</h2>
+<p>仿真相机在工件边缘跟踪黑白方块，从相邻画面计算图案的运动。我们把运动投到 16 个方向，再将每个方向的兴奋和抑制活动合并为水平、竖直两对状态。机器人只取横向分量来补偿工件移动。前进速度固定，工件的真实横移只供生成画面和事后评分。</p>
+<p>完整模型保留 16 个方向的 32 个活动量。用第四批两组参数在相同画面上重跑完整回路，四状态近似产生的最大单帧横向位移差小于 0.00026 毫米，带内占比在本次评分网格上相同。这里验证的是工程近似的输出，实验结果也取决于滤波参数和控制器。</p>
+<details><summary>轨迹、相机、控制和统计细节</summary>
+<p><strong>机械臂</strong>　MuJoCo 中的七关节 Panda 带 0.15 kg 刚性胶嘴。预跟踪 1 秒后，用 6 秒以每秒 30 毫米的名义速度走完直线。胶嘴距板面 3 毫米。动力学按 500 Hz 求解，横向速度指令按 20 Hz 更新。位置差乘 0.48，加上估计位移乘补偿倍率，再除以 0.05 秒。两种估计均从同一合成相机得到。</p>
+<p><strong>工件</strong>　主轨迹是振幅 7–10 毫米、频率 0.39–0.57 Hz 的横摆，加一项 1.4 毫米的慢扰动。偏移、相位与相机噪声按随机种子生成。板面标记始终可见，标定比例为每像素 0.5 毫米，横向抖动标准差为 0.20 毫米，另有像素噪声。没有模拟遮挡、物理接触或胶液。机械臂画面由记录的关节角重新渲染，控制使用独立的合成标记画面。</p>
+<p><strong>滤波器</strong>　原参数为 EMA 新帧权重 0.29、BA 时间常数 72 毫秒、二阶低通固有角频率 20 rad/s，阻尼比固定为 1.1。重新调参时，在原值一半到两倍之间等对数间隔取 7 或 25 档。完整回路与四状态模型共用稳态归一化。没有检验全部可能的滤波器结构或控制器。</p>
+<p><strong>验证顺序</strong>　16 条开发轨迹决定设置。第一批 1000–1063 研究同步跟踪，第二批 2000–2063 反向匹配精度，第三批 3000–3063 检查延迟与重调，第四批 4000–4063 复核平稳定义。每批用新种子，批内配对。后续问题根据前面结果提出。四批共享同一轨迹生成方式，仍需真实设备验证。</p>
+<p><strong>统计</strong>　每条胶线独立算偏差和带内占比，再按工件试次等权平均。区间来自 2 万次配对重抽样，除第三批指定的两项外均为逐项 95% 区间。视频选取多个指标标准化后到平均结果距离最小的示例，未按某个方法的胜幅挑选。胶线的显示粗细只为辨认。</p>
+</details></section>
+<footer>神经与认知计算　 /　 平衡放大与机器人动态视觉跟踪　 /　 这份报告已内嵌三段视频和交互曲线，可离线阅读。</footer></main>
+<script>
+const trials=@@rows@@;
+const cv=document.querySelector('#chart'),sel=document.querySelector('#sel'),ctx=cv.getContext('2d');
+function paint(){
+ document.querySelector('#trial').textContent=sel.value
+ const ar=trials[sel.value-4000],mob=innerWidth<700,W=mob?640:1080,H=mob?516:380;cv.width=W*2;cv.height=H*2;ctx.scale(2,2)
+ const scale=mob?19:15.5,l=mob?44:162,r=W-25;
+ function ln(x,y,x1,y1,col,w=1){ctx.strokeStyle=col;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x1,y1);ctx.stroke()}
+ function text(x,y,s,col,n=17,align='left'){ctx.fillStyle=col;ctx.font='600 '+n+'px "PingFang SC",sans-serif';ctx.textAlign=align;ctx.fillText(s,x,y)}
+ ar.forEach(([rate,u],i)=>{
+  let y=mob?94+i*155:58+i*112;
+  text(mob?10:2,mob?y-69:y-8,['EMA','平衡放大 BA','二阶低通'][i],i==1?'#ff8376':'#eef1f5',mob?22:18)
+  text(mob?r:2,mob?y-69:y+23,rate.toFixed(1)+'%','#fff',23,mob?'right':'left')
+  ctx.fillStyle='#2b3339';ctx.fillRect(l,y-1.5*scale,r-l,3*scale)
+  for(let v of [1.5,-1.5])ln(l,y+scale*v,r,y+scale*v,'#879199')
+  ln(l,y,r,y,'#626870')
+  let x=j=>l+(r-l)*j/(u.length-1);
+  ctx.lineCap='round'
+  for(let j=1;j<u.length;j++)ln(x(j-1),y-scale*u[j-1]/1000,x(j),y-scale*u[j]/1000,Math.abs(u[j])>1500?'#ff6e62':'white',Math.abs(u[j])>1500?4:2.5)
+ })
+ for(let j=0;j<=6;j++)text(l+(r-l)*j/6,H-8,j*30,'#bcbfc4',mob?20:16,'center')
+}
+sel.oninput=paint;document.querySelector('#reset').onclick=()=>{sel.value=4049;paint()};window.addEventListener('resize',paint);paint()
+document.querySelectorAll('video').forEach(v=>v.addEventListener('play',()=>document.querySelectorAll('video').forEach(w=>{if(v!==w)w.pause()})))
+</script></html>

@@ -1,0 +1,94 @@
+{
+  "models": {
+    "BA16": [
+      0.06,
+      0.0,
+      10.0,
+      0.663848353764273
+    ],
+    "EMA": [
+      0.22,
+      0.0,
+      10.0,
+      0.3575777419202104
+    ],
+    "IIR2": [
+      6.654858145412652,
+      0.45,
+      10.0,
+      0.4666172116235154
+    ],
+    "BA4": [
+      0.1341640786499873,
+      0.0,
+      10.0,
+      0.4513145222781111
+    ],
+    "VarGate": [
+      0.05246911633327,
+      5.0,
+      10.0,
+      0.7474285131193147
+    ],
+    "Rigid": [
+      0.012,
+      0.0,
+      10.0,
+      0.9798463431416145
+    ],
+    "Dpos": [
+      0.06,
+      0.0,
+      10.0,
+      0.7115832912689168
+    ],
+    "Energy": [
+      0.06,
+      0.0,
+      10.0,
+      0.6762706723853114
+    ],
+    "Clip": [
+      0.0784596291607098,
+      1.5,
+      10.0,
+      0.7402571692960535
+    ],
+    "IIRwide": [
+      6.020460831649889,
+      0.2,
+      10.0,
+      0.4249607258796128
+    ],
+    "Axis10": [
+      0.1173245108405363,
+      0.0,
+      10.0,
+      0.4687817551136595
+    ],
+    "AxisTune": [
+      0.0897209268732732,
+      0.0,
+      5.0,
+      0.5353156338947272
+    ],
+    "VarEMA": [
+      0.46,
+      0.0,
+      5.0,
+      0.7514547133333526
+    ],
+    "VarIIR2": [
+      66.65724331662122,
+      2.8,
+      5.0,
+      0.7584115563622628
+    ]
+  },
+  "seeds": [
+    9000,
+    9064
+  ],
+  "method": "Paired 95% trial bootstrap, exploratory. Same cohort definition and control as main. Rotate the nonnegative excess (direction profile minus profile of the mean) by 90 degrees, preserving vector and channel sum. Intervene on the upper cap in a 2 x 2 interaction. Also remove directional structure of excess or remove excess entirely. No test fitting.",
+  "verify": "0ccb012a1fb03b890872fd9ee6d46e605f4aae5e5e8d83ac8735500c47216e20"
+}

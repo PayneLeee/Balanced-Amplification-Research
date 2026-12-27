@@ -1,0 +1,13 @@
+{
+  "first_seed": 870000,
+  "last_seed": 870511,
+  "patterns": 512,
+  "frames": 2048,
+  "peak_dtheta_deg": 39.9,
+  "max_rotation_error_deg": 0.021740961123908335,
+  "max_initial_feature_error_mm": 0.13171854274126688,
+  "max_registration_error_mm": 0.11546270560603525,
+  "max_contour_error_mm": 0.026452628664270277,
+  "max_center_rmse_mm": 0.2559454094566118,
+  "elapsed_s": 13.150910750031471
+}

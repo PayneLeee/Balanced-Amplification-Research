@@ -1,0 +1,11 @@
+case,mode,seed
+gain4,cap,7114
+gain4,fixed,7118
+local,cap,7114
+local,fixed,7118
+normal,cap,7114
+normal,fixed,7118
+speed,cap,7122
+speed,fixed,7122
+turn,cap,7125
+turn,fixed,7122

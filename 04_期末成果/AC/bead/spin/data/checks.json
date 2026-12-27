@@ -1,0 +1,9 @@
+{
+  "open_normal_p99": 8.137459885456966,
+  "wide_candidates": 1853,
+  "main_candidates": 486,
+  "direct_physics_gaps": {
+    "rmse": 3.1086244689504383e-15,
+    "jerk500": 9.00435281891987e-12
+  }
+}

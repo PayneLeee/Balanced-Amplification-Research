@@ -1,0 +1,10 @@
+{
+  "python": "3.12.13",
+  "numpy": "2.2.6",
+  "mujoco": "3.2.3",
+  "robosuite": "1.4.1",
+  "scipy": "1.17.1",
+  "opencv": "4.11.0",
+  "libero": "libero.tar.gz",
+  "source": "neuromorphic_spiking_servo_v2/20261210_164113_814f2b"
+}

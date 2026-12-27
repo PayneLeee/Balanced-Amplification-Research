@@ -1,0 +1,11 @@
+{
+  "n_rows": 2752,
+  "min_joint_margin_rad": 0.25117493271149,
+  "max_torque_fraction": 0.386286790251822,
+  "max_height_error_mm": 0.0011011222111818,
+  "max_start_offset": 0.0021528704803017717,
+  "max_end_offset": 0.002952008983129417,
+  "equiv_mm": 4.20559931025577e-05,
+  "poserr": 0.20057310230931774,
+  "min_match": 0.9633130431175232
+}

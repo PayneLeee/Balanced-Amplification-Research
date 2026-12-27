@@ -1,0 +1,9 @@
+{
+  "n": 128,
+  "n_larger_sector": 128,
+  "median_paired_difference_mm": 2.488677077707039,
+  "median_sector_mm": 2.8178096626595317,
+  "median_spread_mm": 0.3493685591638125,
+  "max_spread_angle_err_deg": 0.026354120827730664,
+  "max_spread_registration_err_mm": 0.11478932435973266
+}

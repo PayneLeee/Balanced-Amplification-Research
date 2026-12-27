@@ -1,0 +1,10 @@
+{
+  "reverse.py": "46c1c7aa2b8855ce07da3c99287d3ded0008da8a4c9108a4952d666c46b6d47f",
+  "reverse.md": "adeadb943202a01e0d7a2a878167ca728e303155e232c33d7de15d2ab7e981b4",
+  "results/reverse_lock.json": "899c2815caef066bda87a0babf068570f9e932eca6362c619b06045f45e56091",
+  "results/calib.csv": "b7a7b6c93e88b9c9beb47979e55109e7cea3e98126b8a17dedd962229fe1a2d7",
+  "results/lock.json": "ecc28b3802e842fc294a42bc995c463b81daac571c81a7cc6c7f5b1dbff2edd8",
+  "arm.py": "4af76a309578ac794d4f3a7dc98ba35469fba46983b3c2582d38d8707642743e",
+  "bench.py": "43df0cee0f2c8145cdc1070e0e7622c3d00ba3b44bd9bf27a0e88e643092e6f5",
+  "sensor.py": "b6201c2e6629c23e0a92c6b7c58ed70c72987e6050fb2980ebbfc099e7d7d98a"
+}

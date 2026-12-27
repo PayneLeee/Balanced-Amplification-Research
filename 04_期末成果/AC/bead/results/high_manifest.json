@@ -1,0 +1,12 @@
+{
+  "physical.md": "1f1a28b6c46c77a7945cecf939755680d99fe162da3fa9bd716f12e96de59996",
+  "physical.py": "f8f49efc02beba1e87127aed4d0ae49c8455fd244fe94e67c457f433f388ee20",
+  "fullrate.py": "11230508591c84673aed7a25e79c6792741857a9a3a7db6eed89243e68fb69a5",
+  "dense.py": "5667fbe967a957deaafd5c07dc636f9993371108c40568c660f94f559bd3a9b2",
+  "results/high_lock.csv": "b11a3d9af2dc1ae73badf6b3761b621bcada1b6acc8ba6023fda63b330b520cb",
+  "results/dense_lock.csv": "d9fe58b838eb26acf22f5bb79aba1570f1a962bf8b5c23ef287dccd9c92aab4a",
+  "timing.py": "3602d8da8ab9dc820a0d4ed65354fd81edc2f7fdff90915d224a45dcee621219",
+  "arm.py": "4af76a309578ac794d4f3a7dc98ba35469fba46983b3c2582d38d8707642743e",
+  "bench.py": "43df0cee0f2c8145cdc1070e0e7622c3d00ba3b44bd9bf27a0e88e643092e6f5",
+  "sensor.py": "b6201c2e6629c23e0a92c6b7c58ed70c72987e6050fb2980ebbfc099e7d7d98a"
+}

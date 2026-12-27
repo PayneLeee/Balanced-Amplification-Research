@@ -1,0 +1,271 @@
+{
+  "spec": {
+    "key": "T_Q2_Float64_Clean_BA_s10",
+    "init": 10,
+    "model": "BA",
+    "Kp": 1.4,
+    "Kv": 4.2,
+    "split": "Test",
+    "condition": "Q2_Float64_Clean",
+    "speed": 0.14,
+    "hover_offset": 0.12,
+    "static_grounding": 0.039182393777561976,
+    "bias_xy_m": [
+      -0.01413053734469533,
+      0.003415761407548998
+    ],
+    "hardware": {
+      "beta_servo": 29.8821904220383,
+      "positive_BA_p95": 2.007884935896454,
+      "V_FS": 16.011832173866416,
+      "ADC_delta_q": 2.2874045962666307,
+      "M": 2,
+      "r0": 10,
+      "rmax": 100,
+      "Dev_ids": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "Test_used": false
+    },
+    "capture": false
+  },
+  "metrics": {
+    "post_rev_overshoot_mm": 4.987412298971905,
+    "post_rev_rmse_mm": 19.66298471824287,
+    "lockon_15mm_pct": 33.333333333333336,
+    "lockon_20mm_pct": 55.0,
+    "reacquire_15mm_pct": 100.0,
+    "reacquire_20mm_pct": 100.0,
+    "event_count": 6,
+    "events": [
+      {
+        "reversal": 35,
+        "post_rev_overshoot_mm": 8.18819866476768,
+        "post_rev_rmse_mm": 20.23234237420531,
+        "lockon_15mm_pct": 20.0,
+        "reacquire_15mm_pct": 100.0,
+        "lockon_20mm_pct": 60.0,
+        "reacquire_20mm_pct": 100.0
+      },
+      {
+        "reversal": 66,
+        "post_rev_overshoot_mm": 4.129170882007713,
+        "post_rev_rmse_mm": 19.48321889788647,
+        "lockon_15mm_pct": 40.0,
+        "reacquire_15mm_pct": 100.0,
+        "lockon_20mm_pct": 50.0,
+        "reacquire_20mm_pct": 100.0
+      },
+      {
+        "reversal": 97,
+        "post_rev_overshoot_mm": 4.125751813254249,
+        "post_rev_rmse_mm": 18.83790343357211,
+        "lockon_15mm_pct": 20.0,
+        "reacquire_15mm_pct": 100.0,
+        "lockon_20mm_pct": 60.0,
+        "reacquire_20mm_pct": 100.0
+      },
+      {
+        "reversal": 128,
+        "post_rev_overshoot_mm": 2.006608415522748,
+        "post_rev_rmse_mm": 20.22710453597024,
+        "lockon_15mm_pct": 40.0,
+        "reacquire_15mm_pct": 100.0,
+        "lockon_20mm_pct": 50.0,
+        "reacquire_20mm_pct": 100.0
+      },
+      {
+        "reversal": 158,
+        "post_rev_overshoot_mm": 7.542196669694974,
+        "post_rev_rmse_mm": 19.214801753254815,
+        "lockon_15mm_pct": 40.0,
+        "reacquire_15mm_pct": 100.0,
+        "lockon_20mm_pct": 60.0,
+        "reacquire_20mm_pct": 100.0
+      },
+      {
+        "reversal": 189,
+        "post_rev_overshoot_mm": 3.9325473485840616,
+        "post_rev_rmse_mm": 19.98253731456829,
+        "lockon_15mm_pct": 40.0,
+        "reacquire_15mm_pct": 100.0,
+        "lockon_20mm_pct": 50.0,
+        "reacquire_20mm_pct": 100.0
+      }
+    ],
+    "full_track_rmse_mm": 15.675741456036267,
+    "warm_end_tracking_error_mm": 14.016968474496503,
+    "eef_jerk_mps3": 13.704967130687452,
+    "cmd_jerk": 4245.425019243636,
+    "dropout_rate": 0.0,
+    "tracking_dropout_rate": 0.0,
+    "jump_reject_rate": 0.0,
+    "jump_outlier_only_rate": 0.0,
+    "contact_steps": 0,
+    "clipped_action_rate": 0.0,
+    "expected_spike_mean_Hz": 0.0,
+    "total_spikes": 0,
+    "spike_saturation_rate": 0.0,
+    "adc_clip_rate": 0.0,
+    "adc_overrange_rate": 0.0,
+    "finite": true,
+    "max_tracking_error_m": 0.028446252982628983,
+    "max_eef_step_m": 0.020543599996234,
+    "error_highfreq_power_fraction": 0.0037356852114545838,
+    "persistent_highfreq_instability": false,
+    "min_halfperiod_frames": 30,
+    "halfperiod_frames": [
+      31,
+      31,
+      31,
+      31,
+      30,
+      31
+    ],
+    "max_target_lift_m": 0.0013337573219298487,
+    "out_of_view_frames": 0,
+    "corrected_RGB_error_median_mm": 4.643251838817299,
+    "corrected_RGB_error_p95_mm": 8.790063035440738,
+    "corrected_RGB_error_max_mm": 10.604697348931927,
+    "geometry_uniform_frames": 151,
+    "geometry_relative_median": 0.0014122794903509918,
+    "geometry_relative_p95": 0.0014125687368584743,
+    "geometry_max_abs_m": 0.0023661647919350957
+  },
+  "static_grounding": 0.039182393777561976,
+  "z_hover": 0.15918239377756196,
+  "OSC": {
+    "controller_class": "OperationalSpaceController",
+    "controller_name": "OSC_POSE",
+    "use_delta": true,
+    "impedance_mode": "fixed",
+    "control_dim": 6,
+    "input_min": [
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0
+    ],
+    "input_max": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "output_min": [
+      -0.05,
+      -0.05,
+      -0.05,
+      -0.5,
+      -0.5,
+      -0.5
+    ],
+    "output_max": [
+      0.05,
+      0.05,
+      0.05,
+      0.5,
+      0.5,
+      0.5
+    ],
+    "zero_scaled_action": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "unit_positive_scaled_deltas": [
+      [
+        0.05,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.05,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "unit_negative_scaled_deltas": [
+      [
+        -0.05,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        -0.05,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "position_scale_xy_m_per_unit_action": [
+      0.05,
+      0.05
+    ],
+    "measurement": "Actual controller.scale_action of zero/+unit/-unit; target goal delta, not guaranteed realized one-step displacement"
+  },
+  "zscale": 0.05,
+  "camera": {
+    "camera": "agentview",
+    "position": [
+      0.8965773716836134,
+      5.216182733499864e-07,
+      0.65
+    ],
+    "rotation_camera_to_world": [
+      [
+        -1.7233905013069872e-06,
+        -0.5287697435529835,
+        0.8487653140297038
+      ],
+      [
+        0.9999999999985034,
+        -7.823149652530503e-07,
+        1.5430955956352577e-06
+      ],
+      [
+        -1.5194045527300304e-07,
+        0.848765314031093,
+        0.5287697435535403
+      ]
+    ],
+    "fovy_degrees": 45.0,
+    "size": [
+      128,
+      128
+    ],
+    "plane_z": 0.04,
+    "plane_is_static": true,
+    "uses_dynamic_target_height": false
+  },
+  "seconds": 25.72283124923706,
+  "source7b_sha256": {
+    "servo7b.py": "e251a4e699c6cfc1e2d9da95a84fb8dbdcc6e77b38db408c7661a56114c04f20",
+    "stage7b.py": "5e53eca0e2477c03a8311b2d7ad77b754342dbb9279615a4195cc3442a7cf450",
+    "dynamic_env.py": "1c99ebba3ffed5db7044da710b534392922e71cf4144e5f752bc3a928f260abc",
+    "frontend.py": "2acd723941606000e5805e70421e2b23fb5d2d9bf3bb3453cfc6026cef6f46f7",
+    "velocity_feedforward.py": "bc15689c69054b29bfc6546c4601190de7174e3c75fb0ea2831c0735d8ed1b11",
+    "common7.py": "61fd0c629976866897a350e95d35c270e22fe1d464a3a3633e6d019987aab641"
+  }
+}

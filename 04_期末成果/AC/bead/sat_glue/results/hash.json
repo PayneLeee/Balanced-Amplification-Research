@@ -1,0 +1,14 @@
+{
+  "sat.py": "4a4270c042a1e8390593bf163945a1edb7bf1ff8de47264fe5901d6e8a788095",
+  "extract_flow.py": "fe5d4020f1504d892b504a84f862445158a3cbb6678f579804ceeca65b9f7b00",
+  "ring.c": "01be56acd88d91879e62b2ccf4dc507439e601ffc2a69ce4bf9f2d0ee55732d8",
+  "run.py": "aa70ac9109109eadafcc1391e82aea78a8969d8ccffa823004f5813c4e3794b6",
+  "held.py": "9e26bce68d4b726892a10be9b90ee700a31a8a73f7c2002a7ec7b1c20adb0edb",
+  "results/lock.csv": "3529483d6e73b9c3bce3df33d66f3ffdab2d0b7b4b5148115f6e41b483005cda",
+  "../bench.py": "43df0cee0f2c8145cdc1070e0e7622c3d00ba3b44bd9bf27a0e88e643092e6f5",
+  "../arm.py": "4af76a309578ac794d4f3a7dc98ba35469fba46983b3c2582d38d8707642743e",
+  "../sensor.py": "b6201c2e6629c23e0a92c6b7c58ed70c72987e6050fb2980ebbfc099e7d7d98a",
+  "../../engineering/params.json": "483cc734692f426197ddd7b63ce0ea17fbbd05689cd05c2adfcd8f8d10af103b",
+  "../../engineering/filters.py": "747812c73df54d33c07ffd9ae60e937119196c73b0c050635e8f7e44a587ca50",
+  "prereg.md": "4d163b3e693524e0cef9cb545ca961361fc5a6303cf00af147f64de2852e9457"
+}

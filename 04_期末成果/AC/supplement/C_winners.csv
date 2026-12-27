@@ -1,0 +1,13 @@
+controller,profile,subset,pred,flat,actual,rmse
+BA,rapid,all,FNA,FNA,FNA,FNA
+BA,rapid,intact,FNA,FNA,FNA,FNA
+BA,sparse,all,FNA,FNA,FNA,FNA
+BA,sparse,intact,FNA,FNA,FNA,FNA
+BA,variable,all,FNA,FNA,FNA,FNA
+BA,variable,intact,FNA,FNA,FNA,FNA
+common,rapid,all,FNA,FNA,FNA,FNA
+common,rapid,intact,FNA,FNA,FNA,FNA
+common,sparse,all,FNA,FNA,FNA,FNA
+common,sparse,intact,FNA,FNA,FNA,FNA
+common,variable,all,FNA,FNA,FNA,FNA
+common,variable,intact,FNA,FNA,FNA,FNA

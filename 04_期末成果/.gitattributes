@@ -10,4 +10,6 @@
 *.c text eol=lf
 # Binary-exact model inputs and license text are part of the experimental manifests.
 *.xml -text -whitespace
-LICENSE* -text whitespace=cr-at-eol
+LICENSE* -text -whitespace
+# Frozen prospectively. Its SHA-256 in results/frozen.json covers blank lines.
+AC/bead/spray/protocol.md -text -whitespace
