@@ -1,0 +1,10 @@
+# Preserve the byte sequence of archived data and scripts used by the checksums.
+*.csv -text whitespace=cr-at-eol
+*.json -text
+*.npz binary
+*.pptx binary
+*.mp4 binary
+*.pdf binary
+*.sh text eol=lf
+*.py text eol=lf
+*.c text eol=lf
