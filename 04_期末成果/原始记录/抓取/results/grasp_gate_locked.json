@@ -1,0 +1,37 @@
+{
+  "protocol_version": "study2_current_proprio_gate_v1",
+  "selected_candidate_id": "candidate14",
+  "params": {
+    "table_z": 0.0,
+    "closed_width": 0.07,
+    "approach_height": 0.1,
+    "lift_clearance": 0.1,
+    "minimum_lift": 0.06,
+    "consecutive_frames": 2,
+    "release_frames": 2,
+    "width_floor": 0.02,
+    "stable_frames": 5,
+    "max_width_range": 0.005
+  },
+  "dev_episodes": 84,
+  "dev_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "target_met": false,
+  "onset_precision": 0.9206349206349206,
+  "muted_frame_precision": 0.9517019319227231,
+  "pickup_episode_recall": 1.0,
+  "selection_reason": "No candidate met both95% targets. Predeclared balancedF1 fallback chosen and target-unmet status retained.",
+  "calibration_file": "grasp_gate_calibration.json",
+  "calibration_sha256": "118c583a21ef70a9cfa5d074d6c2fd756394dc48573fade2d834147cf90c01fe",
+  "gate_source_sha256": "b9927d55de3a8d8000ec4c9eea929342163df0dc8761780880a225ae6a2f8176"
+}

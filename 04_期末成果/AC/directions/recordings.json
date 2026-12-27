@@ -1,0 +1,21 @@
+{
+  "opencv": "5.1.0",
+  "sha256": {
+    "M-1-regular-EMA.mp4": "135f3c89447a137e692cf0ef552f504eb58a9360dee267dfc4617162c05418f4",
+    "M-1-regular-EMA.json": "080edb918e4e63cd589c7e950ce98b057283925f1f58fd5f5302f44a74d2ed56",
+    "M-1-regular-KF.mp4": "d8b520c5b395f7823f2f30016e5f2821a5c5a6900ae10be39cff3e3973433fab",
+    "M-1-regular-KF.json": "c271036a2642692fcfbc2fd8f3d20e35e7e4700df8380d555efbf4b5ff47bc05",
+    "M-1-regular-Linear.mp4": "02be78639556a8779624d07991c6b1d2ba89184b10cd0ea898351b9f1da30fec",
+    "M-1-regular-Linear.json": "73afdce763a0e32fc91265bcb695e2cc399b1a3197e3f9f3e115a45aa1f6f303",
+    "T-1-regular-BA.mp4": "b812d225cb462302dd617e1717ba00233354f280fdafecf089fe1ef6cf26a4f1",
+    "T-1-regular-BA.json": "9d4da334bab23ce1ad5b26b47c704e9345c1c8e25c756dc2bd27af2fc8257633",
+    "T-1-regular-Linear.mp4": "b812d225cb462302dd617e1717ba00233354f280fdafecf089fe1ef6cf26a4f1",
+    "T-1-regular-Linear.json": "f5d637e9e763febb930b249a31bb916e5f5ded915673658068d80e28abebc3ef",
+    "T-1-variable-EMA.mp4": "7f1195a9e8fd383adbfb4c4eddd97a3675bcbc6fa8cd187c83d740151a29ab60",
+    "T-1-variable-EMA.json": "b009f5e9cb7178fc4a7afcfdb859fdbc6e7807d93fd66bc6eaf147bcd6d24efd",
+    "T-1-variable-KF.mp4": "1c6722558941c46e1117d98b4c3a32edf8013f8682661e441ffd04fbca6bccc4",
+    "T-1-variable-KF.json": "75ffcd9db369716d53355b22df98c9c5eefcfe2ce7de0270245f80ffa1649c58",
+    "T-1-variable-Linear.mp4": "5482f9a03fbcc62b4cd826f6352a61fa7b2e7a88df173972e5d6d2ea05f590cc",
+    "T-1-variable-Linear.json": "4348dccf2c113bb3e91042269f5b32f38c75b049646d6f15a38d6228f335b1e0"
+  }
+}

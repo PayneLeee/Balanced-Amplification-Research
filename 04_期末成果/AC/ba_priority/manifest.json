@@ -1,0 +1,10 @@
+{
+  "protocol.md": "601485a2acf8afe5ad544ec0be377eab9740fc085e67bd6f2b81bfeb35a7ba51",
+  "trial.py": "ee8123926830f47d0819ee844c9616532c05f83099a3108e7c7b163f98a0e430",
+  "locked.csv": "76c80dc728659cf05f136f89e8f7a1a3c4c018a030c4e627770a3bbd19d9f5aa",
+  "../bead/bench.py": "43df0cee0f2c8145cdc1070e0e7622c3d00ba3b44bd9bf27a0e88e643092e6f5",
+  "../bead/arm.py": "4af76a309578ac794d4f3a7dc98ba35469fba46983b3c2582d38d8707642743e",
+  "../bead/sensor.py": "b6201c2e6629c23e0a92c6b7c58ed70c72987e6050fb2980ebbfc099e7d7d98a",
+  "../engineering/common7.py": "61fd0c629976866897a350e95d35c270e22fe1d464a3a3633e6d019987aab641",
+  "../engineering/locked_params_v2_1.json": "1a423f2d8a4b538b364c0498a8181b1737ad7afa0494dcf4bc98a35693a02647"
+}

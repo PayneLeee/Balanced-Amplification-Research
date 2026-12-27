@@ -1,0 +1,19 @@
+{
+  "mock_only": true,
+  "real_rollouts": 0,
+  "planned_tasks": 240,
+  "passed": [
+    "BA-FF_s10_v0.09_g0.5_all_d2_n400_phase6.00_shake0",
+    "IIR2-FF_s10_v0.09_g0.5_all_d2_n400_phase6.00_shake0",
+    "No-FF_s10_v0.09_g0_all_d2_n400_phase6.00_shake0",
+    "BA-FF_s10_v0.09_g0.5_all_d2_n400_phase5.50_shake0",
+    "IIR2-FF_s10_v0.09_g0.5_all_d2_n400_phase5.50_shake0",
+    "No-FF_s10_v0.09_g0_all_d2_n400_phase5.50_shake0",
+    "BA-FF_s10_v0.09_g0.5_all_d2_n400_phase5.00_shake0",
+    "IIR2-FF_s10_v0.09_g0.5_all_d2_n400_phase5.00_shake0",
+    "No-FF_s10_v0.09_g0_all_d2_n400_phase5.00_shake0",
+    "BA-FF_s10_v0.09_g0.5_all_d2_n400_phase4.50_shake0",
+    "IIR2-FF_s10_v0.09_g0.5_all_d2_n400_phase4.50_shake0",
+    "No-FF_s10_v0.09_g0_all_d2_n400_phase4.50_shake0"
+  ]
+}
