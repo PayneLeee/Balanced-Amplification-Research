@@ -1,0 +1,24 @@
+# Local numeric environments and rerun products
+.venv/
+rerun.*/
+*.so
+*.dylib
+*.pyc
+__pycache__/
+*.log
+AC/ba_bridge/input/
+AC/ba_bridge/replay/
+AC/bead/spray/tmp/
+AC/bead/spray/examples/
+AC/bead/spray/output/
+AC/bead/spray/media/*.mp4
+AC/ba_priority/samples/
+AC/ba_priority/runs/*.npz
+!AC/ba_priority/runs/*_BA.npz
+!AC/ba_priority/runs/68130_*.npz
+AC/engineering/runs/
+AC/physics/runs/
+AC/factorial/runs/
+AC/predict/live*/
+AC/supplement/runs/*
+!AC/supplement/runs/B-*-common-*/
