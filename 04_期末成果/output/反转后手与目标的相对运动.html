@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>目标掉头后，手该立刻掉头吗？</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f7f1;color:#133239;font:17px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}main{max-width:920px;margin:32px auto;padding:0 20px}h1{margin:8px 0 12px;font-size:clamp(25px,4.5vw,39px);line-height:1.3}header,b{color:#007363;font-weight:650}section{border:1px solid #ccdcd4;border-radius:18px;padding:clamp(12px,3vw,26px);background:#fff}p{margin:8px 0 16px}.legend{display:flex;gap:16px;align-items:center;flex-wrap:wrap;font-size:15px}.rail{height:72px;position:relative;margin:0 8px;border-bottom:1px solid #d2ded9;background:repeating-linear-gradient(90deg,#edf3ef 0 1px,transparent 1px 16.66667%)}.rail:after{content:'';position:absolute;left:16.66667%;height:100%;border-left:1px dashed #657a79}i{display:block;position:absolute;top:30px;height:11px;z-index:2}.hand{width:15px;height:15px;border-radius:50%;transform:translateX(-50%);background:#007965;top:28px}.can{background:#bb511e;transform:translateX(-50%);width:14px;height:14px;top:29px;border:1px solid white}.line{top:33px;height:6px;background:#9ac7ba}.axis{display:flex;justify-content:space-between;font-size:12px;color:#52686d;margin:4px 0 14px}.switch{display:flex;align-items:center;gap:16px;margin:12px 0;flex-wrap:wrap}input{flex:1;accent-color:#007965;min-width:100px}button{padding:6px 12px;background:#102f36;color:white;font:inherit;font-size:15px;border:0;border-radius:6px;cursor:pointer}output{font-variant-numeric:tabular-nums;min-width:65px}table{width:100%;border-collapse:collapse;text-align:right;font-size:16px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #d8e2de;padding:8px 0}th:first-child{text-align:left}small,summary{font-size:14px;color:#50696b}summary{cursor:pointer}#read{background:#e3f0eb;padding:14px;margin:6px 0 12px;font-size:16px}.axis span{transform:translateX(-50%);position:absolute}.axis{position:relative;height:18px}@media(max-width:500px){body{font-size:16px}main{margin:18px auto;padding:0 12px}table,.legend{font-size:14px}.switch{gap:8px}}
+</style>
+<main><header>反转后 500 ms　/　20 对 MuJoCo 抓取轨迹</header>
+<h1>目标掉头后，手该立刻掉头吗？</h1>
+<p>罐子原来向右运动，掉头时手还落后约 44 mm。拖动时间轴，看手和罐子如何迎面靠近、再相互错开。</p>
+<section><div class="legend"><b>● 机械臂末端</b><b style="color:#b45022">■ 汤罐</b><small>沿原运动方向投影，向右为正，单位 mm</small></div>
+<div class="switch"><button id="play">从头播放</button><input id="time" type="range" min="0" max="10" step="1" value="4" aria-label="反转后时间"><output id="ms">200 ms</output></div>
+<div id="tracks"></div>
+<div class="axis" style="margin:0 8px 12px"><span style="left:0.0%">-10</span><span style="left:16.666666666666668%">0</span><span style="left:33.333333333333336%">10</span><span style="left:50.0%">20</span><span style="left:66.66666666666667%">30</span><span style="left:83.33333333333333%">40</span><span style="left:100.0%">50</span></div>
+<table><thead><tr><th>配对均值</th><th>BA</th><th>二阶低通</th></tr></thead><tbody id="values"></tbody></table>
+<p id="read" aria-live="polite"></p>
+<small>图中每条轨道以掉头瞬间的手为零点，显示 20 次的平均投影位置。水平距离按每次试验的二维坐标先求距离再取平均，包含垂直于运动方向的偏差。</small></section>
+<p><b>任务结果</b>　BA 的平均过冲小 0.43 mm。约 1 秒后首次发出闭合指令时，两组平均水平距离分别为 50.91 和 51.08 mm，最终各完成 9/20 次抓取和放置。</p>
+<details><summary>测量与统计口径</summary>目标速度 0.09 m/s，视觉与控制 20 Hz，前馈系数 0.5。首次反转后 0–500 ms 的过冲为手沿原运动方向的最大前移量。BA 减二阶低通的过冲差的配对 95% 区间为 [−0.76, −0.05] mm，首次闭合指令时的水平距离差区间为 [−0.68, +0.35] mm。按初态配对重采样 50,000 次。图中逐帧比较用于探索，未做多重比较校正。轴向位置相遇也可能存在其他方向的偏差。</details></main>
+<script>
+const data=[[0.0,0.0,43.644,43.727,-43.644,-43.727,50.475,50.41],[1.431,1.513,39.151,39.234,-37.72,-37.722,46.538,46.378],[3.28,3.499,34.654,34.738,-31.374,-31.239,43.047,42.759],[5.551,5.889,30.158,30.241,-24.607,-24.353,40.253,39.87],[7.801,8.211,25.661,25.745,-17.86,-17.534,38.609,38.205],[9.939,10.372,21.165,21.248,-11.225,-10.876,38.358,38.015],[11.856,12.291,16.668,16.752,-4.812,-4.461,39.448,39.201],[13.446,13.884,12.171,12.255,1.275,1.628,41.515,41.381],[14.634,15.068,7.675,7.759,6.959,7.309,44.121,44.079],[15.284,15.719,3.178,3.262,12.106,12.457,46.83,46.855],[14.958,15.381,-1.318,-1.234,16.276,16.616,48.681,48.744]];
+const el=x=>document.getElementById(x),time=el("time"),pos=x=>100*(x+10)/60;
+let timer;
+function render(){
+ const k=+time.value,a=data[k];el('ms').textContent=k*50+' ms';
+ el('tracks').innerHTML=['BA','二阶低通'].map((name,i)=>{
+ const h=pos(a[i]),c=pos(a[i+2]);
+ return '<div class="rail"><small>'+name+'</small><i class="line" style="left:'+Math.min(h,c)+'%;width:'+Math.abs(h-c)+'%"></i><i class="hand" style="left:'+h+'%"></i><i class="can" style="left:'+c+'%"></i></div>'}).join('');
+ el('values').innerHTML=['手向右移动的距离','汤罐位置','手相对汤罐的位置','手与汤罐的水平距离'].map((n,i)=>'<tr><th>'+n+'</th><td>'+a[2*i].toFixed(2)+'</td><td>'+a[2*i+1].toFixed(2)+'</td></tr>').join('');
+ el('read').textContent=k===0?'40 条轨迹中，手都在汤罐左侧。汤罐开始向左折返，手仍在向右追。':k<=4?'此时 40 条轨迹中的手仍在罐子左侧。BA 让手平均少向右走了 '+(a[1]-a[0]).toFixed(2)+' mm，沿运动方向反而还差得更远。':k<=7?'手与罐子沿运动方向的平均位置逐渐交会。各次试验的交会时间不同，二维水平距离仍有数十毫米。':'现在手的平均位置已在罐子右侧。先前少往右走一点，反而有助于缩小沿运动方向的偏差。';
+}
+function stop(){clearInterval(timer);timer=null;el('play').textContent='从头播放'}
+time.oninput=()=>{stop();render()};el('play').onclick=()=>{if(timer){stop();return}time.value=0;render();el('play').textContent='暂停';timer=setInterval(()=>{time.value=+time.value+1;render();if(time.value==10)stop()},700)};render();
+</script></html>
